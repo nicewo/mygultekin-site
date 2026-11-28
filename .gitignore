@@ -22,7 +22,6 @@ firestore-debug.log
 # Dependencies and generated output
 node_modules/
 dist/
-.DS_Store
 
 # Local AI agent skills (installed by firebase init)
 .agents/

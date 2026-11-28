@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /panel
+Disallow: /__/
+
+Sitemap: https://myusufgultekin.web.app/sitemap.xml

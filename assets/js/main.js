@@ -107,9 +107,17 @@
   // Ürün kartları: son kararlı GitHub Release bilgisini dinamik göster.
   // Sayfa API'yi beklemez: önce önbellek / son bilinen sürüm basılır, API yanıtı gelince güncellenir.
   // Hata, zaman aşımı veya rate limit durumunda kart olduğu gibi kalır; indirme bağlantısı her zaman sabittir.
+  // Son çare. Yayın sırasında CI (scripts/inject-release.sh) HTML'deki rozete güncel sürümü yazar;
+  // o değer varsa bu sabitten önce kullanılır.
   const RELEASE_FALLBACK = {
-    "nicewo/MYG.Electrical": { tag: "v0.2.5", date: "2026-11-25T14:16:25Z", note: "", known: true }
+    "nicewo/MYG.Electrical": { tag: "v0.2.20", date: "2026-11-28T12:12:00Z", note: "", known: true }
   };
+  function htmlFallback(card, repo) {
+    const tag = (card.querySelector("[data-release-tag]") || {}).textContent || "";
+    const date = card.getAttribute("data-release-date") || "";
+    if (!TAG_RE.test(tag.trim())) return RELEASE_FALLBACK[repo];
+    return { tag: tag.trim(), date, note: "", known: true };
+  }
   const RELEASE_TTL = 6 * 60 * 60 * 1000;      // başarılı yanıt 6 saat önbellekte
   const RELEASE_RETRY = 30 * 60 * 1000;        // hata / rate limit sonrası 30 dk tekrar deneme
   const TAG_RE = /^v?\d+(\.\d+){1,3}([-+.][0-9A-Za-z.-]+)?$/;
@@ -168,7 +176,7 @@
     const key = "myg.release." + repo;
     const cached = readCache(key);
     // Anında: önbellekteki veya son bilinen sürümü göster.
-    renderRelease(card, (cached && cached.info) || RELEASE_FALLBACK[repo]);
+    renderRelease(card, (cached && cached.info) || htmlFallback(card, repo));
     const now = Date.now();
     if (cached && cached.info && now - (cached.at || 0) < RELEASE_TTL) return;
     if (cached && cached.failedAt && now - cached.failedAt < RELEASE_RETRY) return;

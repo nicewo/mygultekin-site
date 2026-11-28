@@ -17,6 +17,14 @@ Setup/build/run/test, troubleshooting, known limitations, release checklist and 
 ## Acceptance
 Documented reproducible build/tests; clear scope; critical risks fixed or tracked; core behavior verified; limitations honest
 ## Checklist
-- [ ] Audit - [ ] Roadmap approved - [ ] Hygiene baseline - [ ] Milestones verified - [ ] Release docs
+- [x] Audit - [x] Roadmap approved - [x] Hygiene baseline - [ ] Milestones verified - [x] Release docs
 ## First task for Claude
 Read this plan and the entire repo. Return evidence-based audit and roadmap only. Make no edits.
+## Progress (2026-11-28)
+Audit done; approved by owner. Applied in one maintenance pass:
+- ops/vp100dev-web-ssh.sh: Funnel kept (owner requirement) but ttyd and VP100 UI sit behind Caddy (Basic Auth + HttpOnly session cookie for /ws and /token, for iOS WebSocket); password never on ttyd cmdline/env; 401 self-check before Funnel. Caddy auth scheme tested locally. Not yet run on vp100dev.
+- GitHub Pages copy redirects to the Firebase site (index.html, 404.html).
+- firebase.json: docs/, scripts/, README banner no longer deployed; security headers added.
+- Content: release badge v0.2.19 + CI injection (scripts/inject-release.sh, daily scheduled deploy), unshared repos labelled KAYNAK KAPALI, typo, Person JSON-LD, 1200x630 og-image, robots.txt, sitemap.xml, manifest orientation removed, menu aria-controls.
+- Deps: Firebase JS SDK 13.4.0, actions/checkout@v7. README rewritten.
+Open: Firestore rules still deployed manually; GitHub Pages should be unpublished in repo settings; panel login after header change must be smoke-tested on the live site.

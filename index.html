@@ -2,6 +2,7 @@
 <html lang="tr">
 <head>
   <meta charset="utf-8">
+  <script>if(/\.github\.io$/.test(location.hostname))location.replace("https://myusufgultekin.web.app/"+location.search+location.hash);</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#17191E">
   <meta name="description" content="Muhammed Yusuf Gültekin — yazılım, elektronik, gömülü sistemler ve endüstriyel otomasyon çözümleri. Ücretsiz IEC elektrik şeması yazılımı MYG Electrical'ı indirin.">
@@ -12,36 +13,51 @@
   <meta property="og:url" content="https://myusufgultekin.web.app/">
   <meta property="og:site_name" content="MYG Tech">
   <meta property="og:locale" content="tr_TR">
-  <meta property="og:image" content="https://myusufgultekin.web.app/assets/images/icon-512.png">
-  <meta property="og:image:width" content="512">
-  <meta property="og:image:height" content="512">
-  <meta property="og:image:alt" content="MYG Tech logosu">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://myusufgultekin.web.app/assets/images/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="MYG Tech — Muhammed Yusuf Gültekin, Software & Electronics Engineer">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Muhammed Yusuf Gültekin — Software & Electronics Engineer">
   <meta name="twitter:description" content="Yazılım, elektronik ve endüstriyel otomasyon. Ücretsiz elektrik şeması yazılımı MYG Electrical.">
-  <meta name="twitter:image" content="https://myusufgultekin.web.app/assets/images/icon-512.png">
+  <meta name="twitter:image" content="https://myusufgultekin.web.app/assets/images/og-image.png">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "MYG Electrical",
-    "description": "Makine imalatı için IEC elektrik şeması çizim yazılımı: otomatik kablolama, çok sayfalı projeler, PDF dışa aktarma.",
-    "applicationCategory": "DesignApplication",
-    "operatingSystem": "Windows (x64)",
-    "image": "https://myusufgultekin.web.app/assets/images/myg-electrical-icon.png",
-    "url": "https://myusufgultekin.web.app/#myg-electrical",
-    "downloadUrl": "https://github.com/nicewo/MYG.Electrical/releases/latest/download/MYG.Electrical-win-Setup.exe",
-    "releaseNotes": "https://github.com/nicewo/MYG.Electrical/releases",
-    "codeRepository": "https://github.com/nicewo/MYG.Electrical",
-    "inLanguage": "tr",
-    "isAccessibleForFree": true,
-    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TRY" },
-    "author": { "@type": "Person", "name": "Muhammed Yusuf Gültekin", "url": "https://github.com/nicewo" },
-    "publisher": { "@type": "Organization", "name": "MYG TECH" }
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://myusufgultekin.web.app/#person",
+        "name": "Muhammed Yusuf Gültekin",
+        "jobTitle": "Software & Electronics Engineer",
+        "url": "https://myusufgultekin.web.app/",
+        "image": "https://myusufgultekin.web.app/assets/images/icon-512.png",
+        "address": { "@type": "PostalAddress", "addressLocality": "Kütahya", "addressCountry": "TR" },
+        "knowsAbout": ["Embedded systems", "Industrial automation", "PLC", "Electronics design", "C# / .NET", "Machine vision"],
+        "sameAs": ["https://github.com/nicewo"]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "MYG Electrical",
+        "description": "Makine imalatı için IEC elektrik şeması çizim yazılımı: otomatik kablolama, çok sayfalı projeler, PDF dışa aktarma.",
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "Windows (x64)",
+        "image": "https://myusufgultekin.web.app/assets/images/myg-electrical-icon.png",
+        "url": "https://myusufgultekin.web.app/#myg-electrical",
+        "downloadUrl": "https://github.com/nicewo/MYG.Electrical/releases/latest/download/MYG.Electrical-win-Setup.exe",
+        "releaseNotes": "https://github.com/nicewo/MYG.Electrical/releases",
+        "codeRepository": "https://github.com/nicewo/MYG.Electrical",
+        "inLanguage": "tr",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TRY" },
+        "author": { "@id": "https://myusufgultekin.web.app/#person" },
+        "publisher": { "@type": "Organization", "name": "MYG TECH" }
+      }
+    ]
   }
   </script>
   <title>Muhammed Yusuf Gültekin | Software & Electronics Engineer</title>
-  <link rel="icon" href="./favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
   <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.webmanifest">
@@ -52,7 +68,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=5">
+  <link rel="stylesheet" href="assets/css/style.css?v=6">
 </head>
 <body>
   <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
@@ -62,8 +78,8 @@
       <a class="brand" href="#top" aria-label="MYG Tech ana sayfa">
         <img src="assets/images/myg-tech-logo.svg" alt="MYG Tech" width="182" height="54">
       </a>
-      <button class="menu-toggle" aria-label="Menüyü aç" aria-expanded="false"><span></span><span></span></button>
-      <nav class="nav">
+      <button class="menu-toggle" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="site-nav"><span></span><span></span></button>
+      <nav class="nav" id="site-nav" aria-label="Ana menü">
         <a href="#about">Hakkımda</a><a href="#expertise">Uzmanlık</a><a href="#projects">Projeler</a><a href="#contact" class="nav-contact">İletişim <span>↗</span></a>
       </nav>
     </header>
@@ -123,7 +139,7 @@
 
         <div class="project-group-label"><span>01 — ÜRÜNLER · ÜCRETSİZ İNDİR</span><i></i></div>
         <div class="project-list product-list">
-          <article class="project-card product-card" id="myg-electrical" data-release-repo="nicewo/MYG.Electrical">
+          <article class="project-card product-card" id="myg-electrical" data-release-repo="nicewo/MYG.Electrical" data-release-date="2026-11-28T12:12:00Z">
             <div class="project-visual product-visual">
               <div class="product-grid"></div>
               <div class="product-icon-glow"></div>
@@ -137,7 +153,7 @@
               <div class="project-top">
                 <span>WINDOWS DESKTOP SOFTWARE</span>
                 <span class="status status-free"><i></i> ÜCRETSİZ</span>
-                <span class="release-badge" data-release-version aria-live="polite">SON SÜRÜM <b data-release-tag>—</b><em data-release-date></em></span>
+                <span class="release-badge" data-release-version aria-live="polite">SON SÜRÜM <b data-release-tag>v0.2.20</b><em data-release-date></em></span>
               </div>
               <h3>MYG Electrical</h3>
               <p>Makine imalatında kumanda ve güç devrelerini hızlıca çizmek için geliştirilen IEC elektrik şeması yazılımı. Hizalı pinleri kendiliğinden bağlayan otomatik kablolama, çok sayfalı projeler ve vektörel PDF çıktısı tek bir sade Windows uygulamasında.</p>
@@ -177,11 +193,11 @@
         <div class="project-group-label secondary-group"><span>03 — DİĞER UYGULAMALAR & PROTOTİPLER</span><i></i></div>
         <div class="project-mini-grid">
           <article class="mini-project"><div class="mini-project-top"><span>01 / DESKTOP TOOL</span><span class="status"><i></i> PUBLIC</span></div><h3>UART / HID Communication Manager</h3><p>COM port seçimi, seri veri gönderme/alma ve USB HID cihazlarını listeleme için Windows haberleşme aracı.</p><div class="tags"><span>WPF</span><span>System.IO.Ports</span><span>USB HID</span></div><a href="https://github.com/nicewo/UartComManager" target="_blank" rel="noreferrer">Kaynak kodu incele ↗</a></article>
-          <article class="mini-project"><div class="mini-project-top"><span>02 / EMBEDDED IOT</span><span class="status status-private"><i></i> ÖZEL PROJE</span></div><h3>ESP Tabanlı Kuluçka Otomasyonu</h3><p>İki bölmede sıcaklık ve nem izleme, otomatik/manüel çıkış kontrolü ve Firebase üzerinden uzaktan durum takibi.</p><div class="tags"><span>ESP8266</span><span>DHT11</span><span>Firebase</span><span>Relay Control</span></div></article>
-          <article class="mini-project"><div class="mini-project-top"><span>03 / WEB INTEGRATION</span><span class="status"><i></i> PUBLIC</span></div><h3>Trendyol Sipariş Entegrasyonu</h3><p>Satıcı API'sinden siparişleri tarih aralığıyla sorgulama, kargo barkodu üretme ve yazdırma akışları.</p><div class="tags"><span>PHP</span><span>REST API</span><span>cURL</span><span>JavaScript</span></div><span class="repo-note">Kaynak kod bağlantısı şimdilik paylaşılmıyor.</span></article>
+          <article class="mini-project"><div class="mini-project-top"><span>02 / EMBEDDED IOT</span><span class="status status-private"><i></i> ÖZEL PROJE</span></div><h3>ESP Tabanlı Kuluçka Otomasyonu</h3><p>İki bölmede sıcaklık ve nem izleme, otomatik/manuel çıkış kontrolü ve Firebase üzerinden uzaktan durum takibi.</p><div class="tags"><span>ESP8266</span><span>DHT11</span><span>Firebase</span><span>Relay Control</span></div></article>
+          <article class="mini-project"><div class="mini-project-top"><span>03 / WEB INTEGRATION</span><span class="status status-private"><i></i> KAYNAK KAPALI</span></div><h3>Trendyol Sipariş Entegrasyonu</h3><p>Satıcı API'sinden siparişleri tarih aralığıyla sorgulama, kargo barkodu üretme ve yazdırma akışları.</p><div class="tags"><span>PHP</span><span>REST API</span><span>cURL</span><span>JavaScript</span></div><span class="repo-note">Kaynak kod bağlantısı şimdilik paylaşılmıyor.</span></article>
           <article class="mini-project"><div class="mini-project-top"><span>04 / WINDOWS UTILITY</span><span class="status"><i></i> PUBLIC</span></div><h3>MyG PC Timer Control</h3><p>Windows sistem tepsisi, uzaktan JSON ayarları, süre geri sayımı ve çalışma aralığı dışında ekran kaplama davranışı.</p><div class="tags"><span>C#</span><span>.NET 8</span><span>WPF</span><span>JSON</span></div><a href="https://github.com/nicewo/MygPcTimerControl" target="_blank" rel="noreferrer">Kaynak kodu incele ↗</a></article>
           <article class="mini-project"><div class="mini-project-top"><span>05 / INDUSTRIAL HMI</span><span class="status"><i></i> PUBLIC</span></div><h3>Amerika Kamara Fırın</h3><p>Siemens S7 PLC haberleşmesi ve fırın operatör ekranları için C# WPF masaüstü uygulaması.</p><div class="tags"><span>.NET 8</span><span>WPF</span><span>Sharp7</span><span>Siemens S7</span></div><a href="https://github.com/nicewo/AmerikaKamaraFirin" target="_blank" rel="noreferrer">Kaynak kodu incele ↗</a></article>
-          <article class="mini-project"><div class="mini-project-top"><span>06 / WEB APPLICATION</span><span class="status"><i></i> PUBLIC</span></div><h3>Basit Kasa Defteri</h3><p>Firma bazlı gelir/gider, kasa hareketleri ve bakiye takibi için PHP, MySQL ve PDO tabanlı web uygulaması.</p><div class="tags"><span>PHP</span><span>MySQL</span><span>PDO</span><span>Bootstrap</span></div><span class="repo-note">Kaynak kod bağlantısı şimdilik paylaşılmıyor.</span></article>
+          <article class="mini-project"><div class="mini-project-top"><span>06 / WEB APPLICATION</span><span class="status status-private"><i></i> KAYNAK KAPALI</span></div><h3>Basit Kasa Defteri</h3><p>Firma bazlı gelir/gider, kasa hareketleri ve bakiye takibi için PHP, MySQL ve PDO tabanlı web uygulaması.</p><div class="tags"><span>PHP</span><span>MySQL</span><span>PDO</span><span>Bootstrap</span></div><span class="repo-note">Kaynak kod bağlantısı şimdilik paylaşılmıyor.</span></article>
           <article class="mini-project"><div class="mini-project-top"><span>07 / EMBEDDED WIRELESS</span><span class="status"><i></i> PUBLIC</span></div><h3>DepoLink — LoRa Depo/Pompa Kontrolü</h3><p>Su deposu seviye sensörü ile uzaktaki pompa arasında kablosuz kontrol. E22 LoRa üzerinden sıra numaralı paket, ACK/tekrar ve checksum; bağlantı kopmasında güvenli durma, termik koruma ve 60 dk süreli manuel mod.</p><div class="tags"><span>Arduino</span><span>C++</span><span>LoRa E22</span><span>PlatformIO</span></div><a href="https://github.com/nicewo/DepoLink" target="_blank" rel="noreferrer">Kaynak kodu incele ↗</a></article>
         </div>
         <p class="project-footnote">Özel depolardaki çalışmalar portföyde yalnızca genel kapsamlarıyla anlatılmıştır. Kaynak kod bağlantıları yalnızca herkese açık depolara verilir. Proje durumları, depolardaki mevcut geliştirme seviyesini yansıtır.</p>
@@ -198,6 +214,6 @@
     </main>
     <footer class="footer"><a class="brand" href="#top" aria-label="MYG Tech ana sayfa"><img src="assets/images/myg-tech-logo.svg" alt="MYG Tech" width="108" height="32"></a><span class="footer-mark">DESIGNED & BUILT WITH PURPOSE.</span><a href="https://github.com/nicewo" target="_blank" rel="noreferrer">GITHUB ↗</a></footer>
   </div>
-  <script src="assets/js/main.js?v=5"></script>
+  <script src="assets/js/main.js?v=6"></script>
 </body>
 </html>
