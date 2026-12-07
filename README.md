@@ -17,7 +17,7 @@
 ## İçerik
 
 - **Herkese açık site** (`index.html`) — hakkımda, uzmanlık, projeler, araçlar, iletişim.
-- **Ürün kartı: MYG Electrical** — ücretsiz Windows IEC elektrik şeması yazılımı, sürüm rozeti GitHub Releases'tan.
+- **Ürün kartları:** MYG Electrical (IEC elektrik şeması) ve MYG HMI VNC Panel (HMI/VNC bağlantı aracı) — ücretsiz Windows indirmeleri, sürüm rozetleri GitHub Releases'tan.
 - **PWA** — telefona/masaüstüne uygulama olarak kurulur, çevrimdışı açılır.
 - **Gizli panel** (`/panel`) — Google girişli, yalnızca yetkili hesap; kendi uygulamalarına kart kısayolları.
 - **ops/** — vp100dev için tarayıcı terminali ve VP100 PLC arayüzü kurulum betiği (yayına çıkmaz).
@@ -57,7 +57,7 @@ mygultekin-site/
 │   ├── css/style.css
 │   ├── js/main.js          # site: animasyon, menü, sürüm rozeti, iletişim, SW kaydı
 │   ├── js/panel.js         # panel: Google giriş + Firestore kartlar
-│   ├── images/             # logo, monogram, PWA ikonları, og-image.png (1200×630)
+│   ├── images/             # logo, monogram, PWA ikonları, ürün ikonları, og-image.png (1200×630)
 │   └── myg-project-banner.svg   # README görseli (yayına çıkmaz)
 ├── scripts/inject-release.sh    # CI: sürüm rozetini yayın anında günceller
 ├── ops/vp100dev-web-ssh.sh      # vp100dev terminal + PLC arayüzü kurulumu
