@@ -1,18 +1,19 @@
 /* MYG Tech service worker — offline support for the public site.
    Bump CACHE when shipping changes that must reach installed apps immediately. */
-const CACHE = "myg-v7";
+const CACHE = "myg-v8";
 const CORE = [
   "/",
   "/404.html",
   "/manifest.webmanifest",
   "/assets/css/style.css?v=7",
-  "/assets/js/main.js?v=6",
+  "/assets/js/main.js?v=7",
   "/assets/images/myg-tech-logo.svg",
   "/assets/images/myg-monogram.svg",
   "/assets/images/favicon.svg",
   "/assets/images/icon-192.png",
   "/assets/images/myg-electrical-icon.webp",
-  "/assets/images/myg-electrical-icon.png"
+  "/assets/images/myg-electrical-icon.png",
+  "/assets/images/myg-hmi-vnc-icon.svg"
 ];
 
 self.addEventListener("install", event => {
