@@ -201,6 +201,60 @@
     else a.href = "tel:" + v;
   });
 
+  // Ürün ekran görüntüleri: tıklayınca büyük görüntü (oklar / Esc / kaydırma ile gezinme)
+  const galleries = document.querySelectorAll("[data-gallery]");
+  if (galleries.length && typeof HTMLDialogElement === "function") {
+    const box = document.createElement("dialog");
+    box.className = "shot-lightbox";
+    box.setAttribute("aria-label", "Ekran görüntüsü");
+    box.innerHTML = '<figure><img alt=""><figcaption></figcaption></figure>' +
+      '<button class="lb-close" type="button" aria-label="Kapat">✕</button>' +
+      '<button class="lb-prev" type="button" aria-label="Önceki görüntü">‹</button>' +
+      '<button class="lb-next" type="button" aria-label="Sonraki görüntü">›</button>';
+    document.body.appendChild(box);
+    const img = box.querySelector("img"), cap = box.querySelector("figcaption");
+    let items = [], index = 0;
+    const show = i => {
+      index = (i + items.length) % items.length;
+      const a = items[index];
+      img.src = a.getAttribute("href");
+      img.alt = a.querySelector("img").alt;
+      cap.textContent = a.dataset.caption || "";
+      if (items.length > 1) {
+        const n = document.createElement("b");
+        n.textContent = (index + 1) + " / " + items.length;
+        cap.appendChild(n);
+      }
+    };
+    galleries.forEach(g => {
+      const list = Array.from(g.querySelectorAll("[data-gallery-item]"));
+      list.forEach((a, i) => a.addEventListener("click", e => {
+        e.preventDefault();
+        items = list;
+        box.toggleAttribute("data-single", list.length < 2);
+        show(i);
+        box.showModal();
+      }));
+    });
+    box.querySelector(".lb-close").addEventListener("click", () => box.close());
+    box.querySelector(".lb-prev").addEventListener("click", () => show(index - 1));
+    box.querySelector(".lb-next").addEventListener("click", () => show(index + 1));
+    box.addEventListener("click", e => { if (e.target === box) box.close(); });
+    box.addEventListener("keydown", e => {
+      if (e.key === "ArrowLeft") show(index - 1);
+      else if (e.key === "ArrowRight") show(index + 1);
+    });
+    let touchX = null;
+    box.addEventListener("touchstart", e => { touchX = e.touches[0].clientX; }, { passive: true });
+    box.addEventListener("touchend", e => {
+      if (touchX === null || items.length < 2) return;
+      const dx = e.changedTouches[0].clientX - touchX;
+      if (Math.abs(dx) > 50) show(index + (dx < 0 ? 1 : -1));
+      touchX = null;
+    });
+    box.addEventListener("close", () => { img.removeAttribute("src"); });
+  }
+
   // Installable app / offline support.
   if ("serviceWorker" in navigator && location.protocol === "https:") {
     window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
