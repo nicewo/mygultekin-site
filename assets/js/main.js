@@ -111,7 +111,8 @@
   // o değer varsa bu sabitten önce kullanılır.
   const RELEASE_FALLBACK = {
     "nicewo/MYG.Electrical": { tag: "v0.2.20", date: "2026-11-28T12:12:00Z", note: "", known: true },
-    "nicewo/MYG.HmiVncPanel": { tag: "v1.0.1", date: "2026-12-07T06:18:16Z", note: "", known: true }
+    "nicewo/MYG.HmiVncPanel": { tag: "v1.0.1", date: "2026-12-07T06:18:16Z", note: "", known: true },
+    "nicewo/UartComManager": { tag: "v2.0.1", date: "2026-12-09T10:14:22Z", note: "", known: true }
   };
   function htmlFallback(card, repo) {
     const tag = (card.querySelector("[data-release-tag]") || {}).textContent || "";

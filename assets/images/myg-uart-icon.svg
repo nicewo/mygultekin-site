@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title">
+  <title id="title">UART Com Manager</title>
+  <rect x="10" y="10" width="236" height="236" rx="50" fill="#16191d" stroke="#2c323a" stroke-width="4"/>
+  <path d="M47.5 75h161l-18.5 80H66z" fill="none" stroke="#2d9cff" stroke-width="8.5" stroke-linejoin="round"/>
+  <g fill="#2d9cff">
+    <circle cx="75" cy="99" r="7.5"/><circle cx="101.5" cy="99" r="7.5"/><circle cx="128" cy="99" r="7.5"/><circle cx="154.5" cy="99" r="7.5"/><circle cx="181" cy="99" r="7.5"/>
+    <circle cx="88.25" cy="131" r="7.5"/><circle cx="114.75" cy="131" r="7.5"/><circle cx="141.25" cy="131" r="7.5"/><circle cx="167.75" cy="131" r="7.5"/>
+  </g>
+  <path d="M66 182.5h106" stroke="#ff8a1f" stroke-width="7" stroke-linecap="round"/>
+  <path d="M172 169.5l21.5 13-21.5 13z" fill="#ff8a1f"/>
+  <path d="M190 207.5H84" stroke="#2d9cff" stroke-width="7" stroke-linecap="round"/>
+  <path d="M84 194.5l-21.5 13 21.5 13z" fill="#2d9cff"/>
+</svg>

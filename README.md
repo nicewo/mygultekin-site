@@ -17,7 +17,7 @@
 ## İçerik
 
 - **Herkese açık site** (`index.html`) — hakkımda, uzmanlık, projeler, araçlar, iletişim.
-- **Ürün kartları:** MYG Electrical (IEC elektrik şeması) ve MYG HMI VNC Panel (HMI/VNC bağlantı aracı) — ücretsiz Windows indirmeleri, sürüm rozetleri GitHub Releases'tan.
+- **Ürün kartları:** MYG Electrical (IEC elektrik şeması), MYG HMI VNC Panel (HMI/VNC bağlantı aracı) ve UART Com Manager (seri port + USB HID terminali) — ücretsiz Windows indirmeleri, sürüm rozetleri GitHub Releases'tan.
 - **PWA** — telefona/masaüstüne uygulama olarak kurulur, çevrimdışı açılır.
 - **Gizli panel** (`/panel`) — Google girişli, yalnızca yetkili hesap; kendi uygulamalarına kart kısayolları.
 - **ops/** — vp100dev için tarayıcı terminali ve VP100 PLC arayüzü kurulum betiği (yayına çıkmaz).
