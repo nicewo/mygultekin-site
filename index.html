@@ -73,7 +73,7 @@
       {
         "@type": "SoftwareApplication",
         "name": "UART Com Manager",
-        "description": "Gömülü kart, PLC ve saha cihazları için Windows seri port (COM/UART) ve USB HID terminali: HEX/metin gönderme, CRC16 Modbus, otomatik yeniden bağlanma.",
+        "description": "Gömülü kart, PLC ve saha cihazları için Windows seri port (COM/UART), Modbus RTU master ve USB HID aracı: HEX/metin gönderme, Modbus okuma/yazma, Delta DVP adresleri, otomatik yeniden bağlanma.",
         "applicationCategory": "DeveloperApplication",
         "operatingSystem": "Windows 10 / 11 (x64)",
         "image": "https://myusufgultekin.web.app/assets/images/myg-uart-icon.svg",
@@ -250,24 +250,27 @@
               <p class="product-meta">Windows 10 / 11 x64 · Setup.exe veya Portable.zip · .NET kurulumu gerekmez. Port yönlendirme ve firewall işlemleri için uygulama açılışında yönetici izni (UAC) ister. Tek pencere paylaşımı özelliği için ayrıca TightVNC 2.x gerekir; HMI tarafında VNC sunucusu etkin olmalıdır.</p>
             </div>
           </article>
-          <article class="project-card product-card" id="uart-com-manager" data-release-repo="nicewo/UartComManager" data-release-date="2026-12-09T10:14:22Z">
+          <article class="project-card product-card" id="uart-com-manager" data-release-repo="nicewo/UartComManager" data-release-date="2026-12-09T10:39:43Z">
             <div class="project-visual product-visual">
               <div class="product-grid"></div>
               <div class="product-icon-glow"></div>
               <picture class="product-icon">
                 <img src="assets/images/myg-uart-icon.svg" alt="UART Com Manager uygulama ikonu" width="128" height="128" loading="lazy" decoding="async">
               </picture>
-              <div class="visual-caption">UART / RS232 / USB HID</div>
+              <div class="visual-caption">UART / MODBUS RTU / USB HID</div>
             </div>
             <div class="project-info">
               <div class="project-top">
                 <span>WINDOWS DEVELOPER TOOL</span>
                 <span class="status status-free"><i></i> ÜCRETSİZ</span>
-                <span class="release-badge" data-release-version aria-live="polite">SON SÜRÜM <b data-release-tag>v2.0.1</b><em data-release-date></em></span>
+                <span class="release-badge" data-release-version aria-live="polite">SON SÜRÜM <b data-release-tag>v2.0.2</b><em data-release-date></em></span>
               </div>
               <h3>UART Com Manager</h3>
-              <p>Gömülü kartları, PLC'leri ve saha cihazlarını test etmek için geliştirilen seri port ve USB HID terminali. COM portlar cihaz adı ve VID/PID ile listelenir, kablo çekilip takılınca bağlantı kendiliğinden geri gelir; HEX ya da metin komutlar CRC16 Modbus eklenerek tek tuşla gönderilir.</p>
+              <p>Gömülü kartları, PLC'leri ve saha cihazlarını test etmek için geliştirilen seri port, Modbus RTU ve USB HID aracı. COM portlar cihaz adı ve VID/PID ile listelenir, kablo çekilip takılınca bağlantı kendiliğinden geri gelir. USB-RS485 dönüştürücüyle Modbus RTU cihazları okunup yazılır; Delta DVP adresleri (D100, M10, X7) doğrudan girilebilir.</p>
               <ul class="product-features" aria-label="UART Com Manager özellikleri">
+                <li>Modbus RTU master: 01–06, 15, 16</li>
+                <li>Sürekli okuma, değişen değer vurgusu</li>
+                <li>Int16/32, Float32, word swap, Delta DVP adları</li>
                 <li>COM port adı, üretici ve VID/PID</li>
                 <li>Takınca / çıkarınca otomatik liste</li>
                 <li>Kopunca otomatik yeniden bağlanma</li>
@@ -279,7 +282,7 @@
                 <li>USB HID rapor okuma / yazma</li>
                 <li>Zaman damgalı terminal, kaydet / kopyala</li>
               </ul>
-              <div class="tags"><span>C#</span><span>.NET 10</span><span>WPF</span><span>Windows x64</span><span>UART</span><span>USB HID</span></div>
+              <div class="tags"><span>C#</span><span>.NET 10</span><span>WPF</span><span>Windows x64</span><span>UART</span><span>Modbus RTU</span><span>RS485</span><span>USB HID</span></div>
               <div class="product-actions">
                 <a class="button button-primary" href="https://github.com/nicewo/UartComManager/releases/latest/download/MYG.UartComManager-win-Setup.exe" rel="noopener" data-download>Windows için ücretsiz indir <span>↓</span></a>
                 <a class="button button-quiet" href="https://github.com/nicewo/UartComManager/releases/latest/download/MYG.UartComManager-win-Portable.zip" rel="noopener">Portable ZIP <span>↓</span></a>
