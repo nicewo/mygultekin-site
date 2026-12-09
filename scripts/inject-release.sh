@@ -54,4 +54,4 @@ PY
 
 update_release "nicewo/MYG.Electrical"
 update_release "nicewo/MYG.HmiVncPanel"
-update_release "nicewo/UartComManager"
+update_release "nicewo/MyG.ComManager"
