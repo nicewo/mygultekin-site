@@ -1,1 +1,171 @@
-<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#17191E"><title>MYG TECH · İçerik Yönetimi</title><link rel="icon" href="/assets/images/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"><style>:root{color-scheme:dark;--bg:#121317;--panel:#1b1d23;--line:#30323b;--text:#f2f1f3;--muted:#a4a5af;--blue:#5a9ac7;--red:#a34d62;--font:Manrope,Arial,sans-serif;--mono:"DM Mono",monospace}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#24212a 0,transparent 45%),var(--bg);color:var(--text);font-family:var(--font)}a{color:inherit;text-decoration:none}.wrap{max-width:1180px;margin:auto;padding:32px 24px 70px}header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:8px 0 24px;gap:20px}.brand{display:flex;align-items:center;gap:14px}.brand img{width:110px}.brand span{font:11px var(--mono);color:var(--muted);letter-spacing:.12em}.back{font-size:13px;color:var(--muted)}.eyebrow{font:11px var(--mono);letter-spacing:.16em;color:var(--blue);margin:38px 0 12px}h1{font-size:clamp(34px,6vw,56px);line-height:1.06;margin:0;letter-spacing:-.05em}h1 span{color:#b65b72}.lead{color:var(--muted);max-width:680px;line-height:1.8;margin:18px 0 30px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{background:linear-gradient(145deg,#1e2027,#181a20);border:1px solid var(--line);padding:24px;min-width:0}.card h2{font-size:19px;margin:0 0 8px}.card p{font-size:13px;line-height:1.7;color:var(--muted);margin:0 0 18px}.meta{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 20px}.pill{font:10px var(--mono);padding:6px 8px;background:#292b33;border:1px solid #393b45;color:#c9c9d0}.actions{display:flex;gap:9px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;min-height:42px;padding:0 14px;border:1px solid var(--line);font-size:12px;font-weight:700}.primary{background:var(--blue);border-color:var(--blue);color:#0d1116}.sub{color:var(--muted)}.note{border-left:2px solid var(--red);padding:12px 16px;color:var(--muted);font-size:12px;line-height:1.7;margin-top:20px}@media(max-width:680px){.wrap{padding:22px 16px 50px}.grid{grid-template-columns:1fr}.brand span{display:none}}</style></head><body><div class="wrap"><header><a class="brand" href="/"><img src="/assets/images/myg-tech-logo.svg" alt="MYG TECH"><span>CONTENT CONTROL</span></a><a class="back" href="/">← Siteye dön</a></header><div class="eyebrow">MYG TECH / REPOSITORY CMS</div><h1>İçerik <span>kontrol merkezi.</span></h1><p class="lead">Site içeriği GitHub deposundaki JSON dosyalarında tutulur. Düzenleme bağlantıları doğrudan ilgili dosyanın GitHub editörünü açar. Kaydettiğin commit sonrasında site otomatik yayınlanır.</p><div class="grid"><section class="card"><h2>Ana sayfa içeriği</h2><p>Hero alanı, hakkımda, uzmanlık kartları, mühendislik projeleri, teknoloji listesi, iletişim ve SEO bilgileri.</p><div class="meta"><span class="pill">JSON</span><span class="pill">assets/data/site-content.json</span></div><div class="actions"><a class="btn primary" href="https://github.com/nicewo/mygultekin-site/edit/main/assets/data/site-content.json" target="_blank" rel="noreferrer">İçeriği düzenle ↗</a><a class="btn sub" href="/assets/data/site-content.json" target="_blank">JSON görüntüle</a></div></section><section class="card"><h2>Uygulamalar / ürünler</h2><p>Uygulama isimleri, açıklamalar, özellikler, görseller, indirme dosyaları, GitHub depoları ve kart sıralaması.</p><div class="meta"><span class="pill">JSON</span><span class="pill">assets/data/apps.json</span></div><div class="actions"><a class="btn primary" href="https://github.com/nicewo/mygultekin-site/edit/main/assets/data/apps.json" target="_blank" rel="noreferrer">Ürünleri düzenle ↗</a><a class="btn sub" href="/assets/data/apps.json" target="_blank">JSON görüntüle</a></div></section><section class="card"><h2>Görsel dosyaları</h2><p>Site ve uygulama görselleri assets/images altında bulunur. Görseli repoya ekleyip JSON içindeki yolunu güncelleyebilirsin.</p><div class="meta"><span class="pill">assets/images/</span><span class="pill">SVG · WEBP · PNG</span></div><div class="actions"><a class="btn primary" href="https://github.com/nicewo/mygultekin-site/tree/main/assets/images" target="_blank" rel="noreferrer">Görselleri aç ↗</a></div></section><section class="card"><h2>Site kaynak kodu</h2><p>JSON verisini ekrana basan içerik yükleyicisi. İçerik değişiklikleri için normalde buraya dokunmana gerek yok.</p><div class="meta"><span class="pill">assets/js/site-content.js</span></div><div class="actions"><a class="btn sub" href="https://github.com/nicewo/mygultekin-site/blob/main/assets/js/site-content.js" target="_blank" rel="noreferrer">Yükleyici kodunu gör ↗</a><a class="btn sub" href="https://github.com/nicewo/mygultekin-site/actions" target="_blank" rel="noreferrer">Yayın durumunu gör ↗</a></div></section></div><div class="note">Düzenleme için GitHub hesabınla giriş yapman gerekir. Dosyayı kaydedip Commit changes dediğinde Firebase Hosting mevcut GitHub Actions akışıyla siteyi yayınlar. Ben de aynı JSON dosyalarını repodan doğrudan okuyup güncelleyebilirim.</div></div></body></html>
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#17191E">
+  <title>Panel | MYG Tech</title>
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css?v=9">
+  <style>
+    .panel-main{min-height:calc(100vh - 120px);padding:48px 0 80px;display:grid;align-content:start;gap:24px}
+    .panel-main h1{font-size:clamp(34px,6vw,52px);margin:0}
+    .panel-box{background:var(--panel);border:1px solid var(--line);padding:28px;display:grid;gap:18px}
+    .panel-box p{margin:0;color:var(--body);line-height:1.7}
+    .panel-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+    .panel-user{display:flex;align-items:center;gap:12px;font:500 13px var(--mono);color:var(--muted)}
+    .panel-user img{width:36px;height:36px;border-radius:50%}
+    .panel-uid{font:500 13px var(--mono);background:var(--ink);border:1px solid var(--line);padding:12px 14px;word-break:break-all;color:var(--text)}
+    .panel-status{font:500 13px var(--mono);color:var(--muted);min-height:20px}
+    .panel-status.error{color:var(--accent-light)}
+    .panel-form{display:grid;gap:14px}
+    .panel-form label{display:grid;gap:7px;font:500 12px var(--mono);letter-spacing:.12em;color:var(--muted)}
+    .panel-form input,.panel-form textarea{background:var(--ink);color:var(--text);border:1px solid var(--line);padding:12px 14px;font:15px/1.5 var(--sans);letter-spacing:0;min-height:44px;box-sizing:border-box;width:100%}
+    .panel-form textarea{min-height:76px;resize:vertical}
+    .panel-form input:focus,.panel-form textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+    .panel-form .hint{font:400 12px var(--mono);letter-spacing:0;color:var(--soft)}
+    .panel-form-grid{display:grid;grid-template-columns:1fr 120px 90px;gap:14px}
+    .app-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+    .app-card{background:var(--panel);border:1px solid var(--line);padding:22px;display:flex;flex-direction:column;gap:12px;min-height:190px;position:relative}
+    .app-card:hover{border-color:rgba(166,25,61,.55)}
+    .app-tag{font:500 11px var(--mono);letter-spacing:.14em;color:var(--accent-light);text-transform:uppercase;min-height:14px}
+    .app-card h2{margin:0;font-size:21px;line-height:1.25;color:var(--text)}
+    .app-desc{margin:0;color:var(--body);font-size:14px;line-height:1.6;flex:1}
+    .app-cmd{font:500 12px var(--mono);color:var(--muted);background:var(--ink);border:1px solid var(--line);padding:9px 11px;word-break:break-all}
+    .app-actions{display:flex;gap:8px;flex-wrap:wrap}
+    .app-actions a,.app-actions button{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 14px;font:600 13px var(--sans);text-decoration:none;cursor:pointer;border:1px solid var(--line);background:none;color:var(--text)}
+    .app-actions .primary{background:var(--accent);border-color:var(--accent);color:#fff}
+    .app-actions .primary:hover{background:var(--accent-dark)}
+    .app-actions button:hover,.app-actions a:not(.primary):hover{border-color:var(--accent)}
+    .app-edit{position:absolute;top:14px;right:14px;display:flex;gap:4px}
+    .app-edit button{background:none;border:0;color:var(--soft);font:500 11px var(--mono);letter-spacing:.08em;cursor:pointer;padding:8px 6px;min-height:32px}
+    .app-edit button:hover{color:var(--text)}
+    .app-add{border-style:dashed;align-items:center;justify-content:center;color:var(--muted);font:600 15px var(--sans);cursor:pointer;background:none}
+    .app-add:hover{color:var(--text);border-color:var(--accent)}
+    @media(max-width:600px){.panel-form-grid{grid-template-columns:1fr 1fr}.panel-form-grid label:first-child{grid-column:1/-1}}
+    .panel-btn-plain{background:none;border:1px solid var(--line);color:var(--text);font:600 14px var(--sans);padding:12px 18px;cursor:pointer;min-height:44px}
+    .panel-btn-plain:hover{border-color:var(--accent)}
+    .panel-tabs{display:flex;gap:6px;border-bottom:1px solid var(--line)}
+    .panel-tabs button{background:none;border:0;border-bottom:2px solid transparent;color:var(--muted);font:600 15px var(--sans);padding:12px 16px;cursor:pointer;min-height:44px}
+    .panel-tabs button[aria-selected=true]{color:var(--text);border-bottom-color:var(--accent)}
+    #stats-root{display:grid;gap:18px}
+    .stats-bar{display:flex;gap:8px;flex-wrap:wrap}
+    .stats-range{background:none;border:1px solid var(--line);color:var(--body);font:500 13px var(--mono);padding:9px 14px;cursor:pointer;min-height:40px}
+    .stats-range.active{background:var(--accent);border-color:var(--accent);color:#fff}
+    .stats-refresh{margin-left:auto}
+    .stats-body{display:grid;gap:18px}
+    .stats-note{margin:0;font:400 12px/1.6 var(--mono);color:var(--soft)}
+    .stats-note.error{color:var(--accent-light)}
+    .stats-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+    .stats-tile{background:var(--panel);border:1px solid var(--line);padding:18px;display:grid;gap:6px}
+    .stats-tile small{font:500 11px var(--mono);letter-spacing:.12em;color:var(--soft)}
+    .stats-tile strong{font-size:32px;line-height:1.1;font-weight:700;color:var(--text);letter-spacing:-.02em}
+    .stats-tile span{font-size:13px;color:var(--body)}
+    .stats-box{background:var(--panel);border:1px solid var(--line);padding:20px;display:grid;gap:12px;align-content:start;min-width:0}
+    .stats-box h3{margin:0;font-size:16px;color:var(--text)}
+    .stats-hint{margin:-6px 0 0;font-size:12.5px;line-height:1.5;color:var(--soft)}
+    .stats-empty{margin:0;color:var(--soft);font-size:14px}
+    .stats-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+    .stats-list{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+    .stats-list li{display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-size:14px;color:var(--body)}
+    .stats-list .stats-k{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .stats-list b{font:500 13px var(--mono);color:var(--text)}
+    .stats-list i{grid-column:1/-1;height:4px;border-radius:2px;background:linear-gradient(90deg,#A6193D,#D65A78)}
+    .stats-list .stats-more{display:block;color:var(--soft);font-size:12.5px}
+    .stats-table-wrap{overflow-x:auto}
+    .stats-table{width:100%;border-collapse:collapse;font-size:14px}
+    .stats-table th{text-align:left;font:500 11px var(--mono);letter-spacing:.1em;color:var(--soft);padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+    .stats-table td{padding:9px 10px;border-bottom:1px solid var(--line);color:var(--body);vertical-align:top}
+    .stats-table td.num{font-family:var(--mono);color:var(--text);white-space:nowrap}
+    .stats-table tr:hover td{background:rgba(255,255,255,.02)}
+    .stats-chart-wrap{position:relative}
+    .stats-chart{width:100%;height:auto;display:block;touch-action:pan-y}
+    .stats-chart .grid{stroke:rgba(193,200,208,.10)}
+    .stats-chart .axis{fill:var(--soft);font:11px var(--mono)}
+    .stats-chart .cross{stroke:rgba(193,200,208,.35)}
+    .stats-legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--body);margin-bottom:6px}
+    .stats-legend i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:7px;vertical-align:middle}
+    .stats-tip{position:absolute;top:30px;background:var(--ink);border:1px solid var(--line);padding:10px 12px;display:grid;gap:3px;font-size:13px;color:var(--body);pointer-events:none;min-width:130px}
+    .stats-tip b{color:var(--text);font-weight:600}
+    [hidden]{display:none!important}
+  </style>
+</head>
+<body>
+  <div class="site-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="MYG Tech ana sayfa"><img src="/assets/images/myg-tech-logo.svg" width="182" height="54" alt="MYG Tech"></a>
+      <div class="panel-user" id="user-box" hidden><img id="user-photo" alt="" referrerpolicy="no-referrer"><span id="user-name"></span></div>
+    </header>
+
+    <main class="panel-main">
+      <p class="eyebrow">PRIVATE / PANEL</p>
+      <h1>Yönetim paneli</h1>
+      <p class="panel-status" id="status" role="status">Yükleniyor…</p>
+
+      <!-- Giriş -->
+      <section class="panel-box" id="view-login" hidden>
+        <p>Bu alan sadece yetkili Google hesabıyla açılır.</p>
+        <div class="panel-row"><button class="button button-primary" id="btn-login" type="button">Google ile giriş yap</button></div>
+      </section>
+
+      <!-- Yetkisiz hesap -->
+      <section class="panel-box" id="view-denied" hidden>
+        <p>Bu hesap için panel yetkisi yok. Bu hesabı yetkilendirmek için Firebase konsolunda <strong>Firestore → admins</strong> koleksiyonuna, belge kimliği aşağıdaki UID olan boş bir belge ekle, sonra sayfayı yenile.</p>
+        <div class="panel-uid" id="denied-uid"></div>
+        <div class="panel-row">
+          <button class="panel-btn-plain" id="btn-copy" type="button">UID'yi kopyala</button>
+          <button class="panel-btn-plain" id="btn-logout-denied" type="button">Çıkış yap</button>
+        </div>
+      </section>
+
+      <!-- Panel -->
+      <section id="view-panel" hidden style="display:grid;gap:24px">
+        <div class="panel-tabs" role="tablist">
+          <button type="button" role="tab" id="tab-apps" aria-selected="true" aria-controls="pane-apps">Uygulamalar</button>
+          <button type="button" role="tab" id="tab-stats" aria-selected="false" aria-controls="pane-stats">İstatistik</button>
+          <button type="button" role="tab" id="tab-settings" aria-selected="false" aria-controls="pane-settings">Site ayarları</button>
+        </div>
+        <div id="pane-stats" role="tabpanel" aria-labelledby="tab-stats" hidden><div id="stats-root"></div></div>
+        <div id="pane-settings" role="tabpanel" aria-labelledby="tab-settings" hidden style="display:grid;gap:16px">
+          <section class="panel-box"><p class="eyebrow" style="margin:0">REPOSITORY CONTENT / JSON</p><h2 style="margin:0">Site ayarları ve içerik</h2><p>Ana sayfa metinleri, iletişim bilgileri, SEO alanları ve ürün kartları repo içindeki JSON dosyalarında tutulur. Buradan dosyaları doğrudan düzenleyebilir, görüntüleyebilir ve görsel klasörünü açabilirsin.</p><div class="panel-row"><a class="button button-primary" href="https://github.com/nicewo/mygultekin-site/edit/main/assets/data/site-content.json" target="_blank" rel="noreferrer">Ana sayfa içeriğini düzenle ↗</a><a class="panel-btn-plain" href="/assets/data/site-content.json" target="_blank" rel="noreferrer">JSON görüntüle</a></div></section>
+          <section class="panel-box"><h2 style="margin:0">Uygulamalar / ürünler</h2><p>Ürün adı, açıklama, kart ikonu, etiketler, sıralama, görünürlük ve detay sayfası verileri.</p><div class="panel-row"><a class="button button-primary" href="https://github.com/nicewo/mygultekin-site/edit/main/assets/data/apps.json" target="_blank" rel="noreferrer">Ürünleri düzenle ↗</a><a class="panel-btn-plain" href="/assets/data/apps.json" target="_blank" rel="noreferrer">JSON görüntüle</a></div></section>
+          <section class="panel-box"><h2 style="margin:0">Görsel dosyaları</h2><p>Site ve uygulama ekran görüntülerini bu klasöre ekleyip JSON içindeki dosya yolunu güncelleyebilirsin.</p><div class="panel-row"><a class="panel-btn-plain" href="https://github.com/nicewo/mygultekin-site/tree/main/assets/images" target="_blank" rel="noreferrer">Görselleri aç ↗</a><a class="panel-btn-plain" href="https://github.com/nicewo/mygultekin-site/blob/main/assets/data/README.md" target="_blank" rel="noreferrer">İçerik DB rehberi ↗</a></div></section>
+          <section class="panel-box"><h2 style="margin:0">Yayın durumu</h2><p>JSON dosyasına commit attığında mevcut GitHub Actions akışı Firebase Hosting'e otomatik yayın yapar.</p><div class="panel-row"><a class="panel-btn-plain" href="https://github.com/nicewo/mygultekin-site/actions" target="_blank" rel="noreferrer">GitHub Actions ↗</a></div></section>
+        </div>
+        <div id="pane-apps" role="tabpanel" aria-labelledby="tab-apps" style="display:grid;gap:24px">
+        <div class="app-grid" id="app-grid"></div>
+
+        <div class="panel-box" id="app-form-box" hidden>
+          <form class="panel-form" id="app-form">
+            <p class="eyebrow" id="app-form-title" style="margin:0">YENİ KART</p>
+            <div class="panel-form-grid">
+              <label>BAŞLIK<input id="f-title" maxlength="80" required></label>
+              <label>ETİKET<input id="f-tag" maxlength="30" placeholder="SSH"></label>
+              <label>SIRA<input id="f-order" type="number" min="0" max="999" value="10" required></label>
+            </div>
+            <label>AÇIKLAMA<textarea id="f-desc" maxlength="300"></textarea></label>
+            <label>ADRES (AÇ BUTONU)<input id="f-url" maxlength="500" placeholder="https://…  veya  ssh://kullanici@adres" inputmode="url" autocapitalize="off" spellcheck="false">
+              <span class="hint">https://, http:// veya ssh:// ile başlamalı. Boş bırakılabilir.</span></label>
+            <label>KOMUT (KOPYALA BUTONU)<input id="f-command" maxlength="300" placeholder="ssh kullanici@adres" autocapitalize="off" spellcheck="false">
+              <span class="hint">Şifre veya anahtar yazma; burada sadece komut durur.</span></label>
+            <div class="panel-row">
+              <button class="button button-primary" type="submit">Kaydet</button>
+              <button class="panel-btn-plain" type="button" id="btn-cancel">Vazgeç</button>
+            </div>
+          </form>
+        </div>
+
+        </div>
+        <div class="panel-row"><button class="panel-btn-plain" id="btn-logout" type="button">Çıkış yap</button></div>
+      </section>
+    </main>
+  </div>
+  <script type="module" src="/assets/js/panel.js?v=7"></script>
+</body>
+</html>
