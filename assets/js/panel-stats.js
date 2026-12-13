@@ -71,11 +71,19 @@ export function initStats({ db, fs, status }) {
     const start = new Date();
     start.setHours(0, 0, 0, 0);
     start.setDate(start.getDate() - (days ? days - 1 : 0));
-    const q = fs.query(fs.collection(db, "events"), fs.where("ts", ">=", fs.Timestamp.fromDate(start)),
-      fs.orderBy("ts", "desc"), fs.limit(MAX_DOCS));
-    const snap = await fs.getDocs(q);
-    const rows = snap.docs.map(d => { const x = d.data(); x.time = x.ts ? x.ts.toDate() : new Date(); return x; });
-    return { rows, start, days, capped: snap.size >= MAX_DOCS };
+    // Firestore tek sorguda en fazla 10.000 belge döndürür: 5.000'lik sayfalarla oku.
+    const PAGE = 5000, rows = [];
+    let last = null, size = 0;
+    do {
+      const parts = [fs.collection(db, "events"), fs.where("ts", ">=", fs.Timestamp.fromDate(start)), fs.orderBy("ts", "desc")];
+      if (last) parts.push(fs.startAfter(last));
+      parts.push(fs.limit(Math.min(PAGE, MAX_DOCS - rows.length)));
+      const snap = await fs.getDocs(fs.query(...parts));
+      size = snap.size;
+      for (const d of snap.docs) { const x = d.data(); x.time = x.ts ? x.ts.toDate() : new Date(); rows.push(x); }
+      last = snap.docs[snap.docs.length - 1];
+    } while (size === PAGE && rows.length < MAX_DOCS);
+    return { rows, start, days, capped: rows.length >= MAX_DOCS };
   }
 
   let ghCache = null;
