@@ -1,6 +1,6 @@
 /* MYG Tech service worker — offline support for the public site.
    Bump CACHE when shipping changes that must reach installed apps immediately. */
-const CACHE = "myg-v26";
+const CACHE = "myg-v27";
 const CORE = [
   "/",
   "/404.html",
@@ -16,7 +16,8 @@ const CORE = [
   "/assets/images/myg-electrical-icon.webp",
   "/assets/images/myg-electrical-icon.png",
   "/assets/images/myg-hmi-vnc-icon.svg",
-  "/assets/images/myg-uart-icon.svg"
+  "/assets/images/myg-uart-icon.svg",
+  "/assets/images/myg-orkestra-icon.svg"
 ];
 
 self.addEventListener("install", event => {

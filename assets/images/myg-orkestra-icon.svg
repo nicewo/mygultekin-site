@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title">
+  <title id="title">MyG Orkestra</title>
+  <rect x="10" y="10" width="236" height="236" rx="50" fill="#16191d" stroke="#2c323a" stroke-width="4"/>
+  <!-- İki model, tek masa: mavi (GPT) ve turuncu (Claude) sohbet balonları -->
+  <path d="M46 62h102a14 14 0 0 1 14 14v52a14 14 0 0 1-14 14H88l-26 22v-22H46a14 14 0 0 1-14-14V76a14 14 0 0 1 14-14z"
+        fill="none" stroke="#2d9cff" stroke-width="9" stroke-linejoin="round"/>
+  <path d="M210 112H120a14 14 0 0 0-14 14v48a14 14 0 0 0 14 14h52l26 22v-22h12a14 14 0 0 0 14-14v-48a14 14 0 0 0-14-14z"
+        fill="#16191d" stroke="#ff8a1f" stroke-width="9" stroke-linejoin="round"/>
+  <g fill="#2d9cff"><circle cx="66" cy="102" r="7"/><circle cx="92" cy="102" r="7"/></g>
+  <g fill="#ff8a1f"><circle cx="138" cy="150" r="7"/><circle cx="165" cy="150" r="7"/><circle cx="192" cy="150" r="7"/></g>
+</svg>
