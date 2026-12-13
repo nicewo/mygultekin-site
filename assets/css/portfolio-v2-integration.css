@@ -1,0 +1,34 @@
+/* Main-branch network background + screenshot galleries integrated into the redesign. */
+#network{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.78}
+.ambient{position:fixed;width:500px;height:500px;border-radius:50%;filter:blur(130px);opacity:.07;pointer-events:none;z-index:0}
+.ambient-one{background:#a6193d;top:8%;left:-300px}
+.ambient-two{background:#31577f;right:-350px;top:55%;opacity:.055}
+.header,main,.footer{position:relative;z-index:1}
+.product-shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;width:100%;margin-top:16px}
+.product-shot{position:relative;display:block;min-width:0;overflow:hidden;background:#101318;border:1px solid rgba(193,200,208,.16);transition:border-color .2s,transform .2s}
+.product-shot img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top center;transition:transform .35s}
+.product-shot span{display:block;padding:8px 9px;color:#a9a1a5;font:8px/1.5 "DM Mono",monospace;letter-spacing:.025em;border-top:1px solid rgba(193,200,208,.12)}
+.product-shot:hover,.product-shot:focus-visible{border-color:#a6193d;transform:translateY(-2px)}
+.product-shot:hover img{transform:scale(1.025)}
+.product-shot[hidden]{display:none!important}
+.product-shots-portrait .product-shot img{aspect-ratio:4/5;object-fit:contain;background:#101318}
+.mini-shots{grid-template-columns:minmax(0,1fr);max-width:520px}
+.engineering-gallery{grid-column:2/-1;width:100%;min-width:0}
+.engineering-gallery .product-shots{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:0}
+.engineering-item .product-shot span{font-size:7px}
+.timer-graphic{background:radial-gradient(circle,#33232b,#19191d)}
+.timer-orb{width:76px;height:76px;border:1px solid #bd3155;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#f1e9ec;font:24px "DM Mono",monospace;box-shadow:0 0 35px #a6193d33}
+.timer-orb small{font:8px "DM Mono",monospace;color:#d65a78;letter-spacing:.18em}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s ease}
+.reveal.visible{opacity:1;transform:none}
+@media(max-width:720px){
+  .product-shots{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .product-shots-portrait{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .engineering-gallery{grid-column:2/-1}
+  .engineering-gallery .product-shots{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mini-shots{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:420px){
+  .engineering-gallery .product-shots{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
