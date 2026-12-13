@@ -25,6 +25,7 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
    const meta=hero.querySelector(".hero-meta");if(meta)meta.innerHTML="<span><i></i> "+esc(d.hero.city)+"</span><span>"+esc(d.hero.role)+"</span>";
    const links=hero.querySelectorAll(".hero-actions a");if(links[0])links[0].textContent=d.hero.primaryLabel+" ↘";if(links[1]){links[1].textContent=d.hero.secondaryLabel+" ↗";links[1].href=d.hero.github}
   }
+  const ticker=document.querySelector(".ticker-track");if(ticker&&Array.isArray(d.ticker))ticker.innerHTML=[...d.ticker,...d.ticker].map((x,i)=>"<span>"+esc(x)+"</span>"+(i%1===0?"<b>✳</b>":"")).join("");
   const about=document.querySelector("#about");
   if(about&&d.about){
    const h=about.querySelector(".about-grid h2");if(h)h.textContent=d.about.heading;
