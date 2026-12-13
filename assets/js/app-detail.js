@@ -9,7 +9,7 @@ function render(app){
 document.title=app.name+" | MYG Tech";
 document.querySelector('meta[name="description"]').content=app.description;
 document.getElementById("app-github").href="https://github.com/"+app.repo;
-const shots=app.shots.map((shot,i)=>'<a class="screen" href="'+asset(app.slug+"/"+shot[0])+'" data-shot data-alt="'+escapeHtml(shot[1])+'"><img src="'+asset(app.slug+"/"+shot[0])+'" alt="'+escapeHtml(app.name+" — "+shot[1])+'" loading="'+(i<2?"eager":"lazy")+'"><span><b>'+escapeHtml(shot[1])+'</b><i>'+escapeHtml(shot[2])+' ↗</i></span></a>').join("");
+const shots=app.shots.map((shot,i)=>'<a class="screen" href="'+asset((app.imageDir||app.slug)+"/"+shot[0])+'" data-shot data-alt="'+escapeHtml(shot[1])+'"><img src="'+asset(app.slug+"/"+shot[0])+'" alt="'+escapeHtml(app.name+" — "+shot[1])+'" loading="'+(i<2?"eager":"lazy")+'"><span><b>'+escapeHtml(shot[1])+'</b><i>'+escapeHtml(shot[2])+' ↗</i></span></a>').join("");
 const features=app.features.map((f,i)=>'<article class="feature"><small>'+String(i+1).padStart(2,"0")+' / FEATURE</small><h3>'+escapeHtml(f[0])+'</h3><p>'+escapeHtml(f[1])+'</p></article>').join("");
 content.innerHTML=
 '<div class="crumb"><a href="/">MYG TECH</a> / <a href="/#work">UYGULAMALAR</a> / '+escapeHtml(app.category)+'</div>'+

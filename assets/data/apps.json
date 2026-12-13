@@ -301,7 +301,8 @@
       "license": "GNU GPL-3.0. Proje, Artemis Android ve Apollo/Sunshine tabanlı bileşenler içerir; upstream lisans ve bildirimleri depoda belirtilmiştir.",
       "setup": "MyG.MobileMonitor-win-Setup.exe",
       "portable": "MyG.MobileMonitor-win-Portable.zip",
-      "apk": "MyG.MobileMonitor.apk"
+      "apk": "MyG.MobileMonitor.apk",
+      "imageDir": "myg-mobile-monitor"
     },
     {
       "slug": "myg-orkestra",
