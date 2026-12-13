@@ -149,4 +149,4 @@ main,.header,.footer{position:relative;z-index:1}
 .other-products article{background:rgba(29,29,32,.68)!important}
 .product-tile{background:rgba(32,32,35,.72)!important}
 .feature-product{background:linear-gradient(120deg,rgba(33,28,32,.78),rgba(36,34,38,.72))!important}
-.engineering-visual{background-color:rgba(41,38,43,.58)!important}
+.engineering-visual{background:linear-gradient(145deg,rgba(41,38,43,.66),rgba(28,28,32,.60))!important}
