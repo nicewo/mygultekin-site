@@ -1,0 +1,216 @@
+{
+  "version": 1,
+  "updated": "2026-12-14",
+  "home": {
+    "hero": {
+      "eyebrow": "SOFTWARE · ELECTRONICS · ENGINEERING",
+      "title": "Fikirleri",
+      "accent": "çalışan sistemlere",
+      "suffix": "dönüştürüyorum.",
+      "lead": "Elektronikten yazılıma, mikrodenetleyicilerden endüstriyel otomasyona kadar teknoloji katmanlarında çözümler geliştiriyorum.",
+      "city": "KÜTAHYA, TÜRKİYE",
+      "role": "BAĞIMSIZ GELİŞTİRİCİ",
+      "primaryLabel": "Projeleri keşfet",
+      "secondaryLabel": "GitHub profilim",
+      "github": "https://github.com/nicewo"
+    },
+    "ticker": [
+      "EMBEDDED SYSTEMS",
+      "SOFTWARE DEVELOPMENT",
+      "INDUSTRIAL AUTOMATION",
+      "ELECTRONICS DESIGN"
+    ],
+    "about": {
+      "eyebrow": "01 / ABOUT",
+      "label": "HAKKIMDA",
+      "heading": "Donanım ve yazılımın kesişiminde üretmeyi seviyorum.",
+      "paragraphs": [
+        "Ben Muhammed Yusuf Gültekin. Farklı disiplinleri bir araya getirerek gerçek dünyada karşılığı olan teknolojik çözümler tasarlıyorum.",
+        "Bir mikrodenetleyicinin register seviyesinden masaüstü uygulamasının arayüzüne, PCB tasarımından makine otomasyonuna kadar sistemi bir bütün olarak ele alıyorum."
+      ]
+    },
+    "principles": [
+      {
+        "title": "Analiz",
+        "description": "Problemi doğru tanımla."
+      },
+      {
+        "title": "Tasarım",
+        "description": "Sistemi bütün olarak kurgula."
+      },
+      {
+        "title": "Geliştirme",
+        "description": "Fikri çalışan ürüne dönüştür."
+      },
+      {
+        "title": "İyileştirme",
+        "description": "Ölç, test et, geliştir."
+      }
+    ],
+    "expertise": [
+      {
+        "icon": "⌘",
+        "title": "Yazılım Geliştirme",
+        "description": "Masaüstü, web ve uygulama geliştirme; sistem entegrasyonu ve veri odaklı yazılım mimarileri.",
+        "tags": [
+          "C# / .NET",
+          "Node.js",
+          "PHP",
+          "SQL / NoSQL"
+        ]
+      },
+      {
+        "icon": "⌁",
+        "title": "Gömülü Sistemler",
+        "description": "Mikrodenetleyici tabanlı kontrol kartları, haberleşme protokolleri ve gerçek zamanlı uygulamalar.",
+        "tags": [
+          "STM32",
+          "ESP32",
+          "Modbus",
+          "C / C++"
+        ]
+      },
+      {
+        "icon": "⌬",
+        "title": "Elektronik Tasarım",
+        "description": "Elektronik devre tasarımı, PCB geliştirme, prototipleme ve donanım doğrulama.",
+        "tags": [
+          "PCB Design",
+          "Altium",
+          "Prototyping"
+        ]
+      },
+      {
+        "icon": "⎔",
+        "title": "Endüstriyel Otomasyon",
+        "description": "PLC, HMI, SCADA, makine kontrolü ve endüstriyel veri izleme çözümleri.",
+        "tags": [
+          "PLC / HMI",
+          "SCADA",
+          "Industrial IoT"
+        ]
+      },
+      {
+        "icon": "◈",
+        "title": "3D & Mekanik Tasarım",
+        "description": "Ürün ve makine bileşenleri için üç boyutlu modelleme ve tasarım odaklı geliştirme.",
+        "tags": [
+          "SolidWorks",
+          "3D CAD"
+        ]
+      }
+    ],
+    "projectsHeading": "Fikirden ürüne giden yol.",
+    "projectsLead": "Gerçek ihtiyaçlardan doğan yazılımlar, endüstriyel sistemler ve ürün fikirleri.",
+    "engineeringProjects": [
+      {
+        "number": "01",
+        "type": "INDUSTRIAL CONTROL PLATFORM",
+        "title": "VP100 — Vision PLC",
+        "description": "Görüntü işleme, IEC 61131-3 PLC kontrolü, fiziksel I/O ve endüstriyel haberleşmeyi tek runtime mimarisinde birleştiren kontrol platformu.",
+        "tech": [
+          "C / C++",
+          "LINUX",
+          "OPENCV",
+          "IEC 61131-3"
+        ],
+        "status": "IN DEVELOPMENT",
+        "kind": "vp-graphic"
+      },
+      {
+        "number": "02",
+        "type": "INDUSTRIAL MACHINE VISION",
+        "title": "RealVisionLab",
+        "description": "Çoklu kamera görüntüleme, ROI tabanlı kontrol ve görüntü işleme akışlarını Siemens S7 PLC ve UART tabanlı I/O sistemleriyle birleştiren Windows uygulaması.",
+        "tech": [
+          "C#",
+          "SHARP7",
+          "DIRECTSHOW",
+          "ZXING"
+        ],
+        "status": "PUBLIC REPO ↗",
+        "url": "https://github.com/nicewo/RealVisionLab",
+        "kind": "vision-graphic"
+      },
+      {
+        "number": "03",
+        "type": "INDUSTRIAL SOFTWARE",
+        "title": "Makine Operatör Sistemleri",
+        "description": "Laminasyon ve fırın makineleri için WPF operatör arayüzleri, proses takibi, Siemens S7 haberleşmesi ve SQL Server entegrasyonu.",
+        "tech": [
+          "C# / WPF",
+          "SHARP7",
+          "SIEMENS S7",
+          "SQL"
+        ],
+        "status": "PRIVATE PROJECT",
+        "kind": "machine-graphic"
+      },
+      {
+        "number": "04",
+        "type": "MOBILE APPLICATION",
+        "title": "MYG RideR",
+        "description": "Motosiklet sürüşleri için hız göstergesi, rota takibi, GPX dışa aktarma ve sürüş geçmişi odaklı mobil uygulama.",
+        "tech": [
+          ".NET MAUI",
+          "C#",
+          "MVVM",
+          "GPS"
+        ],
+        "status": "GITHUB ↗",
+        "url": "https://github.com/nicewo/MyGRideR",
+        "kind": "rider-graphic"
+      },
+      {
+        "number": "05",
+        "type": "WINDOWS UTILITY",
+        "title": "MyG PC Timer Control",
+        "description": "Windows sistem tepsisi, uzaktan JSON ayarları, süre geri sayımı ve çalışma aralığı dışında ekran kaplama davranışı.",
+        "tech": [
+          "C#",
+          ".NET 8",
+          "WPF",
+          "JSON"
+        ],
+        "status": "GITHUB ↗",
+        "url": "https://github.com/nicewo/MygPcTimerControl",
+        "kind": "timer-graphic"
+      }
+    ],
+    "stackTitle": "Doğru araç, doğru çözüm.",
+    "stackItems": [
+      "C#",
+      "C / C++",
+      ".NET",
+      "STM32",
+      "ESP32",
+      "Node.js",
+      "PHP",
+      "MySQL",
+      "MongoDB",
+      "Modbus",
+      "Altium",
+      "SolidWorks",
+      "PlatformIO",
+      "Next.js"
+    ],
+    "contact": {
+      "eyebrow": "05 / GET IN TOUCH",
+      "lead": "Bir fikrin mi var?",
+      "heading": "Birlikte çalışan bir şeyler üretelim.",
+      "buttonLabel": "GitHub üzerinden ulaş",
+      "github": "https://github.com/nicewo",
+      "emails": [
+        "myusufgultekin@hotmail.com",
+        "muhammedyusufgultekin@gmail.com"
+      ],
+      "phone": "0554 558 08 57",
+      "availability": "YENİ FİKİRLERE AÇIK"
+    },
+    "seo": {
+      "title": "Muhammed Yusuf Gültekin | Software & Electronics Engineer",
+      "description": "Yazılım, elektronik, gömülü sistemler ve endüstriyel otomasyon portfolyosu.",
+      "ogImage": "/assets/images/og-image.png"
+    }
+  }
+}

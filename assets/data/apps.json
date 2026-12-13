@@ -89,7 +89,17 @@
       "notice": "DRC sonuçları elektriksel güvenlik veya mevzuat uygunluğu sertifikası değildir.",
       "license": "GitHub deposu herkese açık olsa da uygulamanın kendi lisans dosyası görünmüyor. Bu nedenle açık kaynak lisansı veya yeniden dağıtım izni iddia edilmiyor.",
       "setup": "MYG.Electrical-win-Setup.exe",
-      "portable": "MYG.Electrical-win-Portable.zip"
+      "portable": "MYG.Electrical-win-Portable.zip",
+      "icon": "/assets/images/myg-electrical-icon.webp",
+      "cardDescription": "Makine imalatı için IEC elektrik şeması çizimi. Otomatik kablolama, çok sayfalı projeler ve vektörel PDF çıktısı.",
+      "cardTags": [
+        "C#",
+        ".NET 10",
+        "WPF",
+        "Windows x64"
+      ],
+      "order": 10,
+      "visible": true
     },
     {
       "slug": "myg-com-manager",
@@ -159,7 +169,17 @@
       "notice": "Otomatik algılama taraması yalnızca okuma sorguları gönderir; toplu yazma gibi yazma işlemleri kullanıcı tarafından ayrıca başlatılır.",
       "license": "Depo herkese açık; ancak uygulamanın kendi kaynak kodu için açık bir lisans beyanı görünmüyor. Bu nedenle açık kaynak lisansı veya yeniden dağıtım izni iddia edilmiyor.",
       "setup": "MyG.ComManager-win-Setup.exe",
-      "portable": "MyG.ComManager-win-Portable.zip"
+      "portable": "MyG.ComManager-win-Portable.zip",
+      "icon": "/assets/images/myg-uart-icon.svg",
+      "cardDescription": "Seri port, Modbus RTU/ASCII ve USB HID için geliştirici haberleşme aracı. Otomatik port ve iletişim parametresi algılama.",
+      "cardTags": [
+        "C#",
+        ".NET 10",
+        "WPF",
+        "Modbus"
+      ],
+      "order": 20,
+      "visible": true
     },
     {
       "slug": "myg-hmi-vnc-panel",
@@ -230,7 +250,17 @@
       "notice": "Bu araç internet üzerinden bulut bağlantısı sağlamaz; ağ yönlendirmesi ve VNC erişimi mevcut yerel ağ yapılandırmasına bağlıdır.",
       "license": "Depo herkese açık; ancak uygulamanın kendi kaynak kodu için açık bir lisans dosyası veya lisans beyanı görünmüyor.",
       "setup": "MYG.HmiVncPanel-win-Setup.exe",
-      "portable": "MYG.HmiVncPanel-win-Portable.zip"
+      "portable": "MYG.HmiVncPanel-win-Portable.zip",
+      "icon": "/assets/images/myg-hmi-vnc-icon.svg",
+      "cardDescription": "Endüstriyel HMI cihazları için VNC bağlantısı, port yönlendirme, bağlantı testi ve tek pencere paylaşımı.",
+      "cardTags": [
+        "C#",
+        ".NET",
+        "VNC",
+        "Windows"
+      ],
+      "order": 30,
+      "visible": true
     },
     {
       "slug": "myg-mobilemonitor",
@@ -302,7 +332,17 @@
       "setup": "MyG.MobileMonitor-win-Setup.exe",
       "portable": "MyG.MobileMonitor-win-Portable.zip",
       "apk": "MyG.MobileMonitor.apk",
-      "imageDir": "myg-mobile-monitor"
+      "imageDir": "myg-mobile-monitor",
+      "icon": "/assets/images/myg-mobilemonitor-icon.svg",
+      "cardDescription": "Android telefon ve tabletleri Windows bilgisayara Wi-Fi veya USB üzerinden ek monitör olarak bağlar.",
+      "cardTags": [
+        "Windows",
+        "Android",
+        ".NET",
+        "Wi-Fi / USB"
+      ],
+      "order": 40,
+      "visible": true
     },
     {
       "slug": "myg-orkestra",
@@ -378,7 +418,17 @@
       "notice": "Modeller sohbet modunda bilgisayarda işlem yapmaz. Abonelikle kullanım ilgili sağlayıcının koşullarına ve kullanım limitlerine tabidir; Orkestra resmi CLI programlarını değiştirmeden çalıştırır.",
       "license": "Kaynak kodu MIT lisansıyla yayınlanmıştır; depodaki LICENSE dosyasında incelenebilir.",
       "setup": "MyG.Orkestra-win-Setup.exe",
-      "portable": "MyG.Orkestra-win-Portable.zip"
+      "portable": "MyG.Orkestra-win-Portable.zip",
+      "icon": "/assets/images/myg-orkestra-icon.svg",
+      "cardDescription": "GPT ve Claude aynı sohbette: Tekli, Karşılaştır ve Orkestra modları. Abonelik veya API ile çalışır.",
+      "cardTags": [
+        "C#",
+        ".NET 10",
+        "WPF",
+        "GPT + Claude"
+      ],
+      "order": 50,
+      "visible": true
     },
     {
       "slug": "myg-siparis-form",
@@ -453,7 +503,17 @@
       "notice": "Bulut klasörü eşitlemesi OneDrive/Google Drive/Dropbox istemcisinin dosyaları senkronize etmesine dayanır; uygulama kendi bulut sunucusunu barındırmaz.",
       "license": "GNU GPL v3. Kaynak kodu ve lisans metni GitHub deposunda bulunur.",
       "setup": "MyG.SiparisForm-win-Setup.exe",
-      "portable": "MyG.SiparisForm-win-Portable.zip"
+      "portable": "MyG.SiparisForm-win-Portable.zip",
+      "icon": "/assets/images/myg-siparis-form-icon.svg",
+      "cardDescription": "Ortak malzeme kataloğundan sipariş listesi oluşturma, Excel ve PDF çıktısı alma.",
+      "cardTags": [
+        "C#",
+        ".NET 10",
+        "WPF",
+        "Excel / PDF"
+      ],
+      "order": 60,
+      "visible": true
     }
   ]
 }
