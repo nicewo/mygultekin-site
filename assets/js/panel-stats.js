@@ -89,27 +89,16 @@ export function initStats({ db, fs, status }) {
   let ghCache = null;
   async function fetchGithub(repos) {
     if (ghCache) return ghCache;
+    const res = await fetch("/assets/data/github-downloads.json", { cache: "no-store" });
+    if (!res.ok) throw new Error(`GitHub indirme özeti okunamadı (${res.status})`);
+    const snapshot = await res.json();
+    const source = snapshot.repos || {};
     const out = {};
-    await Promise.all(repos.map(async repo => {
-      try {
-        const res = await fetch(`https://api.github.com/repos/${repo}/releases?per_page=100`, { headers: { Accept: "application/vnd.github+json" } });
-        if (!res.ok) throw new Error(res.status);
-        const rels = await res.json();
-        const assets = {};
-        let total = 0, latest = 0, latestTag = "";
-        rels.filter(r => !r.draft).forEach((r, i) => {
-          for (const a of r.assets || []) {
-            const kind = kindOf(a.name);
-            assets[kind] = (assets[kind] || 0) + a.download_count;
-            // Güncelleme dosyaları (RELEASES, *.json, *.nupkg) kurulu uygulamaların otomatik kontrolüdür, kişi sayılmaz.
-            if (kind !== "Güncelleme") { total += a.download_count; if (i === 0) latest += a.download_count; }
-          }
-          if (i === 0) latestTag = r.tag_name;
-        });
-        out[repo] = { total, latest, latestTag, assets, releases: rels.length };
-      } catch (e) { out[repo] = { error: String(e.message || e) }; }
-    }));
-    return (ghCache = out);
+    for (const repo of repos) {
+      out[repo] = source[repo] || { total: 0, latest: 0, latestTag: "", assets: {}, releases: 0 };
+    }
+    ghCache = out;
+    return ghCache;
   }
   function kindOf(name) {
     if (/setup\.exe$/i.test(name)) return "Kurulum";
