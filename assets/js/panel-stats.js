@@ -101,8 +101,8 @@ export function initStats({ db, fs, status }) {
           for (const a of r.assets || []) {
             const kind = kindOf(a.name);
             assets[kind] = (assets[kind] || 0) + a.download_count;
-            total += a.download_count;
-            if (i === 0) latest += a.download_count;
+            // Güncelleme dosyaları (RELEASES, *.json, *.nupkg) kurulu uygulamaların otomatik kontrolüdür, kişi sayılmaz.
+            if (kind !== "Güncelleme") { total += a.download_count; if (i === 0) latest += a.download_count; }
           }
           if (i === 0) latestTag = r.tag_name;
         });
@@ -243,7 +243,7 @@ export function initStats({ db, fs, status }) {
 
     out.push(section(data.days ? "Günlük ziyaret" : "Bugün saatlik ziyaret", chart(a.buckets)));
     out.push(section("Uygulama indirmeleri", downloadsTable(a, gh),
-      "Siteden: seçili aralıkta bu sitedeki indirme düğmesine tıklama. GitHub: tüm zamanlar, tüm sürümler (siteden ve doğrudan GitHub'dan gelenler birlikte)."));
+      "Siteden: seçili aralıkta bu sitedeki indirme düğmesine tıklama (senin cihazların hariç). GitHub indirme: tüm zamanlar, tüm sürümlerde kurulum + portable + APK (senin indirmelerin ve otomatik araçlar dahil). Güncelleme isteği: kurulu uygulamaların otomatik güncelleme kontrolü; kişi sayısı değildir."));
 
     const grid = el("div", "stats-grid");
     grid.append(
@@ -299,7 +299,7 @@ export function initStats({ db, fs, status }) {
     const wrap = el("div", "stats-table-wrap");
     const t = el("table", "stats-table");
     const head = el("tr");
-    ["Uygulama", "Siteden", "Kurulum", "Portable", "Android", "GitHub toplam", "Son sürüm"].forEach(h => head.append(el("th", "", h)));
+    ["Uygulama", "Siteden", "Kurulum", "Portable", "Android", "GitHub indirme", "Son sürüm", "Güncelleme isteği"].forEach(h => head.append(el("th", "", h)));
     t.append(head);
     const repos = Object.keys(gh);
     const byRepo = new Map();
@@ -316,11 +316,12 @@ export function initStats({ db, fs, status }) {
       const tr = el("tr");
       tr.append(el("td", "", appName(repo)), el("td", "num", fmt(s.total)),
         el("td", "num", fmt(s.Kurulum || 0)), el("td", "num", fmt(s.Portable || 0)), el("td", "num", fmt(s.Android || 0)));
-      if (g.error) { const td = el("td", "", "GitHub'a ulaşılamadı"); td.colSpan = 2; tr.append(td); }
+      if (g.error) { const td = el("td", "", "GitHub'a ulaşılamadı"); td.colSpan = 3; tr.append(td); }
       else {
         const parts = Object.entries(g.assets || {}).filter(([k]) => k !== "Güncelleme").map(([k, n]) => `${k} ${fmt(n)}`).join(" · ");
         const td = el("td", "num", fmt(g.total || 0)); td.title = parts + (g.assets && g.assets["Güncelleme"] ? ` · otomatik güncelleme dosyaları ${fmt(g.assets["Güncelleme"])}` : "");
-        tr.append(td, el("td", "num", g.latestTag ? `${fmt(g.latest)} (${g.latestTag})` : "—"));
+        tr.append(td, el("td", "num", g.latestTag ? `${fmt(g.latest)} (${g.latestTag})` : "—"),
+          el("td", "num", fmt((g.assets && g.assets["Güncelleme"]) || 0)));
       }
       t.append(tr);
     }
