@@ -111,7 +111,7 @@ export function initCms({db,fs,status}){
     const wrap=el("div","cms-field"),label=el("label","",fieldLabel(path[path.length-1]||"Liste"));
     const area=el("textarea","");area.dataset.path=JSON.stringify(path);
     const simple=obj.every(x=>typeof x==="string"||typeof x==="number"||typeof x==="boolean");
-    area.dataset.kind=simple?"lines":"json";area.value=simple?obj.join("\\n"):JSON.stringify(obj,null,2);
+    area.dataset.kind=simple?"lines":"json";area.value=simple?obj.join("\n"):JSON.stringify(obj,null,2);
     wrap.append(label,area);if(!simple)wrap.append(el("small","","Nesne dizisi: JSON biçiminde düzenlenir."));(group||fields).append(wrap);return;
    }
    if(obj&&typeof obj==="object"){
@@ -135,7 +135,7 @@ export function initCms({db,fs,status}){
    const path=JSON.parse(input.dataset.path);let v;
    if(input.dataset.kind==="boolean")v=input.checked;
    else if(input.dataset.kind==="number")v=input.value===""?0:Number(input.value);
-   else if(input.dataset.kind==="lines")v=input.value.split(/\\r?\\n/).map(x=>x.trim()).filter(Boolean);
+   else if(input.dataset.kind==="lines")v=input.value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
    else if(input.dataset.kind==="json"){try{v=JSON.parse(input.value)}catch{throw new Error("JSON dizi alanlarından biri hatalı: "+path.join("."))}}
    else v=input.value;
    let target=value;for(let i=0;i<path.length-1;i++)target=target[path[i]];
