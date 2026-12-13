@@ -96,7 +96,7 @@ export function initCms({db,fs,status}){
   let value;try{value=JSON.parse(editor.value)}catch(err){statusLine.textContent="JSON biçimi hatalı: "+err.message;statusLine.classList.add("error");return}
   if(!value||Array.isArray(value)||typeof value!=="object"){statusLine.textContent="Kök değer bir JSON nesnesi olmalı.";statusLine.classList.add("error");return}
   try{
-   await fs.setDoc(docRef(activeType,activeId),{...value,updatedAt:fs.serverTimestamp()},{merge:false});
+   const collectionName=activeType==="_products"?"products":activeType;\n   await fs.setDoc(docRef(collectionName,activeId),{...value,updatedAt:fs.serverTimestamp()},{merge:false});
    status("İçerik Firestore'a kaydedildi.");
    await load();
   }catch(err){statusLine.textContent="Kaydedilemedi: "+(err.code||err.message);statusLine.classList.add("error")}
