@@ -95,7 +95,10 @@
     .stats-tip b{color:var(--text);font-weight:600}
     [hidden]{display:none!important}
   </style>
-</head>
+
+<style>
+.panel-main{max-width:1440px;margin:auto;padding-left:24px;padding-right:24px}
+</style></head>
 <body>
   <div class="site-shell">
     <header class="topbar">
@@ -127,9 +130,11 @@
       <!-- Panel -->
       <section id="view-panel" hidden style="display:grid;gap:24px">
         <div class="panel-tabs" role="tablist">
-          <button type="button" role="tab" id="tab-apps" aria-selected="true" aria-controls="pane-apps">Uygulamalar</button>
+          <button type="button" role="tab" id="tab-cms" aria-selected="false" aria-controls="pane-cms">Site Dashboard</button>
+          <button type="button" role="tab" id="tab-apps" aria-selected="true" aria-controls="pane-apps">Panel araçları</button>
           <button type="button" role="tab" id="tab-stats" aria-selected="false" aria-controls="pane-stats">İstatistik</button>
         </div>
+        <div id="pane-cms" role="tabpanel" aria-labelledby="tab-cms" hidden><div id="cms-root"></div></div>
         <div id="pane-stats" role="tabpanel" aria-labelledby="tab-stats" hidden><div id="stats-root"></div></div>
         <div id="pane-apps" role="tabpanel" aria-labelledby="tab-apps" style="display:grid;gap:24px">
         <div class="app-grid" id="app-grid"></div>
@@ -159,6 +164,6 @@
       </section>
     </main>
   </div>
-  <script type="module" src="/assets/js/panel.js?v=7"></script>
+  <script type="module" src="/assets/js/panel.js?v=8"></script>
 </body>
 </html>

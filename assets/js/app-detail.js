@@ -58,9 +58,18 @@ if(app.apk){const apkLinks=content.querySelectorAll("[data-apk-download]");apkLi
 const status=$("[data-release-status]");if(status)status.textContent="GitHub Releases üzerinden doğrulandı";
 }).catch(()=>{const s=$("[data-release-status]");if(s)s.textContent="Sürüm bilgisi alınamadı. GitHub Releases sayfasını açarak kontrol edebilirsin."});
 }
-fetch("/assets/data/apps.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error("JSON "+r.status);return r.json()}).then(db=>{
-const app=db.apps.find(x=>x.slug===slug);
-if(!app){content.innerHTML='<div class="section"><div class="eyebrow">ERROR / 404</div><h1>Uygulama bulunamadı.</h1><a class="app-btn" href="/">Ana sayfaya dön ↗</a></div>';return}
-render(app);
-}).catch(()=>{content.innerHTML='<div class="section"><h1>Uygulama yüklenemedi.</h1><p>Uygulama verileri şu anda alınamıyor.</p><a href="/">Ana sayfaya dön</a></div>'});
+async function loadApp(){
+ try{
+  const c=await fetch("/__/firebase/init.json");if(c.ok){
+   const config=await c.json();
+   const [{initializeApp},{getFirestore,doc,getDoc}]=await Promise.all([import("https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js"),import("https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js")]);
+   const app=initializeApp(config);const snap=await getDoc(doc(getFirestore(app),"products",slug));
+   if(snap.exists()){render(snap.data());return}
+  }
+ }catch(e){console.warn("Firestore product fallback",e)}
+ const r=await fetch("/assets/data/apps.json",{cache:"no-cache"});if(!r.ok)throw new Error("JSON "+r.status);
+ const db=await r.json();const product=db.apps.find(x=>x.slug===slug);
+ if(!product)throw new Error("Product not found");render(product);
+}
+loadApp().catch(()=>{content.innerHTML='<div class="section"><h1>Uygulama yüklenemedi.</h1><p>Uygulama verileri şu anda alınamıyor.</p><a href="/">Ana sayfaya dön</a></div>'});
 })();
