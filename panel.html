@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/style.css?v=7">
+  <link rel="stylesheet" href="/assets/css/style.css?v=9">
   <style>
     .panel-main{min-height:calc(100vh - 120px);padding:48px 0 80px;display:grid;align-content:start;gap:24px}
     .panel-main h1{font-size:clamp(34px,6vw,52px);margin:0}
@@ -51,6 +51,48 @@
     @media(max-width:600px){.panel-form-grid{grid-template-columns:1fr 1fr}.panel-form-grid label:first-child{grid-column:1/-1}}
     .panel-btn-plain{background:none;border:1px solid var(--line);color:var(--text);font:600 14px var(--sans);padding:12px 18px;cursor:pointer;min-height:44px}
     .panel-btn-plain:hover{border-color:var(--accent)}
+    .panel-tabs{display:flex;gap:6px;border-bottom:1px solid var(--line)}
+    .panel-tabs button{background:none;border:0;border-bottom:2px solid transparent;color:var(--muted);font:600 15px var(--sans);padding:12px 16px;cursor:pointer;min-height:44px}
+    .panel-tabs button[aria-selected=true]{color:var(--text);border-bottom-color:var(--accent)}
+    #stats-root{display:grid;gap:18px}
+    .stats-bar{display:flex;gap:8px;flex-wrap:wrap}
+    .stats-range{background:none;border:1px solid var(--line);color:var(--body);font:500 13px var(--mono);padding:9px 14px;cursor:pointer;min-height:40px}
+    .stats-range.active{background:var(--accent);border-color:var(--accent);color:#fff}
+    .stats-refresh{margin-left:auto}
+    .stats-body{display:grid;gap:18px}
+    .stats-note{margin:0;font:400 12px/1.6 var(--mono);color:var(--soft)}
+    .stats-note.error{color:var(--accent-light)}
+    .stats-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+    .stats-tile{background:var(--panel);border:1px solid var(--line);padding:18px;display:grid;gap:6px}
+    .stats-tile small{font:500 11px var(--mono);letter-spacing:.12em;color:var(--soft)}
+    .stats-tile strong{font-size:32px;line-height:1.1;font-weight:700;color:var(--text);letter-spacing:-.02em}
+    .stats-tile span{font-size:13px;color:var(--body)}
+    .stats-box{background:var(--panel);border:1px solid var(--line);padding:20px;display:grid;gap:12px;align-content:start;min-width:0}
+    .stats-box h3{margin:0;font-size:16px;color:var(--text)}
+    .stats-hint{margin:-6px 0 0;font-size:12.5px;line-height:1.5;color:var(--soft)}
+    .stats-empty{margin:0;color:var(--soft);font-size:14px}
+    .stats-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+    .stats-list{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+    .stats-list li{display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-size:14px;color:var(--body)}
+    .stats-list .stats-k{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .stats-list b{font:500 13px var(--mono);color:var(--text)}
+    .stats-list i{grid-column:1/-1;height:4px;border-radius:2px;background:linear-gradient(90deg,#A6193D,#D65A78)}
+    .stats-list .stats-more{display:block;color:var(--soft);font-size:12.5px}
+    .stats-table-wrap{overflow-x:auto}
+    .stats-table{width:100%;border-collapse:collapse;font-size:14px}
+    .stats-table th{text-align:left;font:500 11px var(--mono);letter-spacing:.1em;color:var(--soft);padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+    .stats-table td{padding:9px 10px;border-bottom:1px solid var(--line);color:var(--body);vertical-align:top}
+    .stats-table td.num{font-family:var(--mono);color:var(--text);white-space:nowrap}
+    .stats-table tr:hover td{background:rgba(255,255,255,.02)}
+    .stats-chart-wrap{position:relative}
+    .stats-chart{width:100%;height:auto;display:block;touch-action:pan-y}
+    .stats-chart .grid{stroke:rgba(193,200,208,.10)}
+    .stats-chart .axis{fill:var(--soft);font:11px var(--mono)}
+    .stats-chart .cross{stroke:rgba(193,200,208,.35)}
+    .stats-legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--body);margin-bottom:6px}
+    .stats-legend i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:7px;vertical-align:middle}
+    .stats-tip{position:absolute;top:30px;background:var(--ink);border:1px solid var(--line);padding:10px 12px;display:grid;gap:3px;font-size:13px;color:var(--body);pointer-events:none;min-width:130px}
+    .stats-tip b{color:var(--text);font-weight:600}
     [hidden]{display:none!important}
   </style>
 </head>
@@ -84,6 +126,12 @@
 
       <!-- Panel -->
       <section id="view-panel" hidden style="display:grid;gap:24px">
+        <div class="panel-tabs" role="tablist">
+          <button type="button" role="tab" id="tab-apps" aria-selected="true" aria-controls="pane-apps">Uygulamalar</button>
+          <button type="button" role="tab" id="tab-stats" aria-selected="false" aria-controls="pane-stats">İstatistik</button>
+        </div>
+        <div id="pane-stats" role="tabpanel" aria-labelledby="tab-stats" hidden><div id="stats-root"></div></div>
+        <div id="pane-apps" role="tabpanel" aria-labelledby="tab-apps" style="display:grid;gap:24px">
         <div class="app-grid" id="app-grid"></div>
 
         <div class="panel-box" id="app-form-box" hidden>
@@ -106,10 +154,11 @@
           </form>
         </div>
 
+        </div>
         <div class="panel-row"><button class="panel-btn-plain" id="btn-logout" type="button">Çıkış yap</button></div>
       </section>
     </main>
   </div>
-  <script type="module" src="/assets/js/panel.js?v=4"></script>
+  <script type="module" src="/assets/js/panel.js?v=5"></script>
 </body>
 </html>

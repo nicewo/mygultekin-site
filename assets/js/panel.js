@@ -1,6 +1,7 @@
 // MYG Tech private panel — Google sign-in + Firestore (admins/{uid} allowlist).
 // The real protection is firestore.rules; hiding the page is only convenience.
 const SDK = "https://www.gstatic.com/firebasejs/13.4.0";
+import { initStats } from "./panel-stats.js?v=1";
 const $ = id => document.getElementById(id);
 const views = ["view-login", "view-denied", "view-panel"];
 const LOCAL = location.hostname === "localhost" || location.hostname === "127.0.0.1";
@@ -60,6 +61,18 @@ async function main() {
   const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
   let unsubscribe = null;
   let editingId = null;
+  let stats = null;
+
+  function selectTab(name) {
+    for (const t of ["apps", "stats"]) {
+      $(`tab-${t}`).setAttribute("aria-selected", String(t === name));
+      $(`pane-${t}`).hidden = t !== name;
+    }
+    if (name === "stats" && stats) stats.show();
+    history.replaceState(null, "", name === "stats" ? "#istatistik" : location.pathname);
+  }
+  $("tab-apps").addEventListener("click", () => selectTab("apps"));
+  $("tab-stats").addEventListener("click", () => selectTab("stats"));
 
   auth.getRedirectResult(authI).catch(err => status(`Giriş başarısız: ${err.code || err.message}`, true));
 
@@ -111,6 +124,8 @@ async function main() {
 
     remember(true);
     show("view-panel"); status("");
+    if (!stats) stats = initStats({ db, fs, status });
+    if (location.hash === "#istatistik") selectTab("stats");
     const q = fs.query(fs.collection(db, "apps"), fs.orderBy("order"));
     unsubscribe = fs.onSnapshot(q, snap => renderCards(snap.docs), err => status(`Kartlar okunamadı: ${err.code}`, true));
   });

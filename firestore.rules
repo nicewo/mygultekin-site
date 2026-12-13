@@ -36,6 +36,32 @@ service cloud.firestore {
       allow create, update: if isAdmin() && validApp(request.resource.data);
     }
 
+    // Anonim ziyaret istatistiği (assets/js/stats.js). Herkes YALNIZCA ekleyebilir, sadece yönetici okur.
+    // Alanlar ve boyutlar sıkı: kişisel veri, IP veya serbest metin yazılamaz.
+    function optStr(d, k, n) { return !(k in d) || (d[k] is string && d[k].size() <= n); }
+    function optBool(d, k) { return !(k in d) || d[k] is bool; }
+    function optInt(d, k, lo, hi) { return !(k in d) || (d[k] is int && d[k] >= lo && d[k] <= hi); }
+    function validEvent(d) {
+      return d.keys().hasAll(['t', 'v', 's', 'p', 'ts'])
+        && d.keys().hasOnly(['t', 'v', 's', 'p', 'ts', 'n', 'ns', 'r', 'u', 'd', 'o', 'b', 'l', 'tz', 'w', 'a', 'k', 'c', 'x', 'sc'])
+        && d.t in ['view', 'download', 'click', 'contact', 'section', 'gallery', 'install', 'leave']
+        && d.v is string && d.v.matches('^[a-z0-9]{12}$')
+        && d.s is string && d.s.matches('^[a-z0-9]{12}$')
+        && d.p is string && d.p.size() <= 100
+        && d.ts == request.time
+        && optBool(d, 'n') && optBool(d, 'ns') && optBool(d, 'a')
+        && optStr(d, 'r', 100) && optStr(d, 'u', 60) && optStr(d, 'o', 20) && optStr(d, 'b', 20)
+        && optStr(d, 'l', 10) && optStr(d, 'tz', 40) && optStr(d, 'k', 120) && optStr(d, 'c', 40)
+        && (!('d' in d) || d.d in ['mobile', 'tablet', 'desktop'])
+        && optInt(d, 'w', 0, 9999) && optInt(d, 'x', 0, 86400) && optInt(d, 'sc', 0, 100);
+    }
+
+    match /events/{eventId} {
+      allow create: if validEvent(request.resource.data);
+      allow read, delete: if isAdmin();
+      allow update: if false;
+    }
+
     // Geri kalan her şey kapalı.
     match /{document=**} {
       allow read, write: if false;

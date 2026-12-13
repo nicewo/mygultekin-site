@@ -111,3 +111,5 @@
 .shot-lightbox[data-single] .lb-prev,.shot-lightbox[data-single] .lb-next{display:none}
 @media(max-width:760px){.product-shots{grid-template-columns:1fr;gap:10px}.shot-lightbox[open]{padding:64px 10px 18px}.shot-lightbox .lb-prev,.shot-lightbox .lb-next{top:auto;bottom:14px;transform:none}}
 .product-shots-light .product-shot img{background:#fff;object-fit:contain;object-position:center}
+
+.footer-privacy{margin:-6px 0 26px;font:.6875rem/1.6 var(--mono);letter-spacing:.03em;color:var(--soft)}

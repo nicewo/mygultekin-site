@@ -57,6 +57,8 @@ mygultekin-site/
 │   ├── css/style.css
 │   ├── js/main.js          # site: animasyon, menü, sürüm rozeti, iletişim, SW kaydı
 │   ├── js/panel.js         # panel: Google giriş + Firestore kartlar
+│   ├── js/panel-stats.js   # panel: İstatistik sekmesi
+│   ├── js/stats.js         # anonim ziyaret istatistiği (events)
 │   ├── images/             # logo, monogram, PWA ikonları, ürün ikonları, og-image.png (1200×630)
 │   └── myg-project-banner.svg   # README görseli (yayına çıkmaz)
 ├── scripts/inject-release.sh    # CI: sürüm rozetini yayın anında günceller
@@ -115,6 +117,17 @@ Firebase konsolunda: **Authentication → Sign-in method → Google** açık, **
 `firebase.json` tüm yanıtlara `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`,
 `X-Frame-Options: SAMEORIGIN` ve `frame-ancestors 'self'` CSP'si ekler (HSTS'yi Firebase kendisi ekler).
 Firebase Auth kendi giriş sayfasını aynı alan adında iframe içinde açtığı için `SAMEORIGIN` seçildi; `DENY` yapma.
+
+## İstatistik (panel → İstatistik sekmesi)
+
+- `assets/js/stats.js` ana sayfada ve 404'te anonim olay yazar: sayfa görüntüleme, görülen bölüm/ürün kartı, indirme
+  (GitHub release linkleri), dış bağlantı ve iletişim tıklaması, galeri açılışı, PWA kurulumu, sayfada kalma süresi ve kaydırma.
+- Olaylar Firestore `events` koleksiyonuna REST ile yazılır (SDK yüklenmez). Çerez yok, IP saklanmaz; ziyaretçi kimliği
+  tarayıcıda rastgele bir sayıdır. Panelde giriş yapılmış cihazlar, Do Not Track/GPC açık tarayıcılar ve botlar sayılmaz.
+- `firestore.rules`: herkes yalnızca **ekleyebilir** (alanlar, türler, boyutlar sıkı; sunucu zamanı zorunlu), sadece yönetici okur/siler.
+- Panel ekranı (`assets/js/panel-stats.js`): ziyaretçi/oturum/süre, günlük grafik, kaynak, bölge (saat dilimi), cihaz, işletim sistemi,
+  tarayıcı, dil, görülen bölümler, son oturumlar ve uygulama bazında indirmeler (siteden + GitHub release `download_count`, tüm zamanlar).
+- Kurallar değişince elle yayınla: `firebase deploy --only firestore:rules --project mygultekin-1ce3f`
 
 ## Uygulama olarak kurma (PWA)
 
