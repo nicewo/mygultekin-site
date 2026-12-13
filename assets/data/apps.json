@@ -1,0 +1,458 @@
+{
+  "updated": "2026-12-14",
+  "apps": [
+    {
+      "slug": "myg-electrical",
+      "name": "MYG Electrical",
+      "title": "MYG<br>Electrical",
+      "category": "ELEKTRİK ŞEMA TASARIMI",
+      "kicker": "MYG SOFTWARE / ELEKTRİK ŞEMA TASARIMI",
+      "description": "Makine imalatı, pano üretimi ve otomasyon projeleri için geliştirilmiş Windows tabanlı elektrik şeması tasarım aracı. IEC sembolleri, cihaz kütüphanesi, otomatik kablolama ve çok sayfalı proje yönetimini tek bir masaüstü uygulamasında birleştirir.",
+      "hero": "/assets/images/apps/myg-electrical/01-sema-editoru.webp",
+      "heroAlt": "MYG Electrical uygulama arayüzü ve şema editörü",
+      "visualLabel": "ELEKTRİK ŞEMA TASARIMI",
+      "repo": "nicewo/MYG.Electrical",
+      "tags": [
+        "Windows 10 / 11 · x64",
+        "C# · .NET 10 · WPF",
+        "GitHub public · Lisans beyanı yok"
+      ],
+      "features": [
+        [
+          "IEC sembol ve cihaz kütüphanesi",
+          "113 IEC 60617 sembolü ve 63 genel cihaz şablonu; kategori, üretici, arama, favoriler ve sürükle-bırak yerleştirme."
+        ],
+        [
+          "Geometrik otomatik kablolama",
+          "Birbirine bakan pinleri otomatik bağlar; cihazlar taşındığında kablolar güncellenir. Dirsek, T ve çapraz bağlantı davranışları desteklenir."
+        ],
+        [
+          "Çok sayfalı proje yönetimi",
+          "Kapak ve şema sayfaları, sayfa bağlantıları, çapraz referanslar ve tek dosyada taşınabilen proje yapısı."
+        ],
+        [
+          "Kontrol ve raporlama",
+          "DRC kontrolleri, cihaz/BOM/klemens/kablo/PLC I/O listeleri ve Excel/CSV dışa aktarımı."
+        ],
+        [
+          "PDF çıktısı",
+          "Ölçekli, antetli, sayfa numaralı vektörel PDF çıktısı."
+        ],
+        [
+          "Özelleştirilebilir kütüphane",
+          "Semboller ve cihazlar JSON dosyalarıyla genişletilebilir; kütüphane klasörü ortak klasör olarak kullanılabilir."
+        ]
+      ],
+      "shots": [
+        [
+          "01-sema-editoru.webp",
+          "Şema editörü ve sembol kütüphanesi",
+          "UYGULAMA İÇİ"
+        ],
+        [
+          "02-cihaz-ozellikleri.webp",
+          "Cihaz ve parça özellikleri",
+          "UYGULAMA İÇİ"
+        ],
+        [
+          "03-pompa-istasyonu.webp",
+          "PLC dijital giriş şeması",
+          "UYGULAMA İÇİ"
+        ],
+        [
+          "eplan-gorunum.webp",
+          "Proje sayfası görünümü",
+          "UYGULAMA İÇİ"
+        ],
+        [
+          "pdf-sema.webp",
+          "Vektörel PDF şema çıktısı",
+          "PDF ÇIKTISI"
+        ],
+        [
+          "pdf-kapak.webp",
+          "Proje kapak sayfası",
+          "PDF ÇIKTISI"
+        ]
+      ],
+      "audience": [
+        "Makine kumanda ve güç devrelerinin çizimi",
+        "Pano imalatı ve servis dokümantasyonu",
+        "Küçük ve orta ölçekli makine projeleri",
+        "Elektrik-elektronik ve mekatronik eğitimi"
+      ],
+      "requirements": [
+        "Windows 10 veya Windows 11, 64-bit",
+        "x64 masaüstü ortamı",
+        "Kurulum paketi .NET çalışma bileşenlerini içerir"
+      ],
+      "notice": "DRC sonuçları elektriksel güvenlik veya mevzuat uygunluğu sertifikası değildir.",
+      "license": "GitHub deposu herkese açık olsa da uygulamanın kendi lisans dosyası görünmüyor. Bu nedenle açık kaynak lisansı veya yeniden dağıtım izni iddia edilmiyor.",
+      "setup": "MYG.Electrical-win-Setup.exe",
+      "portable": "MYG.Electrical-win-Portable.zip"
+    },
+    {
+      "slug": "myg-com-manager",
+      "name": "MyG Com Manager",
+      "title": "MyG<br>Com Manager",
+      "category": "SERİ HABERLEŞME / MODBUS",
+      "kicker": "MYG SOFTWARE / SERİ HABERLEŞME / MODBUS",
+      "description": "PLC, mikrodenetleyici, sürücü ve saha cihazlarıyla çalışan geliştiriciler için seri haberleşme ve protokol analiz aracı. Terminal, Modbus RTU master, USB HID ve otomatik hat ayarı keşfini aynı Windows uygulamasında toplar.",
+      "hero": "/assets/images/apps/myg-com-manager/02-modbus-rtu.webp",
+      "heroAlt": "MyG Com Manager Modbus RTU master ekranı",
+      "visualLabel": "SERİ HABERLEŞME / MODBUS",
+      "repo": "nicewo/MyG.ComManager",
+      "tags": [
+        "Windows 10 / 11",
+        "C# · .NET 10 · WPF",
+        "GitHub public · Lisans beyanı yok"
+      ],
+      "features": [
+        [
+          "Seri port terminali",
+          "COM portları cihaz adı, üretici, VID/PID bilgisiyle listeler; baud, parity, stop bit ve akış kontrolünü ayarlama."
+        ],
+        [
+          "HEX / metin gönderme",
+          "HEX, metin ve kaçış dizileri; CR/LF seçenekleri, CRC16 Modbus, XOR ve toplam ekleme, periyodik gönderim."
+        ],
+        [
+          "Modbus RTU master",
+          "Coil, discrete input, holding/input register okuma; tekli ve çoklu yazma; UInt16, Int16, HEX, Binary, 32-bit ve Float32 formatları."
+        ],
+        [
+          "Otomatik haberleşme algılama",
+          "Baud rate, parity ve protokol biçimlerini salt-okuma sorgularıyla tarama; pasif dinleme ile hatta konuşan master'ı analiz etme."
+        ],
+        [
+          "Modbus toplu aktarım",
+          "Register/bit bloklarını CSV ile dışa/içe aktarma, farklı slave'e toplu yazma ve isteğe bağlı geri okuma doğrulaması."
+        ],
+        [
+          "Delta DVP ve USB HID",
+          "D/M/X/Y/T/C/S adreslerini Modbus adresine dönüştürme; HID cihaz raporlarını HEX olarak izleme ve gönderme."
+        ]
+      ],
+      "shots": [
+        [
+          "01-seri-terminal.webp",
+          "Seri terminal ve HEX trafik",
+          "UYGULAMA İÇİ"
+        ],
+        [
+          "02-modbus-rtu.webp",
+          "Modbus RTU master",
+          "UYGULAMA İÇİ"
+        ]
+      ],
+      "audience": [
+        "RS-485 dönüştürücü ve seri cihaz testleri",
+        "Modbus RTU cihaz devreye alma ve arıza teşhisi",
+        "Delta DVP register erişimi ve toplu aktarım",
+        "Gömülü kart ve USB HID geliştirme"
+      ],
+      "requirements": [
+        "Windows 10 / 11",
+        "USB–RS485 veya USB–UART adaptörü (donanıma göre)",
+        "Kurulum paketi .NET bileşenlerini içerir"
+      ],
+      "notice": "Otomatik algılama taraması yalnızca okuma sorguları gönderir; toplu yazma gibi yazma işlemleri kullanıcı tarafından ayrıca başlatılır.",
+      "license": "Depo herkese açık; ancak uygulamanın kendi kaynak kodu için açık bir lisans beyanı görünmüyor. Bu nedenle açık kaynak lisansı veya yeniden dağıtım izni iddia edilmiyor.",
+      "setup": "MyG.ComManager-win-Setup.exe",
+      "portable": "MyG.ComManager-win-Portable.zip"
+    },
+    {
+      "slug": "myg-hmi-vnc-panel",
+      "name": "MYG HMI VNC Panel",
+      "title": "MYG<br>HMI VNC Panel",
+      "category": "ENDÜSTRİYEL HMI / UZAK ERİŞİM",
+      "kicker": "MYG SOFTWARE / ENDÜSTRİYEL HMI / UZAK ERİŞİM",
+      "description": "Ethernet üzerinden erişilen endüstriyel HMI cihazları ile telefon arasında Windows PC'yi köprü olarak kullanır. VNC port yönlendirme, ağ tarama, bağlantı testi ve tek pencere paylaşımını tek panelde yönetir.",
+      "hero": "/assets/images/apps/myg-hmi-vnc-panel/01-hmi-yonlendirme.webp",
+      "heroAlt": "MYG HMI VNC Panel HMI yönlendirme arayüzü",
+      "visualLabel": "ENDÜSTRİYEL HMI / UZAK ERİŞİM",
+      "repo": "nicewo/MYG.HmiVncPanel",
+      "tags": [
+        "Windows 10 / 11 · x64",
+        "C# · .NET 10 · WPF",
+        "GitHub public · Lisans beyanı yok"
+      ],
+      "features": [
+        [
+          "HMI VNC port yönlendirme",
+          "Telefonun VNC istemcisini PC'nin 5900 portu üzerinden HMI'nin VNC servisine yönlendirir."
+        ],
+        [
+          "Ağda VNC cihazı tarama",
+          "Bağlı kablolu/kablosuz ağlarda 5900 portunu tarar ve RFB yanıtıyla VNC cihazını doğrular."
+        ],
+        [
+          "Bağlantı testi",
+          "Ping ve TCP port kontrolüyle PC–HMI bağlantı durumunu gösterir."
+        ],
+        [
+          "Tek pencere paylaşımı",
+          "TightVNC üzerinden tüm masaüstü yerine seçilen tek bir Windows penceresini telefona paylaşır."
+        ],
+        [
+          "QR ile telefondan bağlanma",
+          "PC adresi için QR üretir; telefonun yerel ara sayfası üzerinden VNC Viewer'ı açar."
+        ],
+        [
+          "Ağ yapılandırma yardımı",
+          "Ethernet IP durumu, HMI alt ağları, geçici host route ve geri alma işlemlerini yönetir."
+        ]
+      ],
+      "shots": [
+        [
+          "01-hmi-yonlendirme.webp",
+          "HMI bağlantı ve port yönlendirme",
+          "UYGULAMA İÇİ"
+        ],
+        [
+          "02-pencere-paylasimi.webp",
+          "Tek pencere paylaşımı",
+          "UYGULAMA İÇİ"
+        ]
+      ],
+      "audience": [
+        "Makine HMI ekranını telefondan görüntüleme",
+        "Servis ve devreye alma sırasında uzaktan kontrol",
+        "HMI ile farklı ağ segmentlerinde çalışan PC arasında köprü",
+        "Operatör paneli yerine tek uygulama penceresi paylaşma"
+      ],
+      "requirements": [
+        "Windows 10 / 11 x64",
+        "Ağ erişimi ve HMI üzerinde etkin VNC sunucusu",
+        "Yönlendirme ve firewall ayarları için yönetici izni gerekir",
+        "Pencere paylaşımı için TightVNC 2.x; uygulama kurulum yardımcısı sunar"
+      ],
+      "notice": "Bu araç internet üzerinden bulut bağlantısı sağlamaz; ağ yönlendirmesi ve VNC erişimi mevcut yerel ağ yapılandırmasına bağlıdır.",
+      "license": "Depo herkese açık; ancak uygulamanın kendi kaynak kodu için açık bir lisans dosyası veya lisans beyanı görünmüyor.",
+      "setup": "MYG.HmiVncPanel-win-Setup.exe",
+      "portable": "MYG.HmiVncPanel-win-Portable.zip"
+    },
+    {
+      "slug": "myg-mobilemonitor",
+      "name": "MyG MobileMonitor",
+      "title": "MyG<br>MobileMonitor",
+      "category": "ANDROID / WINDOWS İKİNCİ EKRAN",
+      "kicker": "MYG SOFTWARE / ANDROID / WINDOWS İKİNCİ EKRAN",
+      "description": "Android cihazı Windows PC için ikinci ekran olarak kullanmayı hedefleyen istemci + host sistemidir. PC'de sanal ekran oluşturur; görüntüyü Wi-Fi üzerinden telefona/tablete aktarır ve dokunmatik veya fare girişini bilgisayara geri iletir.",
+      "hero": "/assets/images/apps/myg-mobile-monitor/01-ana-pencere.webp",
+      "heroAlt": "MyG MobileMonitor Windows ana penceresi",
+      "visualLabel": "ANDROID / WINDOWS İKİNCİ EKRAN",
+      "repo": "nicewo/MyG.MobileMonitor",
+      "tags": [
+        "Windows 10 / 11 · Android",
+        "C# / WPF · .NET 10 · Java · C++",
+        "Açık kaynak · GPL-3.0"
+      ],
+      "features": [
+        [
+          "Windows sanal ekranı",
+          "Host bileşeni SudoVDA sürücüsü üzerinden Windows'a sanal bir ekran sunar; sistem bunu ek monitör olarak görür."
+        ],
+        [
+          "Android istemci",
+          "Telefon veya tablet üzerindeki uygulama, PC'de yayınlanan ekranı alır."
+        ],
+        [
+          "Wi-Fi üzerinden görüntü aktarımı",
+          "Ekran görüntüsü ağ üzerinden düşük gecikme hedefiyle iletilir."
+        ],
+        [
+          "Dokunmatik ve fare geri iletimi",
+          "Android cihazdaki dokunma ve fare girdileri PC'ye geri gönderilir."
+        ],
+        [
+          "PIN ile cihaz ekleme",
+          "Windows uygulamasında cihazı PIN ile eşleştirme, bağlı cihazları listeleme ve paylaşımı açıp kapatma."
+        ],
+        [
+          "Otomatik güncelleme",
+          "Windows istemcisi GitHub Releases üzerinden güncellemeyi denetler."
+        ]
+      ],
+      "shots": [
+        [
+          "01-ana-pencere.webp",
+          "Windows ana penceresi",
+          "UYGULAMA İÇİ"
+        ],
+        [
+          "02-qr-eslestirme.webp",
+          "QR ile telefon eşleştirme",
+          "UYGULAMA İÇİ"
+        ]
+      ],
+      "audience": [
+        "Laptop yanında ikinci ekran ihtiyacı",
+        "Atölyede makine/PLC yazılımı yanında dokümantasyon görüntüleme",
+        "Eski Android tabletleri yardımcı ekrana dönüştürme"
+      ],
+      "requirements": [
+        "Windows 10 / 11 x64 PC",
+        "64-bit Android: arm64-v8a; eski 32-bit cihazlar için armeabi-v7a APK seçeneği (release içeriğine bağlı)",
+        "PC host kurulumu ve sanal ekran sürücüsü gerekir",
+        "Android APK, Play Store dışından kurulur; Android güvenlik ayarlarında bilinmeyen kaynak izni gerekebilir"
+      ],
+      "notice": "Windows host ekranı oluşturur; Android istemci bu ekranı ağ üzerinden alır ve girişleri geri iletir.",
+      "license": "GNU GPL-3.0. Proje, Artemis Android ve Apollo/Sunshine tabanlı bileşenler içerir; upstream lisans ve bildirimleri depoda belirtilmiştir.",
+      "setup": "MyG.MobileMonitor-win-Setup.exe",
+      "portable": "MyG.MobileMonitor-win-Portable.zip",
+      "apk": "MyG.MobileMonitor.apk"
+    },
+    {
+      "slug": "myg-orkestra",
+      "name": "MyG Orkestra",
+      "title": "MyG<br>Orkestra",
+      "category": "YAPAY ZEKÂ / GPT + CLAUDE",
+      "kicker": "MYG SOFTWARE / YAPAY ZEKÂ / GPT + CLAUDE",
+      "description": "GPT ve Claude'u aynı sohbette çalıştıran Windows masaüstü uygulamasıdır. Aynı soruyu iki modele birden sorabilir, cevapları yan yana karşılaştırabilir ya da bir modelin cevabını diğerine doğrulatabilirsin. ChatGPT ve Claude aboneliğinle resmi CLI'ler üzerinden ya da API anahtarıyla çalışır.",
+      "hero": "/assets/images/apps/myg-orkestra/01-orkestra-modu.webp",
+      "heroAlt": "MyG Orkestra Orkestra modu: GPT yanıtlar, Claude doğrular",
+      "visualLabel": "YAPAY ZEKÂ / GPT + CLAUDE",
+      "repo": "nicewo/MyG.Orkestra",
+      "tags": [
+        "Windows 10 / 11",
+        "C# · .NET 10 · WPF",
+        "Açık kaynak · MIT"
+      ],
+      "features": [
+        [
+          "GPT ve Claude tek masada",
+          "İki model aynı sohbet geçmişini paylaşır. Her model yalnızca kendi cevaplarını kendisininmiş gibi görür; diğerinin cevabı etiketli gelir, karışıklık olmaz."
+        ],
+        [
+          "Tekli · Karşılaştır · Orkestra",
+          "Tek modelle konuş, aynı soruyu ikisine paralel sorup cevapları yan yana gör ya da biri yanıtlasın, diğeri doğrulayıp eksikleri eklesin. @claude, @gpt, @ikisi ile tek seferlik yönlendirme."
+        ],
+        [
+          "Aboneliğinle çalışır",
+          "Claude Code (claude -p) ve Codex CLI (codex exec) resmi programları arka planda çalıştırılır; ek API ücreti çıkmaz. Sohbet için hafif mod: araç yok, MCP yok, kısa sistem talimatı."
+        ],
+        [
+          "Otomatik kurulum ve giriş",
+          "Eksik CLI'yi ilk açılışta kendisi kurar: Claude Code resmi betikle (SHA-256), Codex npm'deki Windows paketinden (SHA-512, Node.js gerekmez). Ardından resmi giriş penceresini açar."
+        ],
+        [
+          "API seçeneği, şifreli anahtar",
+          "İstersen model başına API anahtarıyla çalışır. Anahtar Windows DPAPI ile şifreli saklanır; ortam değişkenine veya dosyaya açık yazılmaz."
+        ],
+        [
+          "Token ve maliyet sayacı",
+          "Her cevabın altında giriş/çıkış/önbellek token'ı, süre ve Claude için API eşdeğeri maliyet; sağ panelde aylık özet."
+        ]
+      ],
+      "shots": [
+        [
+          "01-orkestra-modu.webp",
+          "Orkestra modu: GPT yanıtlar, Claude doğrular ve ekler",
+          "UYGULAMA İÇİ"
+        ],
+        [
+          "02-karsilastir-modu.webp",
+          "Karşılaştır modu: iki model yan yana",
+          "UYGULAMA İÇİ"
+        ],
+        [
+          "03-ayarlar.webp",
+          "Ayarlar: abonelik (CLI) veya API, model, bağlantı testi",
+          "UYGULAMA İÇİ"
+        ]
+      ],
+      "audience": [
+        "Teknik bir soruda iki modelin cevabını karşılaştırma",
+        "Bir modelin ürettiği adres, parametre veya kodu diğerine doğrulatma",
+        "PLC, gömülü sistem ve C# işlerinde ikinci görüş alma",
+        "API ücreti ödemeden mevcut aboneliklerle çalışma"
+      ],
+      "requirements": [
+        "Windows 10 / 11 (x64), internet bağlantısı",
+        "Claude Pro/Max ve/veya ChatGPT aboneliği ya da API anahtarı",
+        "Claude Code ve Codex CLI eksikse uygulama kendisi kurar",
+        "Kurulum paketi .NET bileşenlerini içerir; program kendini günceller"
+      ],
+      "notice": "Modeller sohbet modunda bilgisayarda işlem yapmaz. Abonelikle kullanım ilgili sağlayıcının koşullarına ve kullanım limitlerine tabidir; Orkestra resmi CLI programlarını değiştirmeden çalıştırır.",
+      "license": "Kaynak kodu MIT lisansıyla yayınlanmıştır; depodaki LICENSE dosyasında incelenebilir.",
+      "setup": "MyG.Orkestra-win-Setup.exe",
+      "portable": "MyG.Orkestra-win-Portable.zip"
+    },
+    {
+      "slug": "myg-siparis-form",
+      "name": "MyG Sipariş Form",
+      "title": "MyG<br>Sipariş Form",
+      "category": "MALZEME / SATIN ALMA",
+      "kicker": "MYG SOFTWARE / MALZEME / SATIN ALMA",
+      "description": "Makine imalatı ve işletme içi satın alma süreçlerinde malzeme taleplerini standartlaştırmak için geliştirilmiş Windows uygulamasıdır. Kategori, marka ve model seçerek liste hazırlar; ortak katalog ve bulut klasörüyle birden fazla bilgisayarda çalışır.",
+      "hero": "/assets/images/apps/myg-siparis-form/01-genel-bakis.webp",
+      "heroAlt": "MyG Sipariş Form genel bakış",
+      "visualLabel": "MALZEME / SATIN ALMA",
+      "repo": "nicewo/MyG.SiparisForm",
+      "tags": [
+        "Windows x64",
+        "C# · .NET 10 · WPF",
+        "Açık kaynak · GPL-3.0"
+      ],
+      "features": [
+        [
+          "Ortak malzeme kataloğu",
+          "Kategori → marka → model yapısıyla malzeme seçimi; katalog ekleme, düzenleme, çoklu silme ve Excel ile güncelleme."
+        ],
+        [
+          "Birden fazla bilgisayarda ortak kullanım",
+          "Katalog, listeler, firma bilgileri ve logo seçilen klasörde tutulur. OneDrive, Google Drive veya Dropbox klasörü kullanılarak paylaşılabilir."
+        ],
+        [
+          "Çakışma kontrollü eşitleme",
+          "Başka bilgisayardaki değişiklikleri otomatik alır; aynı anda düzenlenen katalogda çakışma olduğunda kullanıcıya sorar."
+        ],
+        [
+          "Excel ve PDF çıktısı",
+          "Şirket formuna uygun Excel listesi üretir; Microsoft Excel kuruluysa aynı sayfa düzeninde PDF oluşturur."
+        ],
+        [
+          "Firma kimliği ve logo",
+          "Form başlığı, firma bilgileri ve logo ayarlardan özelleştirilebilir."
+        ],
+        [
+          "Eski verileri içe aktarma",
+          "DataMalzemeTalep klasöründen katalog, listeler, logo ve firma bilgilerini aktarabilir."
+        ]
+      ],
+      "shots": [
+        [
+          "01-genel-bakis.webp",
+          "Sipariş listesi genel görünüm",
+          "UYGULAMA İÇİ"
+        ],
+        [
+          "02-liste-duzenleme.webp",
+          "Talep listesi düzenleme",
+          "UYGULAMA İÇİ"
+        ],
+        [
+          "03-malzeme-katalogu.webp",
+          "Malzeme katalog yönetimi",
+          "UYGULAMA İÇİ"
+        ]
+      ],
+      "audience": [
+        "Atölye ve bakım malzeme talepleri",
+        "Makine imalatı satın alma listeleri",
+        "Birden fazla bilgisayarın ortak katalog kullanması",
+        "Standart şirket formlarında Excel/PDF çıktı üretimi"
+      ],
+      "requirements": [
+        "Windows x64",
+        "PDF çıktısı için Microsoft Excel kurulu olmalı",
+        "Ortak kullanım için eşitlenen bulut klasörü önerilir"
+      ],
+      "notice": "Bulut klasörü eşitlemesi OneDrive/Google Drive/Dropbox istemcisinin dosyaları senkronize etmesine dayanır; uygulama kendi bulut sunucusunu barındırmaz.",
+      "license": "GNU GPL v3. Kaynak kodu ve lisans metni GitHub deposunda bulunur.",
+      "setup": "MyG.SiparisForm-win-Setup.exe",
+      "portable": "MyG.SiparisForm-win-Portable.zip"
+    }
+  ]
+}

@@ -108,6 +108,12 @@
           }
         ]
       }
+    ],
+    "rewrites": [
+      {
+        "source": "/apps/**",
+        "destination": "/apps/index.html"
+      }
     ]
   },
   "firestore": {

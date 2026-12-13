@@ -66,7 +66,7 @@
 html{min-height:100%;background:#111013;color-scheme:dark}body{min-height:100%;background:transparent}
 body{position:relative;isolation:isolate;color:var(--text)}
 #network{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.82}
-body>*:not(#network){position:relative;z-index:1}
+body>*:not(#network):not(.image-modal){position:relative;z-index:1}
 .app-header{background:rgba(17,16,19,.76);backdrop-filter:blur(10px)}
 .app-visual{background:radial-gradient(ellipse at 50% 45%,rgba(90,39,57,.70),rgba(27,23,28,.72) 68%)}
 .feature{background:rgba(27,24,28,.78)}
@@ -83,3 +83,12 @@ body>*:not(#network){position:relative;z-index:1}
 .image-modal .modal-arrow,
 .image-modal .modal-thumbs button{pointer-events:auto}
 .image-modal .modal-stage img{pointer-events:none}
+
+/* Shared JSON-driven application detail template */
+.image-modal{position:fixed!important;inset:0!important;z-index:9999!important}
+.app-wrap{position:relative;z-index:1}
+.app-visual img{max-width:100%;max-height:420px;width:auto;height:auto;object-fit:contain}
+.screen img{display:block;width:100%;height:auto;max-height:540px;object-fit:contain;background:#111216}
+.feature-grid{background:rgba(57,50,56,.72)}
+.feature{background:rgba(27,24,28,.78)}
+.screen{background:rgba(32,28,32,.82)}
