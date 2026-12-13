@@ -15,7 +15,8 @@
       "docs/**",
       "tasks/**",
       "scripts/**",
-      "assets/myg-project-banner.svg"
+      "assets/myg-project-banner.svg",
+      "firestore.rules"
     ],
     "cleanUrls": true,
     "trailingSlash": false,
@@ -114,5 +115,23 @@
         "destination": "/apps/index.html"
       }
     ]
+  },
+  "firestore": {
+    "rules": "firestore.rules"
+  },
+  "emulators": {
+    "auth": {
+      "port": 9099
+    },
+    "firestore": {
+      "port": 8080
+    },
+    "hosting": {
+      "port": 5000
+    },
+    "ui": {
+      "enabled": false
+    },
+    "singleProjectMode": true
   }
 }
