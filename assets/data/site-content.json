@@ -118,7 +118,7 @@
         "kind": "vp-graphic"
       },
       {
-        "number": "03",
+        "number": "02",
         "type": "INDUSTRIAL SOFTWARE",
         "title": "Makine Operatör Sistemleri",
         "description": "Laminasyon ve fırın makineleri için WPF operatör arayüzleri, proses takibi, Siemens S7 haberleşmesi ve SQL Server entegrasyonu.",
@@ -132,7 +132,7 @@
         "kind": "machine-graphic"
       },
       {
-        "number": "04",
+        "number": "03",
         "type": "MOBILE APPLICATION",
         "title": "MYG RideR",
         "description": "Motosiklet sürüşleri için hız göstergesi, rota takibi, GPX dışa aktarma ve sürüş geçmişi odaklı mobil uygulama.",
@@ -147,7 +147,7 @@
         "kind": "rider-graphic"
       },
       {
-        "number": "05",
+        "number": "04",
         "type": "WINDOWS UTILITY",
         "title": "MyG PC Timer Control",
         "description": "Windows sistem tepsisi, uzaktan JSON ayarları, süre geri sayımı ve çalışma aralığı dışında ekran kaplama davranışı.",
