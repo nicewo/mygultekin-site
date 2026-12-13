@@ -14,6 +14,7 @@
       "ops/**",
       "skills-lock.json",
       "docs/**",
+      "tasks/**",
       "scripts/**",
       "assets/myg-project-banner.svg"
     ],
