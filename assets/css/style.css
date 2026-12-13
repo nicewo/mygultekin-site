@@ -232,3 +232,7 @@
  .software-card .app-card-shots .product-shot img{height:clamp(68px,20vw,94px)}
  .software-card .app-card-shots .product-shot span{font-size:7px;padding:5px}
 }
+
+/* Engineering project action links */
+.project-actions{display:flex;align-items:center;justify-self:end;gap:18px;white-space:nowrap}
+@media(max-width:760px){.project-actions{grid-column:2;justify-self:start;flex-wrap:wrap;gap:14px}}
