@@ -118,23 +118,6 @@
         "kind": "vp-graphic"
       },
       {
-        "number": "02",
-        "type": "INDUSTRIAL VISION & QUALITY CONTROL",
-        "title": "MYG VisionQC",
-        "description": "Üretim hatları için çok kameralı endüstriyel kalite kontrol; 21 ölçüm aracı, ürün reçeteleri, NOK görüntü arşivi ve Siemens S7 / UART entegrasyonu.",
-        "tech": [
-          "C# / .NET 10",
-          "WPF",
-          "OPENCV",
-          "SHARP7",
-          "SQLITE"
-        ],
-        "status": "DOWNLOAD ↗",
-        "url": "https://github.com/nicewo/MYG.VisionQC/releases/latest",
-        "kind": "vision-graphic",
-        "repoUrl": "https://github.com/nicewo/MYG.VisionQC"
-      },
-      {
         "number": "03",
         "type": "INDUSTRIAL SOFTWARE",
         "title": "Makine Operatör Sistemleri",
