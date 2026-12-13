@@ -63,7 +63,7 @@
 }
 
 /* MYG TECH animated network backdrop on application detail pages */
-html,body{min-height:100%;background:transparent}
+html{min-height:100%;background:#111013;color-scheme:dark}body{min-height:100%;background:transparent}
 body{position:relative;isolation:isolate;color:var(--text)}
 #network{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.82}
 body>*:not(#network){position:relative;z-index:1}
