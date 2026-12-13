@@ -32,3 +32,25 @@
   .engineering-gallery .product-shots{grid-template-columns:minmax(0,1fr)}
 }
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+
+/* Full-screen screenshot viewer. Controls stay at the viewport edges. */
+.shot-lightbox{border:0;padding:0;background:transparent;max-width:none;max-height:none;width:100vw;height:100vh;color:#f1efed}
+.shot-lightbox::backdrop{background:rgba(10,12,15,.92);backdrop-filter:blur(6px)}
+.shot-lightbox[open]{display:grid;grid-template-rows:1fr auto;place-items:center;gap:14px;padding:56px 72px 24px}
+.shot-lightbox figure{margin:0;display:contents}
+.shot-lightbox img{max-width:100%;max-height:calc(100vh - 140px);width:auto;height:auto;border:1px solid rgba(193,200,208,.2);box-shadow:0 30px 90px rgba(0,0,0,.6);background:#101318}
+.shot-lightbox figcaption{font:11px "DM Mono",monospace;letter-spacing:.06em;color:#c5bdc1;text-align:center}
+.shot-lightbox figcaption b{color:#d65a78;font-weight:500;margin-left:10px}
+.shot-lightbox button{position:fixed;z-index:2;width:48px;height:48px;border:1px solid rgba(193,200,208,.24);background:rgba(34,38,45,.88);color:#f1efed;font-size:25px;cursor:pointer;display:grid;place-items:center;transition:background .2s,border-color .2s}
+.shot-lightbox button:hover{background:#a6193d;border-color:#a6193d}
+.shot-lightbox .lb-close{top:16px;right:16px}
+.shot-lightbox .lb-prev{left:16px;top:50%;transform:translateY(-50%)}
+.shot-lightbox .lb-next{right:16px;top:50%;transform:translateY(-50%)}
+.shot-lightbox[data-single] .lb-prev,.shot-lightbox[data-single] .lb-next{display:none}
+@media(max-width:760px){
+  .shot-lightbox[open]{padding:64px 10px 80px}
+  .shot-lightbox img{max-height:calc(100vh - 160px)}
+  .shot-lightbox .lb-prev,.shot-lightbox .lb-next{top:auto;bottom:14px;transform:none}
+  .shot-lightbox .lb-prev{left:14px}
+  .shot-lightbox .lb-next{right:14px}
+}
