@@ -23,8 +23,8 @@
  const images=[...document.querySelectorAll("[data-shot]")];if(!images.length)return;
  let current=0;
  const stage=modal.querySelector(".modal-stage img"),thumbs=modal.querySelector(".modal-thumbs"),counter=modal.querySelector(".modal-counter");
- images.forEach((a,i)=>{const b=document.createElement("button");b.type="button";const im=document.createElement("img");im.src=a.href;im.alt="";b.append(im);b.addEventListener("click",()=>show(i));thumbs.append(b);a.addEventListener("click",e=>{e.preventDefault();show(i);modal.hidden=false;document.body.style.overflow="hidden"})});
+ images.forEach((a,i)=>{const b=document.createElement("button");b.type="button";const im=document.createElement("img");im.src=a.href;im.alt="";b.append(im);b.addEventListener("click",()=>show(i));thumbs.append(b);a.addEventListener("click",e=>{e.preventDefault();show(i);modal.hidden=false})});
  function show(i){current=(i+images.length)%images.length;stage.src=images[current].href;stage.alt=images[current].dataset.alt||"";counter.textContent=(current+1)+" / "+images.length;[...thumbs.children].forEach((b,n)=>b.classList.toggle("active",n===current))}
- function close(){modal.hidden=true;document.body.style.overflow="";stage.removeAttribute("src")}
+ function close(){modal.hidden=true;stage.removeAttribute("src")}
  modal.querySelector(".modal-close").addEventListener("click",close);modal.querySelector(".modal-prev").addEventListener("click",()=>show(current-1));modal.querySelector(".modal-next").addEventListener("click",()=>show(current+1));modal.addEventListener("click",e=>{if(e.target===modal)close()});document.addEventListener("keydown",e=>{if(modal.hidden)return;if(e.key==="Escape")close();if(e.key==="ArrowLeft")show(current-1);if(e.key==="ArrowRight")show(current+1)});
 })();

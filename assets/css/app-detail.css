@@ -75,3 +75,11 @@ body>*:not(#network){position:relative;z-index:1}
 .trust-card,.detail-block{background:rgba(27,24,28,.58)}
 .section{background:transparent}
 .app-footer{position:relative;background:rgba(17,16,19,.62);backdrop-filter:blur(8px)}
+
+/* Keep page scrolling available while the image viewer is open. */
+.image-modal{pointer-events:none}
+.image-modal .modal-inner{pointer-events:none}
+.image-modal .modal-top button,
+.image-modal .modal-arrow,
+.image-modal .modal-thumbs button{pointer-events:auto}
+.image-modal .modal-stage img{pointer-events:none}
