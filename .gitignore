@@ -27,3 +27,10 @@ dist/
 .agents/
 .claude/
 skills-lock.json
+
+logs/
+
+.vs/
+
+# run-screenshots.ps1 gecici girdi klasoru
+.screenshots-in/
