@@ -236,3 +236,6 @@
 /* Engineering project action links */
 .project-actions{display:flex;align-items:center;justify-self:end;gap:18px;white-space:nowrap}
 @media(max-width:760px){.project-actions{grid-column:2;justify-self:start;flex-wrap:wrap;gap:14px}}
+
+/* Product card update information */
+.software-note{margin-top:12px;padding-top:10px;border-top:1px solid #39343a;color:#8f858b;font:9px/1.6 var(--mono);letter-spacing:.02em}
