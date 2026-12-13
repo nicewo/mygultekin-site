@@ -74,12 +74,6 @@
     if (pointer.active && !mobile) {
       pointer.x += (pointer.tx - pointer.x) * .22;
       pointer.y += (pointer.ty - pointer.y) * .22;
-      const glow = ctx.createRadialGradient(pointer.x, pointer.y, 0, pointer.x, pointer.y, 245);
-      glow.addColorStop(0, "rgba(74,139,194,.105)");
-      glow.addColorStop(.42, "rgba(74,139,194,.035)");
-      glow.addColorStop(1, "rgba(74,139,194,0)");
-      ctx.fillStyle = glow;
-      ctx.fillRect(pointer.x - 245, pointer.y - 245, 490, 490);
     }
 
     for (let i = 0; i < points.length; i++) {
