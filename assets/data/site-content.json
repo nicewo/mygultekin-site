@@ -119,18 +119,20 @@
       },
       {
         "number": "02",
-        "type": "INDUSTRIAL MACHINE VISION",
-        "title": "RealVisionLab",
-        "description": "Çoklu kamera görüntüleme, ROI tabanlı kontrol ve görüntü işleme akışlarını Siemens S7 PLC ve UART tabanlı I/O sistemleriyle birleştiren Windows uygulaması.",
+        "type": "INDUSTRIAL VISION & QUALITY CONTROL",
+        "title": "MYG VisionQC",
+        "description": "Üretim hatları için çok kameralı endüstriyel kalite kontrol; 21 ölçüm aracı, ürün reçeteleri, NOK görüntü arşivi ve Siemens S7 / UART entegrasyonu.",
         "tech": [
-          "C#",
+          "C# / .NET 10",
+          "WPF",
+          "OPENCV",
           "SHARP7",
-          "DIRECTSHOW",
-          "ZXING"
+          "SQLITE"
         ],
-        "status": "PUBLIC REPO ↗",
-        "url": "https://github.com/nicewo/RealVisionLab",
-        "kind": "vision-graphic"
+        "status": "DOWNLOAD ↗",
+        "url": "https://github.com/nicewo/MYG.VisionQC/releases/latest",
+        "kind": "vision-graphic",
+        "repoUrl": "https://github.com/nicewo/MYG.VisionQC"
       },
       {
         "number": "03",
