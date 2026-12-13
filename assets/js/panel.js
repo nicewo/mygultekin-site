@@ -2,7 +2,7 @@
 // The real protection is firestore.rules; hiding the page is only convenience.
 const SDK = "https://www.gstatic.com/firebasejs/13.4.0";
 import { initStats } from "./panel-stats.js?v=3";
-import { initCms } from "./panel-cms.js?v=1";
+import { initCms } from "./panel-cms.js?v=2";
 const $ = id => document.getElementById(id);
 const views = ["view-login", "view-denied", "view-panel"];
 const LOCAL = location.hostname === "localhost" || location.hostname === "127.0.0.1";
