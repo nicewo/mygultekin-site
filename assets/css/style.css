@@ -113,3 +113,7 @@
 .product-shots-light .product-shot img{background:#fff;object-fit:contain;object-position:center}
 
 .footer-privacy{margin:-6px 0 26px;font:.6875rem/1.6 var(--mono);letter-spacing:.03em;color:var(--soft)}
+
+.product-shot[hidden]{display:none}
+.mini-shots{width:100%;grid-template-columns:1fr;margin:0 0 15px}
+.product-shots-portrait .product-shot img{aspect-ratio:auto;max-height:520px;object-fit:contain;object-position:center;background:var(--ink)}
