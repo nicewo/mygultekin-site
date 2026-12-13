@@ -1,0 +1,25 @@
+name: Deploy redesign preview
+on:
+  push:
+    branches: [redesign]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: firebase-hosting-redesign-preview
+  cancel-in-progress: true
+jobs:
+  deploy_preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Inject latest MYG Electrical release
+        run: bash scripts/inject-release.sh
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_MYGULTEKIN_1CE3F }}
+          channelId: redesign
+          projectId: mygultekin-1ce3f
