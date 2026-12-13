@@ -117,3 +117,80 @@
 .product-shot[hidden]{display:none}
 .mini-shots{width:100%;grid-template-columns:1fr;margin:0 0 15px}
 .product-shots-portrait .product-shot img{aspect-ratio:auto;max-height:520px;object-fit:contain;object-position:center;background:var(--ink)}
+
+
+/* Selected work: compact software cards and structured engineering project list. */
+.software-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+.software-card{min-width:0;padding:23px 24px 20px;background:linear-gradient(145deg,#211e21,#1b1a1d);border:1px solid #403a3e;transition:border-color .22s,transform .22s,background .22s}
+.software-card:hover{border-color:#79505e;transform:translateY(-3px);background:linear-gradient(145deg,#262025,#1d1b1f)}
+.software-card-head{display:flex;align-items:center;gap:16px;min-width:0}
+.software-icon{display:block;flex:0 0 58px;width:58px;height:58px;object-fit:contain;border-radius:13px;background:#29262a;padding:5px;border:1px solid #484047}
+.software-title{min-width:0;flex:1}
+.software-overline{display:flex;align-items:center;gap:12px;color:#9d9298;font:9px var(--mono);letter-spacing:.1em}
+.software-free{color:#d7cbd0;border:1px solid #55464d;padding:3px 6px;font-size:8px}
+.software-title h3{font-size:clamp(19px,2vw,25px);line-height:1.15;letter-spacing:-.045em;margin:7px 0 5px;color:#f0e9ec}
+.software-version{font-size:9px}
+.software-card>p{font-size:12px;line-height:1.75;color:#aaa1a5;margin:17px 0 13px;min-height:43px;max-width:620px}
+.software-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:17px}
+.software-tags span{font:8px var(--mono);letter-spacing:.04em;color:#b6aeb2;border:1px solid #403b40;padding:5px 7px;background:#ffffff05}
+.software-actions{display:flex;flex-wrap:wrap;gap:7px;padding-top:13px;border-top:1px solid #3d373c}
+.software-action{display:inline-flex;align-items:center;gap:10px;min-height:32px;padding:0 10px;border:1px solid #4a4248;color:#d9d0d4;font-size:9px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;transition:background .2s,border-color .2s,color .2s}
+.software-action b{font-size:13px;color:#d13a5d}
+.software-action:hover{border-color:#a52b4e;background:#a52b4e18;color:#fff}
+.software-action.software-primary{background:#a9274a;border-color:#a9274a;color:#fff}
+.software-action.software-primary b{color:#fff}
+.software-action.software-primary:hover{background:#c12e55}
+.software-action.software-detail{margin-left:auto;border-color:transparent;color:#d6aab8}
+@media(max-width:720px){.software-grid{grid-template-columns:1fr;gap:13px}.software-card{padding:19px 17px 16px}.software-icon{flex-basis:52px;width:52px;height:52px}.software-card>p{min-height:0}.software-action{min-height:35px}}
+@media(max-width:390px){.software-overline{font-size:8px;gap:7px}.software-title h3{font-size:19px}.software-action{font-size:8px;padding:0 8px}.software-action.software-detail{margin-left:0}}
+
+.project-group-label{display:flex;align-items:center;gap:16px;margin:36px 0 14px;color:var(--soft);font:0.7188rem var(--mono);letter-spacing:.14em}
+.project-group-label span{white-space:nowrap;color:var(--steel)}
+.project-group-label i{height:1px;flex:1;background:var(--line)}
+.engineering-label{margin-top:70px}
+.engineering-list{border-top:1px solid var(--line)}
+.engineering-item{display:grid;grid-template-columns:38px 190px minmax(0,1fr) auto;gap:25px;align-items:center;padding:27px 0;border-bottom:1px solid var(--line)}
+.engineering-number{font:0.7188rem var(--mono);color:var(--accent)}
+.engineering-visual{height:128px;position:relative;display:grid;place-items:center;overflow:hidden;background:linear-gradient(145deg,#292b31,#1b1d22);border:1px solid var(--line)}
+.engineering-visual>i{position:absolute;bottom:9px;left:11px;color:var(--soft);font:8px var(--mono);letter-spacing:.08em;font-style:normal}
+.vp-chip{width:75px;height:75px;display:grid;place-items:center;border:1px solid var(--accent);color:var(--text);font-size:27px;letter-spacing:-.08em;box-shadow:0 0 35px rgba(166,25,61,.2)}
+.vp-chip small{font:9px var(--mono);margin-top:-24px}
+.vision-graphic{background:radial-gradient(circle,#30252d,#19191d)}
+.roi-frame{width:75px;height:65px;border:1px solid var(--accent);position:relative}
+.roi-frame:before,.roi-frame:after{content:"";position:absolute;background:var(--accent)}
+.roi-frame:before{height:1px;width:95px;left:-10px;top:32px}
+.roi-frame:after{width:1px;height:85px;top:-10px;left:37px}
+.roi-frame i{position:absolute;width:12px;height:12px;border:1px solid var(--text);left:30px;top:25px}
+.roi-frame b{position:absolute;right:-28px;top:-15px;color:#df9bab;font:9px var(--mono)}
+.machine-drawing{width:100px;height:65px;border:2px solid #7f777d;position:relative;transform:skewY(-8deg)}
+.machine-drawing:before{content:"";position:absolute;left:10px;right:10px;top:14px;height:28px;border:1px solid var(--accent)}
+.machine-drawing i{position:absolute;bottom:-7px;width:12px;height:12px;border:1px solid #8b8488;border-radius:50%}
+.machine-drawing i:nth-child(1){left:8px}.machine-drawing i:nth-child(2){left:42px}.machine-drawing i:nth-child(3){right:8px}
+.machine-drawing b{position:absolute;right:8px;top:20px;color:var(--text);font:8px var(--mono)}
+.speed-dial{width:76px;height:76px;border:3px solid var(--accent);border-right-color:#71666b;border-radius:50%;display:grid;place-content:center;text-align:center}
+.speed-dial b{font-size:20px;line-height:1}.speed-dial small{font:8px var(--mono);color:var(--body)}
+.jarvis-orb{width:72px;height:72px;border:1px solid var(--accent);border-radius:50%;display:grid;place-items:center;box-shadow:0 0 35px rgba(177,39,80,.24);color:var(--text);font-size:17px}
+.timer-orb{width:76px;height:76px;border:1px solid var(--steel);border-radius:50%;display:grid;place-content:center;text-align:center;font-size:23px;color:var(--text)}
+.timer-orb small{font:8px var(--mono);color:var(--body)}
+.engineering-copy .project-type{font:8px var(--mono);color:var(--accent);letter-spacing:.1em}
+.engineering-copy h3{font-size:22px;letter-spacing:-.04em;margin:7px 0}
+.engineering-copy p{font-size:12px;line-height:1.75;color:var(--body);max-width:650px;margin:0}
+.techline{font:8px var(--mono);color:var(--soft);margin-top:13px}
+.techline b{color:var(--accent);padding:0 4px}
+.project-state{font:8px var(--mono);color:var(--body);white-space:nowrap}
+.project-state[href]{border-bottom:1px solid var(--accent);padding-bottom:5px}
+.engineering-gallery{grid-column:2/-1;width:100%}
+.engineering-gallery .product-shots{margin:0 0 12px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.private-note{color:var(--soft);font-size:10px;margin-top:22px}
+@media(max-width:760px){
+ .project-group-label{font-size:9px;gap:10px}
+ .engineering-label{margin-top:55px}
+ .engineering-item{grid-template-columns:25px 1fr;gap:12px;padding:22px 0}
+ .engineering-number{grid-row:1/4;align-self:start}
+ .engineering-visual{grid-column:2;height:145px}
+ .engineering-copy{grid-column:2}
+ .engineering-copy h3{font-size:20px}
+ .engineering-copy p{font-size:11px}
+ .project-state{grid-column:2;justify-self:start}
+ .engineering-gallery{grid-column:2}
+}
