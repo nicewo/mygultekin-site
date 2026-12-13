@@ -198,20 +198,37 @@
 /* Downloadable application cards: real product screenshots live here only. */
 .software-card .app-card-shots{
   display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
+  grid-template-columns:repeat(3,minmax(0,1fr));
   gap:8px;
   margin:15px 0 0;
   width:100%;
 }
-.software-card .app-card-shots .product-shot{min-width:0;border-color:rgba(193,200,208,.15)}
+.software-card .app-card-shots .product-shot{
+  min-width:0;
+  overflow:hidden;
+  border-color:rgba(193,200,208,.15);
+  background:#111216;
+}
 .software-card .app-card-shots .product-shot img{
-  width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top center;
+  display:block;
+  width:100%;
+  height:clamp(76px,8vw,112px);
+  aspect-ratio:16/9;
+  object-fit:cover;
+  object-position:center;
+  background:#111216;
 }
 .software-card .app-card-shots .product-shot span{
-  padding:6px 7px;font-size:8px;line-height:1.45;letter-spacing:.02em;
+  display:block;
+  padding:6px 7px;
+  min-height:28px;
+  font-size:8px;
+  line-height:1.4;
+  letter-spacing:.02em;
 }
 .software-card .app-card-shots .product-shot:hover{transform:translateY(-2px)}
-@media(max-width:420px){
+@media(max-width:560px){
  .software-card .app-card-shots{gap:6px}
+ .software-card .app-card-shots .product-shot img{height:clamp(68px,20vw,94px)}
  .software-card .app-card-shots .product-shot span{font-size:7px;padding:5px}
 }
