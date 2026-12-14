@@ -99,7 +99,43 @@
         "Windows x64"
       ],
       "order": 10,
-      "visible": true
+      "visible": true,
+      "seoTitle": "MYG Electrical | Ücretsiz Elektrik Şema Çizim Programı (IEC)",
+      "metaDescription": "Ücretsiz elektrik şema çizim programı: IEC 60617 sembolleri, otomatik kablolama, çok sayfalı proje, BOM/klemens/PLC I/O listeleri ve vektörel PDF. Windows 10/11.",
+      "schemaCategory": "DesignApplication",
+      "aboutTitle": "Ücretsiz elektrik şema çizim programı",
+      "about": [
+        "MYG Electrical; makine imalatçıları, pano üreticileri ve otomasyon teknisyenleri için geliştirilmiş, ücretsiz bir Windows elektrik şema çizim programıdır. Kumanda ve güç devrelerini IEC 60617 sembolleriyle çizmeye, projeyi çok sayfalı olarak düzenlemeye ve sonucu vektörel PDF olarak teslim etmeye odaklanır.",
+        "EPLAN, SEE Electrical veya AutoCAD Electrical gibi ticari elektrik CAD yazılımları büyük projelerde güçlüdür; ancak lisans maliyeti küçük atölyeler, tek kişilik servis firmaları ve öğrenciler için yüksek olabilir. MYG Electrical, küçük ve orta ölçekli makine projelerinde bu ihtiyacı ücretsiz bir masaüstü uygulamasıyla karşılamayı hedefler. Ticari yazılımların proje dosya formatlarıyla uyumluluk iddiası yoktur.",
+        "Çizim sırasında sembol ve cihaz kütüphanesinden ihtiyacın olan elemanları sürükleyip bırakırsın. Birbirine bakan pinler otomatik olarak kablolanır; bir cihazı taşıdığında bağlantılar da güncellenir. Kapak sayfası, şema sayfaları, sayfalar arası bağlantılar ve çapraz referanslar projeyi takip edilebilir tutar; tüm proje tek bir dosyada taşınır.",
+        "Çizim bittiğinde DRC kontrolleri şemadaki tutarsızlıkları raporlar. Cihaz, BOM, klemens, kablo ve PLC I/O listelerini Excel veya CSV olarak dışa aktarabilir; ölçekli, antetli ve sayfa numaralı PDF çıktısını müşteriye, atölyeye veya sahaya gönderebilirsin. Sembol ve cihaz kütüphanesi JSON dosyalarıyla genişletilebilir ve ekipçe ortak bir klasörden kullanılabilir."
+      ],
+      "faq": [
+        [
+          "MYG Electrical ücretsiz mi?",
+          "Evet. Windows kurulum dosyası bu sayfadan ve GitHub Releases üzerinden ücretsiz indirilebilir."
+        ],
+        [
+          "Hangi sembol standardını kullanıyor?",
+          "IEC 60617 sembollerini kullanır. Kütüphanede 113 IEC sembolü ve 63 genel cihaz şablonu bulunur; semboller ve cihazlar JSON dosyalarıyla genişletilebilir."
+        ],
+        [
+          "EPLAN yerine kullanılabilir mi?",
+          "Küçük ve orta ölçekli makine ve pano projelerinde kumanda/güç şeması çizimi, listeler ve PDF çıktısı için ücretsiz bir seçenektir. Ticari yazılımların tüm özelliklerini veya proje dosya formatlarını karşıladığı iddia edilmez."
+        ],
+        [
+          "Hangi çıktıları alabilirim?",
+          "Ölçekli, antetli ve sayfa numaralı vektörel PDF; ayrıca cihaz, BOM, klemens, kablo ve PLC I/O listelerinin Excel veya CSV dışa aktarımı."
+        ],
+        [
+          "Hangi Windows sürümlerinde çalışır?",
+          "Windows 10 ve Windows 11, 64-bit (x64). Kurulum paketi gerekli .NET çalışma bileşenlerini içerir."
+        ],
+        [
+          "DRC kontrolü bir uygunluk belgesi yerine geçer mi?",
+          "Hayır. DRC sonuçları çizimdeki tutarsızlıkları bulmaya yardımcı olur; elektriksel güvenlik veya mevzuat uygunluğu sertifikası değildir."
+        ]
+      ]
     },
     {
       "slug": "myg-com-manager",
@@ -179,7 +215,39 @@
         "Modbus"
       ],
       "order": 20,
-      "visible": true
+      "visible": true,
+      "seoTitle": "MyG Com Manager | Ücretsiz Modbus RTU Test ve Seri Port Programı",
+      "metaDescription": "Ücretsiz Modbus RTU master ve seri port terminali: HEX gönderme, CRC16, otomatik baud/parity algılama, Delta DVP adres dönüştürme ve USB HID izleme. Windows.",
+      "schemaCategory": "DeveloperApplication",
+      "aboutTitle": "Modbus RTU test ve seri port programı",
+      "about": [
+        "MyG Com Manager; PLC, sürücü, mikrodenetleyici ve saha cihazlarıyla çalışan otomasyon ve gömülü sistem geliştiricileri için ücretsiz bir seri haberleşme aracıdır. Seri port terminali, Modbus RTU master, USB HID izleme ve otomatik hat ayarı keşfi tek bir Windows uygulamasında toplanır.",
+        "Sahada en çok vakit kaybettiren durum, cihazın haberleşme ayarlarının bilinmemesidir. Otomatik algılama; baud rate, parity ve protokol biçimlerini yalnızca okuma sorguları göndererek tarar. Pasif dinleme modu ise hatta zaten konuşan bir master varsa trafiği analiz eder.",
+        "Modbus RTU tarafında coil, discrete input, holding ve input register okuma; tekli ve çoklu yazma desteklenir. Değerleri UInt16, Int16, HEX, Binary, 32-bit ve Float32 olarak görebilir; register ve bit bloklarını CSV ile dışa/içe aktarıp farklı bir slave'e toplu yazabilir, isteğe bağlı geri okuma ile doğrulayabilirsin.",
+        "Terminal tarafında COM portları cihaz adı, üretici ve VID/PID bilgisiyle listelenir. HEX, metin ve kaçış dizileriyle veri gönderebilir; CR/LF, CRC16 Modbus, XOR ve toplam eklemelerini ve periyodik gönderimi ayarlayabilirsin. Delta DVP kullananlar için D/M/X/Y/T/C/S adreslerini Modbus adresine dönüştüren bir araç da vardır."
+      ],
+      "faq": [
+        [
+          "MyG Com Manager ücretsiz mi?",
+          "Evet. Windows kurulum dosyası bu sayfadan ve GitHub Releases üzerinden ücretsiz indirilebilir."
+        ],
+        [
+          "Cihazımın baud rate ve parity ayarını bilmiyorum, bulabilir mi?",
+          "Evet. Otomatik algılama baud rate, parity ve protokol biçimlerini tarar. Tarama yalnızca okuma sorguları gönderir; yazma işlemleri ayrıca kullanıcı tarafından başlatılır."
+        ],
+        [
+          "Hangi Modbus işlemlerini destekliyor?",
+          "Coil, discrete input, holding register ve input register okuma; tekli ve çoklu yazma. Değerler UInt16, Int16, HEX, Binary, 32-bit ve Float32 olarak gösterilebilir."
+        ],
+        [
+          "Delta PLC ile kullanılabilir mi?",
+          "Evet. Delta DVP'nin D/M/X/Y/T/C/S adreslerini Modbus adresine dönüştüren araç ve register bloklarını CSV ile toplu aktarma özelliği bulunur."
+        ],
+        [
+          "Hangi donanım gerekir?",
+          "Windows 10 veya 11 yüklü bir bilgisayar ve cihazına göre bir USB–RS485 veya USB–UART dönüştürücü."
+        ]
+      ]
     },
     {
       "slug": "myg-hmi-vnc-panel",
@@ -260,7 +328,38 @@
         "Windows"
       ],
       "order": 30,
-      "visible": true
+      "visible": true,
+      "seoTitle": "MYG HMI VNC Panel | HMI Ekranına Telefondan VNC ile Erişim",
+      "metaDescription": "Makine HMI ekranını telefondan görüntüle: Windows PC üzerinden VNC port yönlendirme, ağda VNC cihazı tarama, bağlantı testi ve tek pencere paylaşımı. Ücretsiz.",
+      "aboutTitle": "HMI ekranını telefondan görmek",
+      "about": [
+        "MYG HMI VNC Panel, Ethernet üzerinden erişilen endüstriyel HMI cihazları ile telefon arasında Windows bilgisayarı köprü olarak kullanan ücretsiz bir araçtır. Devreye alma ve servis sırasında makinenin operatör panelini telefondan görüntülemek ve kontrol etmek için tasarlanmıştır.",
+        "Telefon çoğu zaman HMI ile aynı ağ segmentinde değildir; HMI makine ağında, telefon ise ofis Wi-Fi'ında olur. Uygulama, telefonun VNC istemcisini bilgisayarın 5900 portu üzerinden HMI'nin VNC servisine yönlendirir. HMI alt ağları için geçici host route ekleme ve geri alma işlemlerini de panelden yönetebilirsin.",
+        "HMI'nin IP adresini bilmiyorsan ağ tarama, bağlı kablolu ve kablosuz ağlarda 5900 portunu tarar ve cevap veren cihazı RFB yanıtıyla VNC cihazı olarak doğrular. Ping ve TCP port kontrolü, bilgisayar ile HMI arasındaki bağlantı durumunu gösterir.",
+        "Tüm masaüstü yerine yalnızca tek bir Windows penceresini, örneğin bir SCADA veya PLC programı penceresini, TightVNC üzerinden telefona paylaşabilirsin. Telefondan bağlanmak için uygulama bilgisayar adresine ait bir QR kod üretir."
+      ],
+      "faq": [
+        [
+          "HMI ekranına internet üzerinden bağlanabilir miyim?",
+          "Hayır. Uygulama bulut bağlantısı sağlamaz; yönlendirme ve VNC erişimi mevcut yerel ağ yapılandırmasına bağlıdır."
+        ],
+        [
+          "HMI'de VNC sunucusu olması gerekir mi?",
+          "Evet. HMI yönlendirmesi için HMI üzerinde etkin bir VNC sunucusu gerekir."
+        ],
+        [
+          "Telefonda hangi uygulamayla bağlanırım?",
+          "Telefonda bir VNC istemcisi kullanılır. Uygulamanın ürettiği QR kod, telefonda yerel bir ara sayfa üzerinden VNC Viewer'ı açar."
+        ],
+        [
+          "Yönetici izni gerekir mi?",
+          "Evet. Port yönlendirme ve güvenlik duvarı ayarları için Windows'ta yönetici izni gerekir."
+        ],
+        [
+          "Tek bir pencereyi paylaşmak için ne gerekir?",
+          "TightVNC 2.x. Uygulama bunun kurulumu için bir yardımcı sunar."
+        ]
+      ]
     },
     {
       "slug": "myg-mobilemonitor",
@@ -342,7 +441,39 @@
         "Wi-Fi / USB"
       ],
       "order": 40,
-      "visible": true
+      "visible": true,
+      "seoTitle": "MyG MobileMonitor | Android Tableti Windows'a İkinci Ekran Yapma",
+      "metaDescription": "Android telefon veya tableti Windows PC'ye ikinci ekran yap: sanal ekran sürücüsü, Wi-Fi üzerinden görüntü aktarımı, dokunmatik ve fare geri iletimi. Açık kaynak, GPL-3.0.",
+      "os": "Windows 10/11 (x64), Android",
+      "aboutTitle": "Android tableti ikinci ekran yapmak",
+      "about": [
+        "MyG MobileMonitor, bir Android telefonu veya tableti Windows bilgisayar için ikinci ekran olarak kullanmayı sağlayan açık kaynak bir istemci + host sistemidir. Çekmecede kalmış eski bir tablet, laptop yanında ek monitöre dönüşebilir.",
+        "Windows tarafındaki host bileşeni SudoVDA sürücüsü üzerinden sanal bir ekran oluşturur; Windows bunu gerçek bir ek monitör gibi görür. Bu ekranın görüntüsü Wi-Fi üzerinden Android uygulamasına aktarılır, Android cihazdaki dokunma ve fare girdileri de bilgisayara geri gönderilir.",
+        "Cihazlar Windows uygulamasında PIN ile eşleştirilir; bağlı cihazları listeleyebilir ve paylaşımı açıp kapatabilirsin. Windows istemcisi güncellemeleri GitHub Releases üzerinden kendisi denetler.",
+        "Proje GNU GPL-3.0 lisanslıdır ve Artemis Android ile Apollo/Sunshine tabanlı bileşenler içerir; upstream lisans ve bildirimleri depoda yer alır."
+      ],
+      "faq": [
+        [
+          "MyG MobileMonitor ücretsiz mi?",
+          "Evet. Ücretsizdir ve kaynak kodu GNU GPL-3.0 lisansıyla yayınlanmıştır."
+        ],
+        [
+          "Windows tableti gerçekten ek monitör olarak görür mü?",
+          "Evet. Host bileşeni sanal bir ekran sürücüsü kurar; Windows bunu ek monitör olarak görür ve görüntü bu ekrandan Android cihaza aktarılır."
+        ],
+        [
+          "Android uygulaması Play Store'da mı?",
+          "Hayır. Android APK bu sayfadan indirilip Play Store dışından kurulur; cihazın güvenlik ayarlarında bilinmeyen kaynak izni gerekebilir."
+        ],
+        [
+          "Hangi Android cihazlarda çalışır?",
+          "64-bit Android (arm64-v8a) hedeflenir; eski 32-bit cihazlar için armeabi-v7a APK seçeneği, ilgili sürümün içeriğine bağlıdır."
+        ],
+        [
+          "Tablete dokunarak bilgisayarı kontrol edebilir miyim?",
+          "Evet. Android cihazdaki dokunma ve fare girdileri bilgisayara geri iletilir."
+        ]
+      ]
     },
     {
       "slug": "myg-orkestra",
@@ -428,7 +559,39 @@
         "GPT + Claude"
       ],
       "order": 50,
-      "visible": true
+      "visible": true,
+      "seoTitle": "MyG Orkestra | GPT ve Claude'u Aynı Sohbette Kullan (Windows)",
+      "metaDescription": "GPT ve Claude aynı sohbette: aynı soruyu iki modele sor, cevapları karşılaştır veya birine diğerini doğrulat. Abonelikle veya API ile çalışır. Açık kaynak, MIT.",
+      "schemaCategory": "BusinessApplication",
+      "aboutTitle": "GPT ve Claude aynı masada",
+      "about": [
+        "MyG Orkestra, OpenAI GPT ve Anthropic Claude modellerini aynı sohbette çalıştıran açık kaynak bir Windows masaüstü uygulamasıdır. İki model aynı sohbet geçmişini paylaşır; her model diğerinin cevabını etiketli olarak görür.",
+        "Üç çalışma modu vardır. Tekli modda tek modelle konuşursun. Karşılaştır modunda aynı soru iki modele paralel gider ve cevaplar yan yana gösterilir. Orkestra modunda bir model yanıtlar, diğeri doğrulayıp eksikleri ekler. @claude, @gpt ve @ikisi ile tek seferlik yönlendirme yapılabilir.",
+        "Mevcut ChatGPT ve Claude aboneliğinle çalışabilir: uygulama arka planda resmi Claude Code ve Codex CLI programlarını kullanır, bu yüzden ek API ücreti çıkmaz. Eksik CLI'leri ilk açılışta kendisi kurar ve resmi giriş penceresini açar. İstersen model başına API anahtarıyla da çalışır; anahtar Windows DPAPI ile şifreli saklanır.",
+        "Her cevabın altında giriş, çıkış ve önbellek token'ları, süre ve Claude için API eşdeğeri maliyet gösterilir; sağ panelde aylık özet bulunur. Teknik bir soruda ikinci görüş almak veya bir modelin ürettiği adresi, parametreyi ya da kodu diğerine doğrulatmak için kullanışlıdır."
+      ],
+      "faq": [
+        [
+          "Ek API ücreti öder miyim?",
+          "Abonelik modunda hayır. Uygulama resmi Claude Code ve Codex CLI programlarını mevcut aboneliğinle çalıştırır. Kullanım, ilgili sağlayıcının koşullarına ve limitlerine tabidir."
+        ],
+        [
+          "Hangi aboneliklerle çalışır?",
+          "Claude Pro/Max ve/veya ChatGPT aboneliğiyle ya da model başına API anahtarıyla."
+        ],
+        [
+          "API anahtarım nasıl saklanıyor?",
+          "Windows DPAPI ile şifreli saklanır; ortam değişkenine veya dosyaya açık metin olarak yazılmaz."
+        ],
+        [
+          "Modeller bilgisayarımda işlem yapar mı?",
+          "Sohbet modunda hayır. Hafif modda araç ve MCP kullanılmaz; modeller yalnızca sohbet eder."
+        ],
+        [
+          "Açık kaynak mı?",
+          "Evet. Kaynak kodu MIT lisansıyla yayınlanmıştır."
+        ]
+      ]
     },
     {
       "slug": "myg-siparis-form",
@@ -513,7 +676,40 @@
         "Excel / PDF"
       ],
       "order": 60,
-      "visible": true
+      "visible": true,
+      "seoTitle": "MyG Sipariş Form | Malzeme Talep ve Satın Alma Formu Programı",
+      "metaDescription": "Malzeme talep formu programı: kategori/marka/model kataloğundan liste hazırla, Excel ve PDF çıktısı al, bulut klasörüyle birden fazla bilgisayarda ortak kullan. Ücretsiz.",
+      "schemaCategory": "BusinessApplication",
+      "os": "Windows (x64)",
+      "aboutTitle": "Malzeme talep ve sipariş formu",
+      "about": [
+        "MyG Sipariş Form, makine imalatı ve işletme içi satın alma süreçlerinde malzeme taleplerini standartlaştırmak için geliştirilmiş ücretsiz ve açık kaynak bir Windows uygulamasıdır. Elle doldurulan Excel formlarının yerine ortak bir katalogdan seçim yaparak liste hazırlamayı sağlar.",
+        "Malzemeler kategori → marka → model yapısında tutulur. Katalog uygulama içinden eklenip düzenlenebilir veya Excel ile toplu güncellenebilir. Hazırlanan liste şirket formuna uygun bir Excel dosyası olarak çıkar; Microsoft Excel kuruluysa aynı sayfa düzeninde PDF de üretilir.",
+        "Katalog, listeler, firma bilgileri ve logo seçilen bir klasörde tutulur. Bu klasör OneDrive, Google Drive veya Dropbox içinde olursa birden fazla bilgisayar aynı kataloğu kullanır. Uygulama başka bilgisayardaki değişiklikleri otomatik alır; aynı anda düzenlenen katalogda çakışma olursa kullanıcıya sorar.",
+        "Önceki DataMalzemeTalep sürümünü kullananlar katalog, liste, logo ve firma bilgilerini içe aktarabilir."
+      ],
+      "faq": [
+        [
+          "MyG Sipariş Form ücretsiz mi?",
+          "Evet. Ücretsizdir ve kaynak kodu GNU GPL v3 lisansıyla yayınlanmıştır."
+        ],
+        [
+          "Birden fazla bilgisayarda aynı kataloğu kullanabilir miyim?",
+          "Evet. Veri klasörünü OneDrive, Google Drive veya Dropbox gibi eşitlenen bir klasörde seçersen tüm bilgisayarlar aynı kataloğu ve listeleri kullanır."
+        ],
+        [
+          "PDF çıktısı için ne gerekir?",
+          "PDF çıktısı için bilgisayarda Microsoft Excel kurulu olmalıdır. Excel çıktısı için gerekmez."
+        ],
+        [
+          "Uygulamanın kendi bulut sunucusu var mı?",
+          "Hayır. Eşitleme, kullandığın bulut klasörü istemcisinin dosyaları senkronize etmesine dayanır."
+        ],
+        [
+          "Eski DataMalzemeTalep verilerimi aktarabilir miyim?",
+          "Evet. Katalog, listeler, logo ve firma bilgileri DataMalzemeTalep klasöründen içe aktarılabilir."
+        ]
+      ]
     }
   ]
 }

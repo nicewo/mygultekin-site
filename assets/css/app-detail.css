@@ -92,3 +92,20 @@ body>*:not(#network):not(.image-modal){position:relative;z-index:1}
 .feature-grid{background:rgba(57,50,56,.72)}
 .feature{background:rgba(27,24,28,.78)}
 .screen{background:rgba(32,28,32,.82)}
+
+/* SEO sayfalari: tanitim metni, SSS, diger uygulamalar, /apps listesi */
+.about-text{max-width:860px}
+.about-text p{font-size:16px;line-height:1.9;color:#c9c0c5;margin:0 0 18px}
+.faq-list{display:grid;gap:10px;max-width:980px}
+.faq-item{border:1px solid var(--line);background:rgba(27,24,28,.78)}
+.faq-item summary{cursor:pointer;padding:18px 20px;font-size:16px;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:"+";color:#d24a6b;font:18px var(--mono)}
+.faq-item[open] summary::after{content:"−"}
+.faq-item p{margin:0;padding:0 20px 18px;font-size:14px;line-height:1.85;color:var(--muted)}
+.related-card:hover,.app-card:hover{border-color:#6a4a59}
+.app-card{display:block}
+.app-card img{display:block;margin-bottom:10px}
+.app-card small{display:block;margin-top:14px}
+.apps-hero{grid-template-columns:1fr;min-height:0}
+@media(max-width:800px){.about-text p{font-size:14px}.faq-item summary{font-size:15px}}

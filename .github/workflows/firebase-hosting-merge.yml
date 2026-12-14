@@ -20,6 +20,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      - name: Build app pages and sitemap from apps.json
+        run: python3 scripts/build-app-pages.py
       - name: Inject latest MYG Electrical release
         run: bash scripts/inject-release.sh
         env:
