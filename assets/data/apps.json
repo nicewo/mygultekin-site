@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-14",
+  "updated": "2026-12-22",
   "apps": [
     {
       "slug": "myg-electrical",
@@ -365,12 +365,12 @@
       "slug": "myg-mobilemonitor",
       "name": "MyG MobileMonitor",
       "title": "MyG<br>MobileMonitor",
-      "category": "ANDROID / WINDOWS İKİNCİ EKRAN",
-      "kicker": "MYG SOFTWARE / ANDROID / WINDOWS İKİNCİ EKRAN",
-      "description": "Android cihazı Windows PC için ikinci ekran olarak kullanmayı hedefleyen istemci + host sistemidir. PC'de sanal ekran oluşturur; görüntüyü Wi-Fi üzerinden telefona/tablete aktarır ve dokunmatik veya fare girişini bilgisayara geri iletir.",
-      "hero": "/assets/images/apps/myg-mobile-monitor/01-ana-pencere.webp",
-      "heroAlt": "MyG MobileMonitor Windows ana penceresi",
-      "visualLabel": "ANDROID / WINDOWS İKİNCİ EKRAN",
+      "category": "ANDROID / WINDOWS İKİNCİ EKRAN + DECK",
+      "kicker": "MYG SOFTWARE / ANDROID / WINDOWS İKİNCİ EKRAN + DECK",
+      "description": "Android telefon veya tableti Windows PC için iki işte kullanır: Monitör modunda gerçek bir ikinci ekran, Deck modunda CPU, GPU, RAM, disk ve ağ değerlerini canlı gösteren bir panel. Wi-Fi veya USB kabloyla bağlanır; dokunmatik ve fare girişi bilgisayara geri iletilir.",
+      "hero": "/assets/images/apps/myg-mobile-monitor/01-kontrol-merkezi.webp",
+      "heroAlt": "MyG MobileMonitor Kontrol Merkezi: bir cihaz Monitör, diğeri Deck modunda bağlı",
+      "visualLabel": "KONTROL MERKEZİ / MONİTÖR + DECK",
       "repo": "nicewo/MyG.MobileMonitor",
       "tags": [
         "Windows 10 / 11 · Android",
@@ -379,83 +379,98 @@
       ],
       "features": [
         [
-          "Windows sanal ekranı",
-          "Host bileşeni SudoVDA sürücüsü üzerinden Windows'a sanal bir ekran sunar; sistem bunu ek monitör olarak görür."
+          "Monitör modu: ikinci ekran",
+          "SudoVDA sürücüsüyle Windows'a sanal bir ekran eklenir. Sistem tableti gerçek bir ek monitör gibi görür; pencereyi sürükleyip bırakırsın."
         ],
         [
-          "Android istemci",
-          "Telefon veya tablet üzerindeki uygulama, PC'de yayınlanan ekranı alır."
+          "Deck modu: canlı PC paneli",
+          "CPU, GPU, RAM, disk ve ağ değerleri kısa geçmiş grafiğiyle cihaz ekranında görünür. Ekran yayını çalışmaz, monitör izinleri kapatılır."
         ],
         [
-          "Wi-Fi üzerinden görüntü aktarımı",
-          "Ekran görüntüsü ağ üzerinden düşük gecikme hedefiyle iletilir."
+          "Tek tıkla mod değişimi",
+          "Kontrol Merkezi'nde her cihaz için Monitör veya Deck ayrı ayrı seçilir."
         ],
         [
-          "Dokunmatik ve fare geri iletimi",
-          "Android cihazdaki dokunma ve fare girdileri PC'ye geri gönderilir."
+          "Wi-Fi veya USB kablo",
+          "Bağlantı türünü seçersin: aynı ağda kablosuz ya da USB kabloyla."
         ],
         [
-          "PIN ile cihaz ekleme",
-          "Windows uygulamasında cihazı PIN ile eşleştirme, bağlı cihazları listeleme ve paylaşımı açıp kapatma."
+          "QR veya PIN ile eşleştirme",
+          "QR kodu okutunca uygulama yüklüyse doğrudan eşleşir, yüklü değilse kurulumu önerir. İstersen 4 haneli PIN kullanırsın."
         ],
         [
-          "Otomatik güncelleme",
-          "Windows istemcisi GitHub Releases üzerinden güncellemeyi denetler."
+          "Dokunmatik ve otomatik güncelleme",
+          "Dokunma ve fare girdileri PC'ye geri gönderilir. Windows uygulaması yeni sürümü GitHub Releases üzerinden denetler."
         ]
       ],
       "shots": [
         [
-          "01-ana-pencere.webp",
-          "Windows ana penceresi",
+          "01-kontrol-merkezi.webp",
+          "Kontrol Merkezi: Monitör ve Deck modunda iki cihaz",
           "UYGULAMA İÇİ"
         ],
         [
-          "02-qr-eslestirme.webp",
-          "QR ile telefon eşleştirme",
+          "02-deck-paneli.webp",
+          "Deck paneli: CPU, GPU, RAM, disk ve ağ",
+          "TEMSİLİ · DEMO DEĞERLER"
+        ],
+        [
+          "03-qr-ile-ekle.webp",
+          "QR ile telefon veya tablet ekleme",
           "UYGULAMA İÇİ"
         ]
       ],
       "audience": [
         "Laptop yanında ikinci ekran ihtiyacı",
+        "PC yükünü ayrı bir ekrandan izlemek",
         "Atölyede makine/PLC yazılımı yanında dokümantasyon görüntüleme",
-        "Eski Android tabletleri yardımcı ekrana dönüştürme"
+        "Çekmecede duran eski Android tabletleri yeniden kullanma"
       ],
       "requirements": [
         "Windows 10 / 11 x64 PC",
         "64-bit Android: arm64-v8a; eski 32-bit cihazlar için armeabi-v7a APK seçeneği (release içeriğine bağlı)",
-        "PC host kurulumu ve sanal ekran sürücüsü gerekir",
+        "Monitör modu için PC host kurulumu ve sanal ekran sürücüsü gerekir",
         "Android APK, Play Store dışından kurulur; Android güvenlik ayarlarında bilinmeyen kaynak izni gerekebilir"
       ],
-      "notice": "Windows host ekranı oluşturur; Android istemci bu ekranı ağ üzerinden alır ve girişleri geri iletir.",
+      "notice": "Aynı cihaz iki işe yarar: Monitör modunda ek ekran, Deck modunda canlı PC paneli.",
       "license": "GNU GPL-3.0. Proje, Artemis Android ve Apollo/Sunshine tabanlı bileşenler içerir; upstream lisans ve bildirimleri depoda belirtilmiştir.",
       "setup": "MyG.MobileMonitor-win-Setup.exe",
       "portable": "MyG.MobileMonitor-win-Portable.zip",
       "apk": "MyG.MobileMonitor.apk",
       "imageDir": "myg-mobile-monitor",
       "icon": "/assets/images/myg-mobilemonitor-icon.svg",
-      "cardDescription": "Android telefon ve tabletleri Windows bilgisayara Wi-Fi veya USB üzerinden ek monitör olarak bağlar.",
+      "cardDescription": "Eski Android tablet ve telefonları ikinci monitöre veya canlı PC paneline (Deck) dönüştürür. Wi-Fi ya da USB.",
       "cardTags": [
         "Windows",
         "Android",
-        ".NET",
+        "Monitör + Deck",
         "Wi-Fi / USB"
       ],
       "order": 40,
       "visible": true,
       "seoTitle": "MyG MobileMonitor | Android Tableti Windows'a İkinci Ekran Yapma",
-      "metaDescription": "Android telefon veya tableti Windows PC'ye ikinci ekran yap: sanal ekran sürücüsü, Wi-Fi üzerinden görüntü aktarımı, dokunmatik ve fare geri iletimi. Açık kaynak, GPL-3.0.",
+      "metaDescription": "Eski Android tableti Windows PC'ye ikinci monitör veya canlı PC paneli yap: Wi-Fi ya da USB bağlantı, QR ile eşleştirme, dokunmatik desteği. Ücretsiz ve açık kaynak.",
       "os": "Windows 10/11 (x64), Android",
-      "aboutTitle": "Android tableti ikinci ekran yapmak",
+      "aboutTitle": "Eski tabletten iki yeni cihaz",
       "about": [
-        "MyG MobileMonitor, bir Android telefonu veya tableti Windows bilgisayar için ikinci ekran olarak kullanmayı sağlayan açık kaynak bir istemci + host sistemidir. Çekmecede kalmış eski bir tablet, laptop yanında ek monitöre dönüşebilir.",
-        "Windows tarafındaki host bileşeni SudoVDA sürücüsü üzerinden sanal bir ekran oluşturur; Windows bunu gerçek bir ek monitör gibi görür. Bu ekranın görüntüsü Wi-Fi üzerinden Android uygulamasına aktarılır, Android cihazdaki dokunma ve fare girdileri de bilgisayara geri gönderilir.",
-        "Cihazlar Windows uygulamasında PIN ile eşleştirilir; bağlı cihazları listeleyebilir ve paylaşımı açıp kapatabilirsin. Windows istemcisi güncellemeleri GitHub Releases üzerinden kendisi denetler.",
+        "MyG MobileMonitor, bir Android telefonu veya tableti Windows bilgisayarın yanında işe yarar hale getiren ücretsiz ve açık kaynak bir uygulamadır. Çekmecede kalmış eski bir tablet, ikinci monitöre ya da canlı bir PC paneline dönüşebilir.",
+        "Monitör modunda Windows tarafındaki host bileşeni SudoVDA sürücüsüyle sanal bir ekran oluşturur; Windows bunu gerçek bir ek monitör gibi görür. Görüntü Wi-Fi veya USB üzerinden Android uygulamasına aktarılır, dokunma ve fare girdileri bilgisayara geri gönderilir.",
+        "Deck modunda ekran yayını yapılmaz. Bilgisayarın CPU, GPU, RAM, disk ve ağ değerleri cihazda canlı görünür. Deck yeni eklendi ve geliştirilmeye devam ediyor: widget'ları sürükleyip bırakarak düzenleme ekranı henüz hazır değil.",
+        "Cihazlar QR kod veya 4 haneli PIN ile eşleştirilir; adlandırma, mod seçimi ve bağlantı yönetimi Kontrol Merkezi'nden yapılır.",
         "Proje GNU GPL-3.0 lisanslıdır ve Artemis Android ile Apollo/Sunshine tabanlı bileşenler içerir; upstream lisans ve bildirimleri depoda yer alır."
       ],
       "faq": [
         [
           "MyG MobileMonitor ücretsiz mi?",
           "Evet. Ücretsizdir ve kaynak kodu GNU GPL-3.0 lisansıyla yayınlanmıştır."
+        ],
+        [
+          "Deck modu nedir?",
+          "Cihazı ek ekran yerine canlı bir PC paneli olarak kullanır: CPU, GPU, RAM, disk ve ağ değerlerini gösterir. Yeni bir özelliktir; widget düzenleme ekranı henüz hazır değil."
+        ],
+        [
+          "Wi-Fi olmadan USB kabloyla çalışır mı?",
+          "Evet. Kontrol Merkezi'nde bağlantı türünü USB kablo olarak seçebilirsin. Otomatik kurulum için cihazda USB hata ayıklamanın açık olması gerekir."
         ],
         [
           "Windows tableti gerçekten ek monitör olarak görür mü?",
