@@ -147,21 +147,6 @@
         "status": "GITHUB ↗",
         "url": "https://github.com/nicewo/MyGRideR",
         "kind": "rider-graphic"
-      },
-      {
-        "number": "04",
-        "type": "WINDOWS UTILITY",
-        "title": "MyG PC Timer Control",
-        "description": "Windows sistem tepsisi, uzaktan JSON ayarları, süre geri sayımı ve çalışma aralığı dışında ekran kaplama davranışı.",
-        "tech": [
-          "C#",
-          ".NET 8",
-          "WPF",
-          "JSON"
-        ],
-        "status": "GITHUB ↗",
-        "url": "https://github.com/nicewo/MygPcTimerControl",
-        "kind": "timer-graphic"
       }
     ],
     "stackTitle": "Doğru araç, doğru çözüm.",
