@@ -254,7 +254,14 @@
           "Hangi donanım gerekir?",
           "Windows 10 veya 11 yüklü bir bilgisayar ve cihazına göre bir USB–RS485 veya USB–UART dönüştürücü."
         ]
-      ]
+      ],
+      "video": {
+        "src": "/assets/videos/myg-com-manager.mp4",
+        "poster": "/assets/videos/myg-com-manager.webp",
+        "title": "MyG Com Manager: Cevap yok? Tara.",
+        "seconds": 45,
+        "uploadDate": "2026-12-25"
+      }
     },
     {
       "slug": "myg-hmi-vnc-panel",

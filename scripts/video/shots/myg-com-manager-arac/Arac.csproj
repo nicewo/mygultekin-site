@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    MyG Com Manager tanitim filmi icin ekran goruntusu araci: D:\Github\MyG.ComManager\tools\Screenshots aracinin
+    uyarlanmis kopyasi. Uygulama reposu salt okunur kullanilir (yalniz derlenir, dosya degistirilmez).
+    Calistirma: dotnet run (project bu klasor) ve arguman olarak cikti klasoru (scripts/video/shots/myg-com-manager)
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>MyG.ComManager.VideoShots</AssemblyName>
+    <RootNamespace>MYG.Screenshots</RootNamespace>
+    <IsPackable>false</IsPackable>
+    <MygRepo>D:\Github\MyG.ComManager</MygRepo>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="$(MygRepo)\src\MyG.ComManager\MyG.ComManager.csproj" />
+    <Compile Include="$(MygRepo)\tools\Screenshots\Shot.cs" Link="Shot.cs" />
+  </ItemGroup>
+</Project>
