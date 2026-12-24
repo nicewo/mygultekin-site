@@ -502,7 +502,14 @@
           "Tablete dokunarak bilgisayarı kontrol edebilir miyim?",
           "Evet. Android cihazdaki dokunma ve fare girdileri bilgisayara geri iletilir."
         ]
-      ]
+      ],
+      "video": {
+        "src": "/assets/videos/myg-mobilemonitor.mp4",
+        "poster": "/assets/videos/myg-mobilemonitor.webp",
+        "title": "MyG MobileMonitor: ATMA! O bir monitör.",
+        "seconds": 45,
+        "uploadDate": "2026-12-25"
+      }
     },
     {
       "slug": "myg-orkestra",

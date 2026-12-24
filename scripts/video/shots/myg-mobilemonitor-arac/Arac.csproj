@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    MyG MobileMonitor tanitim filmi icin ekran goruntusu araci: D:\Github\MyG.MobileMonitor\desktop\tools\Screenshots
+    aracinin uyarlanmis kopyasi (Deck paneli duzenleyicisi). Uygulama reposu salt okunur kullanilir (yalniz derlenir).
+    Calistirma: dotnet run (project bu klasor) ve arguman olarak cikti klasoru (scripts/video/shots/myg-mobilemonitor)
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows10.0.17763.0</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>MyG.MobileMonitor.VideoShots</AssemblyName>
+    <RootNamespace>MYG.Screenshots</RootNamespace>
+    <IsPackable>false</IsPackable>
+    <MygRepo>D:\Github\MyG.MobileMonitor\desktop</MygRepo>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="$(MygRepo)\MyG.MobileMonitor\MyG.MobileMonitor.csproj" />
+    <Compile Include="$(MygRepo)\tools\Screenshots\Shot.cs" Link="Shot.cs" />
+  </ItemGroup>
+</Project>
