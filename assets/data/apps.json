@@ -634,7 +634,14 @@
           "Açık kaynak mı?",
           "Evet. Kaynak kodu MIT lisansıyla yayınlanmıştır."
         ]
-      ]
+      ],
+      "video": {
+        "src": "/assets/videos/myg-orkestra.mp4",
+        "poster": "/assets/videos/myg-orkestra.webp",
+        "title": "MyG Orkestra: aynı soru, iki cevap. Hangisi doğru?",
+        "seconds": 45,
+        "uploadDate": "2026-12-25"
+      }
     },
     {
       "slug": "myg-siparis-form",

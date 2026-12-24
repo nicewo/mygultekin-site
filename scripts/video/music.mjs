@@ -361,6 +361,23 @@ export function generateMusic(opts) {
   synth(dry, endT, 1.0, bassBase + deg(0), Object.assign({}, style.bass, { d: 0.6, s: 0.4, r: 0.6 }));
   synth(leadBus, endT, 0.9, leadBase + deg(7) - 12, Object.assign({}, style.lead, { r: 0.6 }));
 
+  // Istege bagli orkestral vuruslar (opts.hits: saniye listesi, en yakin 16'lik adima oturur).
+  // Verilmezse hicbir sey uretilmez ve rastgele sayi tuketilmez: eski filmlerin sesi degismez.
+  const hitBus = stereo(duration);
+  if (Array.isArray(opts.hits) && opts.hits.length) {
+    const brass = { osc: [["saw", -12, 0.5, -0.7], ["saw", 12, 0.5, 0.7], ["saw", 0, 0.45, 0], ["square", 1200, 0.12, 0]], a: 0.004, d: 0.2, s: 0.12, r: 0.45, cut: 700, env: 5200, dec: 0.1, res: 0.2, vol: 0.12, drive: 1.5 };
+    for (const h of opts.hits) {
+      const t = origin + Math.round((Number(h) - origin) / step) * step;
+      if (!(t >= 0 && t < duration - 0.5)) continue;
+      const bi = Math.floor((t - origin + 1e-6) / bar), ch = chords[((bi % chords.length) + chords.length) % chords.length];
+      const root = padBase + deg(ch) - (deg(ch) > 7 ? 12 : 0);
+      for (const n of [root - 12, root, padBase + deg(ch + 2), padBase + deg(ch + 4), root + 12]) {
+        synth(hitBus, t, 0.35, n, brass); synth(send, t, 0.35, n, brass, 0.8);
+      }
+      impact(hitBus, t, 0.32, noiseR); // timpani benzeri alt darbe
+    }
+  }
+
   // Sidechain: kick'te bas/pad kisilir
   if (kicks.length) {
     let ki = 0;
@@ -380,7 +397,7 @@ export function generateMusic(opts) {
   addInto(send, leadBus, 0.5);
   const verb = reverb(send, { room: 0.84, damp: 0.4 });
   const mix = stereo(duration);
-  addInto(mix, dry, 1); addInto(mix, drums, 1); addInto(mix, leadBus, style.lead.vol ? 1 : 0); addInto(mix, verb, 1.4);
+  addInto(mix, dry, 1); addInto(mix, drums, 1); addInto(mix, leadBus, style.lead.vol ? 1 : 0); addInto(mix, verb, 1.4); addInto(mix, hitBus, 1);
 
   // Master: dusuk kesim, hafif doygunluk, tepe -1 dBFS; sonda temiz sonumleme
   const hl = new Biquad("hp", 28), hr = new Biquad("hp", 28);
