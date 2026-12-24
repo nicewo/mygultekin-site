@@ -148,9 +148,9 @@ export default {
     const k1 = f.shot(K, Object.assign({ src: P("01-genel-bakis"), in: false }, BOX));
     f.title(K, "Ortak klasör: _her bilgisayar_", { y: 205, size: 96, anim: "left", at: S3 + 0.2, dur: 2.1 });
     k1.zoom({ x: 30, y: 1010, w: 560, h: 200 }, S3 + 1.0, 0.6);
-    f.highlight(k1.rect({ x: 55, y: 1078, w: 375, h: 44 }), f.snap(S3 + 1.7), 1.3, { label: "OneDrive klasörü" });
+    f.highlight(k1.rect({ x: 55, y: 1078, w: 375, h: 44 }), f.snap(S3 + 1.7), 1.05, { label: "OneDrive klasörü" });
     f.title(K, "Değişiklik _kendiliğinden_ gelir", { y: 205, size: 96, anim: "up", at: S3 + 2.35, dur: S4 + 0.4 - (S3 + 2.35) });
-    k1.zoom({ x: 30, y: 1120, w: 560, h: 340 }, S3 + 2.4, 0.6);
+    k1.zoom({ x: 30, y: 1120, w: 560, h: 340 }, S3 + 2.85, 0.5);
 
     // ================= 8) KATALOG =================
     const S5 = f.bar(7.5);

@@ -71,7 +71,7 @@ export default {
     f.tw(sn.id, { scale: 1.12 }, { scale: 1, duration: 0.35, ease: "back.out(2)" }, D);
     f.title(C, "Kamera *yakaladı.*", { y: 215, size: 115, anim: "pop", at: D + 0.05, dur: 2.5 });
     sn.zoom(OPR(150, 90, 340, 360), D + 1.0, 0.5);
-    f.highlight(sn.rect(OPR(300, 200, 30, 30), D + 1.6), f.snap(D + 1.6), 1.5, { label: "DarkCount: 900", color: f.C.bad });
+    f.highlight(sn.rect(OPR(300, 200, 30, 30), D + 1.6), f.snap(D + 1.6), 1.25, { label: "DarkCount: 900", color: f.C.bad });
     const tB = D + 2.6;
     sn.zoom({ x: 560, y: 300, w: 1440, h: 150 }, tB, 0.5);
     f.title(C, "Hangi ölçüm?\n_Ekranda yazar._", { y: 215, size: 110, anim: "left", at: tB + 0.05, dur: S1 + 0.4 - (tB + 0.05) });
@@ -123,7 +123,7 @@ export default {
     const G = f.scene({ start: S4, end: S5 + 0.5, bg: "grid" });
     f.transition("iris", Q, G, S4, 0.45);
     const st = shot(G, SH + "06-vardiya-ozeti.png", { start: { x: 20, y: 330, w: 900, h: 600 } });
-    f.title(G, "Her tarama _kayıtta_", { y: 215, size: 130, anim: "pop", at: S4 + 0.1, dur: S5 + 0.35 - (S4 + 0.1) });
+    f.title(G, "Her tarama _kayıtta_", { y: 235, size: 104, anim: "pop", at: S4 + 0.1, dur: S5 + 0.35 - (S4 + 0.1) });
     st.zoom({ x: 770, y: 330, w: 1000, h: 300 }, S4 + 1.0, 0.6);
     f.highlight(st.rect({ x: 770, y: 380, w: 960, h: 38 }, S4 + 1.7), f.snap(S4 + 1.8), 1.1, { color: f.C.bad });
     f.highlight(st.rect({ x: 770, y: 553, w: 960, h: 38 }, S4 + 2.3), f.snap(S4 + 2.3), 1.1, { color: f.C.bad });

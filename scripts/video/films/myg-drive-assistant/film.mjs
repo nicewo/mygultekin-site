@@ -163,7 +163,7 @@ export default {
     stepOn(4, S3end + 0.3);
     f.title(H, "Bağlantı şeması _hazır_", { y: 205, size: 88, anim: "left", at: S3end + 0.2, dur: 2.4 });
     s4.zoom({ x: 380, y: 180, w: 800, h: 360 }, S3end + 1.0, 0.7);
-    f.highlight(s4.rect({ x: 794, y: 293, w: 190, h: 38 }, S3end + 1.8), f.snap(S3end + 1.8), 1.2, { label: "motor etiketinden" });
+    f.highlight(s4.rect({ x: 794, y: 293, w: 190, h: 38 }, S3end + 1.8), f.snap(S3end + 1.8), 0.85, { label: "motor etiketinden" });
     s4.zoom({ x: 380, y: 560, w: 680, h: 200 }, S3end + 2.6, 0.7);
     f.title(H, "Hangi uca _ne bağlanır_", { y: 205, size: 88, anim: "up", at: S3end + 2.6, dur: S4end + 0.4 - (S3end + 2.6) });
     f.highlight(s4.rect({ x: 578, y: 598, w: 470, h: 92 }), f.snap(S3end + 3.4), 1.3, { label: "MI1 · MI2 · MI3" });

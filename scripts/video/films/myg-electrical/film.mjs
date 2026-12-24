@@ -133,9 +133,9 @@ export default {
     const s5 = f.shot(G, Object.assign({ src: SH + "23-drc-kamara.png", frame: "monitor", start: { x: 0, y: 0, w: 2550, h: 2000 }, in: false }, BOX));
     f.title(G, "Kontrol hatayı _yakalar_", { y: 205, size: 100, anim: "left", at: T5 + 0.4, dur: 2.6 });
     s5.zoom({ x: 1200, y: 330, w: 760, h: 760 }, T5 + 1.3, 0.8);
-    f.highlight(s5.rect({ x: 1355, y: 722, w: 425, h: 312 }, T5 + 2.2), T5 + 2.2, 1.7, { label: "HATA", color: f.C.bad });
+    f.highlight(s5.rect({ x: 1355, y: 722, w: 425, h: 312 }, T5 + 2.2), T5 + 2.2, 1.45, { label: "HATA", color: f.C.bad });
     s5.zoom({ x: 585, y: 1560, w: 1000, h: 260 }, T5 + 3.6, 0.8);
-    f.title(G, "*I7.3* iki girişe verilmiş", { y: 205, size: 100, anim: "up", at: T5 + 3.7, dur: S5end + 0.3 - (T5 + 3.7) });
+    f.title(G, "*I7.3* iki girişe verilmiş", { y: 215, size: 84, anim: "up", at: T5 + 3.7, dur: S5end + 0.3 - (T5 + 3.7) });
 
     // ================= 6) MALZEME LISTESI =================
     const T6 = S5end - 0.25, S6end = f.bar(6.5);
@@ -144,7 +144,7 @@ export default {
     const s6 = f.shot(H, { src: SH + "24-malzeme.png", x: 110, y: 330, w: 820, h: 1160, radius: 10, at: T6 + 0.1 });
     s6.zoom({ x: 290, y: 250, w: 1000, h: 1150 }, T6 + 1.3, 0.8);
     f.title(H, "Malzeme listesi _hazır_", { y: 205, size: 100, anim: "pop", at: T6 + 0.3, dur: 2.0 });
-    f.title(H, "Excel ve PDF *rapor sayfası*", { y: 205, size: 92, anim: "up", at: T6 + 2.4, dur: S6end + 0.3 - (T6 + 2.4) });
+    f.title(H, "Excel ve PDF *rapor sayfası*", { y: 215, size: 80, anim: "up", at: T6 + 2.4, dur: S6end + 0.3 - (T6 + 2.4) });
 
     // ================= 7) KABLO NO + PDF =================
     const T7 = S6end - 0.25, T7b = f.bar(7.75);

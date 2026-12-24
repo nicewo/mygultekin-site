@@ -113,7 +113,11 @@ export class Film {
     }
     return id;
   }
-  title(sc, str, o = {}) { return this.text(sc, str, Object.assign({ size: 128 }, o)); }
+  title(sc, str, o = {}) {
+    // Iki satirli ust baslik biraz kucultulur: harf kuyruklari alttaki goruntuye degmesin
+    const size = o.size ?? 128, two = String(str).includes("\n") && o.y >= 190 && o.y <= 280;
+    return this.text(sc, str, Object.assign({}, o, { size: two ? Math.round(size * 0.92) : size }));
+  }
   caption(sc, str, o = {}) {
     const { x = 60, y = this.H - SAFE.bottom - 150, size = 48 } = o;
     const at = r2(o.at ?? sc.start), dur = o.dur ?? null, id = this.uid("cap");

@@ -56,7 +56,7 @@ html,body{width:${W}px;height:${H}px;overflow:hidden;background:var(--bg);-webki
 .bg-deep{background:radial-gradient(1000px 1400px at 50% 40%, #16202B, var(--bg) 70%)}
 .abs{position:absolute}
 .t{position:absolute;line-height:1.04;white-space:pre-line;opacity:0}
-.t-head{font-family:var(--head);font-weight:800;letter-spacing:.005em;text-transform:none}
+.t-head{z-index:5;font-family:var(--head);font-weight:800;letter-spacing:.005em;text-transform:none}
 .t-body{font-family:var(--body);font-weight:500;line-height:1.25}
 .t .hl{color:var(--orange)}
 .t .hb{color:var(--blue)}

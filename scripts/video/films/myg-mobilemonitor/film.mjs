@@ -218,7 +218,7 @@ export default {
     const q0 = f.shot(Q, Object.assign({ src: SH + "20-deck-ana.png", in: false }, BOX));
     f.title(Q, "Sona sakladığım:\n_Deck sayfaları_", { y: 215, size: 110, anim: "pop", at: S3 + 0.1, dur: 2.0 });
     q0.zoom({ x: 40, y: 60, w: 350, h: 920 }, S3 + 0.9, 0.5);
-    f.highlight(q0.rect({ x: 66, y: 306, w: 210, h: 278 }, S3 + 1.4), S3 + 1.4, 1.5, { label: "⇄ programa bağlı", color: f.C.orange });
+    f.highlight(q0.rect({ x: 66, y: 306, w: 210, h: 278 }, S3 + 1.4), S3 + 1.4, 1.25, { label: "⇄ programa bağlı", color: f.C.orange });
     const tA = S3 + 3.0;
     q0.zoom(TILES, tA - 0.4, 0.45);
     f.title(Q, "Program değişti,\n*tuşlar değişti*", { y: 215, size: 108, anim: "up", at: tA - 0.3, dur: 4.4 });
@@ -241,7 +241,7 @@ export default {
     chip("NewISPSoft", f.snap(tA + 3.0) - 0.3, 2.8);
     const qi = swap(SH + "23-deck-ispsoft.png", f.snap(tA + 3.0));
     f.title(Q, "ISPSoft öne gelince:\n_PLC tuşları_", { y: 215, size: 104, anim: "left", at: tA + 4.1, dur: 1.9 });
-    f.highlight(qi.rect({ x: 456, y: 72, w: 126, h: 130 }, tA + 4.3), tA + 4.3, 1.4, { label: "Çevrimiçi" });
+    f.highlight(qi.rect({ x: 456, y: 72, w: 126, h: 130 }, tA + 4.3), tA + 3.75, 1.2);
     const tZ = S3 + 8.0;
     qi.zoom({ x: 40, y: 280, w: 980, h: 700 }, tZ - 0.1, 0.5);
     f.title(Q, "Hazır sayfalar:\n_TIA, Excel, VS Code…_",{ y: 215, size: 100, anim: "pop", at: tZ, dur: S4 + 0.4 - tZ });
