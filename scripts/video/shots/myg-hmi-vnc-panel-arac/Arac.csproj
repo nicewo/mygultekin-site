@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    HMI VNC Paneli tanitim filmi icin ekran goruntusu araci: D:\Github\MYG.HmiVncPanel\tools\Screenshots
+    aracinin uyarlanmis kopyasi (kayitli makineler + QR penceresi). Uygulama reposu salt okunur kullanilir (yalniz derlenir).
+    Calistirma: dotnet run (project bu klasor) ve arguman olarak cikti klasoru (scripts/video/shots/myg-hmi-vnc-panel)
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>MYG.HmiVncPanel.VideoShots</AssemblyName>
+    <RootNamespace>MYG.Screenshots</RootNamespace>
+    <IsPackable>false</IsPackable>
+    <MygRepo>D:\Github\MYG.HmiVncPanel</MygRepo>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="$(MygRepo)\src\MYG.HmiVncPanel\MYG.HmiVncPanel.csproj" />
+    <Compile Include="$(MygRepo)\tools\Screenshots\Shot.cs" Link="Shot.cs" />
+  </ItemGroup>
+</Project>

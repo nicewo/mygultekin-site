@@ -6,7 +6,9 @@ max_turns: 80
 
 Repo: `D:\Github\MyGRideR`. T80 bitmiş olmalı (`tasks/done/T80-video-altyapisi.md`); `scripts/video/render.mjs` yoksa BLOCKED yaz.
 
-- **Görüntüler:** repoda gerçek ekran görüntüsü yok, `docs/design/reference.png` yalnız tasarım örneğidir ve uygulama ekranı gibi gösterilemez.
+- **Görüntüler:** `scripts/video/shots/myg-rider/` HAZIR: uygulamanın emülatörde alınmış gerçek ekranları (1080x2400) ve iki gerçek ekran kaydı: `gosterge-60sn.mp4` (hız göstergesi canlı), `harita-25sn.mp4` (harita ve rota izi). Kayıtlar düşük kare hızlı; gerekirse hızlandır ya da kareler arasında yumuşat. GPS verisi benzetimdir.
+- Kadraja alma: üstteki "0/6 UYDU" ve "K 0°" (emülatör verisi), en alttaki kesik "Fotoğra" / "Sesli" düğmeleri. Haritada "© OpenStreetMap contributors" yazısı görünür kalsın.
+- `01`, `03`, `04` ve `05` görüntülerini `assets/images/apps/myg-rider/` altına webp olarak da koy ve uygulama sayfasına ekle (şimdi yalnız logo var).
 - **Müzik:** `rock-elektronik`, 140 BPM, motor devri gibi yükselen giriş.
 - **Fikir:** Kanca: gaz açılıyor, "Telefonun gösterge paneli olsa?" Hız, harita, rota kaydı. Sona saklanan an: bitmiş sürüşün haritadaki izi ve GPX paylaşımı.
 - Sürerken telefona bakmayı ya da hız yapmayı özendirme; gerçek sürüşte doğrulandığını söyleme.
@@ -17,7 +19,7 @@ Repo: `D:\Github\MyGRideR`. T80 bitmiş olmalı (`tasks/done/T80-video-altyapisi
 3. Filmi üret: `node scripts/video/render.mjs myg-rider`. Kareleri gör, düzelt.
 4. `node scripts/video/publish.mjs myg-rider`. Paylaşım metnini `scripts/video/films/myg-rider/paylasim.md` içine yaz: 3 başlık seçeneği (en çok 60 karakter), 2 cümle açıklama, 5-8 etiket.
 
-Uygulama repoları (`D:\Github\...`) salt okunur: orada dosya değiştirme. Eksik ya da bu gece eklenen özelliğin görüntüsü gerekiyorsa `C:\adb\adb.exe` ile bağlı telefon varsa uygulamadan ekran görüntüsü almayı dene (yalnız ekran görüntüsü; telefona kurulum yapma, ayar değiştirme). İzin verilmezse ya da telefon yoksa ve elinde en az 3 gerçek ekran bulunmuyorsa BLOCKED yaz ve hangi ekranların gerektiğini tek tek listele.
+Uygulama reposu (`D:\Github\MyGRideR`) salt okunur: orada dosya değiştirme. Telefon, adb ya da emülatör KULLANMA; hazır görüntüler yeterli.
 Alınamayan görüntü için sahte ekran çizme; o özelliği filme koyma.
 
 ## Verify

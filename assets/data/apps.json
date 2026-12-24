@@ -373,7 +373,14 @@
           "Tek bir pencereyi paylaşmak için ne gerekir?",
           "TightVNC 2.x. Uygulama bunun kurulumu için bir yardımcı sunar."
         ]
-      ]
+      ],
+      "video": {
+        "src": "/assets/videos/myg-hmi-vnc-panel.mp4",
+        "poster": "/assets/videos/myg-hmi-vnc-panel.webp",
+        "title": "HMI VNC Paneli: HMI orada, sen burada.",
+        "seconds": 45,
+        "uploadDate": "2026-12-25"
+      }
     },
     {
       "slug": "myg-mobilemonitor",
