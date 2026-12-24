@@ -135,7 +135,14 @@
           "DRC kontrolü bir uygunluk belgesi yerine geçer mi?",
           "Hayır. DRC sonuçları çizimdeki tutarsızlıkları bulmaya yardımcı olur; elektriksel güvenlik veya mevzuat uygunluğu sertifikası değildir."
         ]
-      ]
+      ],
+      "video": {
+        "src": "/assets/videos/myg-electrical.mp4",
+        "poster": "/assets/videos/myg-electrical.webp",
+        "title": "MYG Electrical: Bu kablo nereye gidiyor?",
+        "seconds": 46,
+        "uploadDate": "2026-12-24"
+      }
     },
     {
       "slug": "myg-com-manager",
