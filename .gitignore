@@ -34,3 +34,10 @@ logs/
 
 # run-screenshots.ps1 gecici girdi klasoru
 .screenshots-in/
+
+# Tanitim filmi araclari (scripts/video) yerel ciktilari
+scripts/video/node_modules/
+scripts/video/out/
+scripts/video/**/.hyperframes/
+scripts/video/shots/**/bin/
+scripts/video/shots/**/obj/
