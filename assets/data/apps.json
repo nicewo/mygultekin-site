@@ -775,7 +775,23 @@
           "Yapılan ayarlar, şema ve yedek bilgisi PDF olarak raporlanır; Microsoft Edge yoksa ya da PDF oluşmazsa HTML kaydedilir."
         ]
       ],
-      "shots": [],
+      "shots": [
+        [
+          "01-surucu-secimi.webp",
+          "Marka ve seri seçimi",
+          "UYGULAMA İÇİ"
+        ],
+        [
+          "02-baglanti-semasi.webp",
+          "Tarife göre bağlantı şeması",
+          "UYGULAMA İÇİ"
+        ],
+        [
+          "03-parametreler.webp",
+          "Parametre listesi ve RS-485 ile yazma",
+          "UYGULAMA İÇİ"
+        ]
+      ],
       "audience": [
         "Sürücü devreye alma ve servis işleri",
         "Pano ve makine imalatında inverter ayarı",
@@ -831,7 +847,14 @@
           "Yazdığım parametreleri geri alabilir miyim?",
           "Evet. Yazmadan önce parametreler yedeklenir; yedekten önceki değerlere dönülebilir. Fabrika ayarına dönme gibi işlemler ayrıca açık onay ister."
         ]
-      ]
+      ],
+      "video": {
+        "src": "/assets/videos/myg-drive-assistant.mp4",
+        "poster": "/assets/videos/myg-drive-assistant.webp",
+        "title": "MyG Drive Assistant: 300 sayfa yerine bir liste",
+        "seconds": 47,
+        "uploadDate": "2026-12-24"
+      }
     },
     {
       "slug": "myg-rider",
