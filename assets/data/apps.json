@@ -738,7 +738,14 @@
           "Eski DataMalzemeTalep verilerimi aktarabilir miyim?",
           "Evet. Katalog, listeler, logo ve firma bilgileri DataMalzemeTalep klasöründen içe aktarılabilir."
         ]
-      ]
+      ],
+      "video": {
+        "src": "/assets/videos/myg-siparis-form.mp4",
+        "poster": "/assets/videos/myg-siparis-form.webp",
+        "title": "MyG Sipariş Form: Hangisinden? Listede.",
+        "seconds": 45,
+        "uploadDate": "2026-12-25"
+      }
     },
     {
       "slug": "myg-drive-assistant",

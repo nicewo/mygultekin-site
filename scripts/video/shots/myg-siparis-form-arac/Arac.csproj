@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    MyG Siparis Form tanitim filmi icin ekran goruntusu araci: D:\Github\MyG.SiparisForm\tools\Screenshots aracinin
+    uyarlanmis kopyasi. Uygulama reposu salt okunur kullanilir (yalniz derlenir, dosya degistirilmez).
+    Calistirma: dotnet run (project bu klasor) ve arguman olarak cikti klasoru (scripts/video/shots/myg-siparis-form)
+    PDF karesi Windows.Data.Pdf ile uygulamanin kendi PdfFormWriter ciktisindan cizilir (bu yuzden windows10 TFM).
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>MyG.SiparisForm.VideoShots</AssemblyName>
+    <RootNamespace>MYG.Screenshots</RootNamespace>
+    <IsPackable>false</IsPackable>
+    <MygRepo>D:\Github\MyG.SiparisForm</MygRepo>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="$(MygRepo)\src\MyG.SiparisForm\MyG.SiparisForm.csproj" />
+    <Compile Include="$(MygRepo)\tools\Screenshots\Shot.cs" Link="Shot.cs" />
+  </ItemGroup>
+</Project>
