@@ -933,7 +933,28 @@
           "Renk, yazı tipi ve boşluk için koyu öncelikli tasarım."
         ]
       ],
-      "shots": [],
+      "shots": [
+        [
+          "01-gosterge-hazir.webp",
+          "Gösterge paneli: hız, süre, mesafe ve harita",
+          "EMÜLATÖR · BENZETİM GPS"
+        ],
+        [
+          "03-harita-canli.webp",
+          "Sürüş sırasında haritada rota izi",
+          "EMÜLATÖR · BENZETİM GPS"
+        ],
+        [
+          "04-surus-detay.webp",
+          "Sürüş detayı: rota, özet kartları, GPX paylaş",
+          "EMÜLATÖR · BENZETİM GPS"
+        ],
+        [
+          "05-grafikler.webp",
+          "Hız/zaman ve irtifa/mesafe grafikleri",
+          "EMÜLATÖR · BENZETİM GPS"
+        ]
+      ],
       "audience": [
         "Motosiklet sürüşlerini kaydetmek",
         "Hız ve rota takibi",
@@ -983,7 +1004,14 @@
           "Sürüşlerimi dışa aktarabilir miyim?",
           "Evet. Tek sürüşü ya da tüm sürüşleri GPX 1.1 olarak dışa aktarıp paylaşabilirsin."
         ]
-      ]
+      ],
+      "video": {
+        "src": "/assets/videos/myg-rider.mp4",
+        "poster": "/assets/videos/myg-rider.webp",
+        "title": "MYG RideR: Telefonun gösterge paneli olsa?",
+        "seconds": 46,
+        "uploadDate": "2026-12-25"
+      }
     }
   ]
 }
