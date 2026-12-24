@@ -123,7 +123,7 @@ def app_page(app, all_apps):
         "inLanguage": "tr-TR", "isAccessibleForFree": True,
         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TRY"},
         "author": AUTHOR,
-        "downloadUrl": setup_url(app, "setup"),
+        "downloadUrl": setup_url(app, "setup" if app.get("setup") else "apk"),
         "codeRepository": f"https://github.com/{repo}",
         "softwareRequirements": "; ".join(app.get("requirements", [])),
     }
@@ -138,12 +138,16 @@ def app_page(app, all_apps):
 
     apk_btn = (f'<a class="app-btn secondary" data-apk-download href="{e(setup_url(app, "apk"))}">Android APK indir ↓</a>'
                if app.get("apk") else "")
-    dl_btns = f'<a class="app-btn" data-setup-download href="{e(setup_url(app, "setup"))}">Windows kurulumunu indir ↓</a>{apk_btn}'
+    setup_btn = (f'<a class="app-btn" data-setup-download href="{e(setup_url(app, "setup"))}">Windows kurulumunu indir ↓</a>'
+                 if app.get("setup") else "")
+    if not app.get("setup"):
+        apk_btn = apk_btn.replace("app-btn secondary", "app-btn", 1)
+    dl_btns = setup_btn + apk_btn
     tags = "".join(f'<span class="trust-chip">{e(t)}</span>' for t in app.get("tags", []))
 
     out = [head(title, desc, url, SITE + hero, {"@context": "https://schema.org", "@graph": graph}),
            header(f"https://github.com/{repo}")]
-    out.append(f'<main class="app-wrap" id="app-content" data-repo="{e(repo)}" data-setup="{e(app["setup"])}" data-apk="{e(app.get("apk", ""))}">\n')
+    out.append(f'<main class="app-wrap" id="app-content" data-repo="{e(repo)}" data-setup="{e(app.get("setup", ""))}" data-apk="{e(app.get("apk", ""))}">\n')
     out.append(f'<nav class="crumb" aria-label="Konum"><a href="/">MYG TECH</a> / <a href="/apps">UYGULAMALAR</a> / {e(app["category"])}</nav>\n')
     out.append(f'<section class="app-hero"><div><div class="app-kicker">{e(app["kicker"])}</div><h1>{app["title"]}<em>.</em></h1>'
                f'<p class="app-lead">{e(app["description"])}</p>'

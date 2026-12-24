@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22",
+  "updated": "2026-12-24",
   "apps": [
     {
       "slug": "myg-electrical",
@@ -561,7 +561,7 @@
         "Claude Code ve Codex CLI eksikse uygulama kendisi kurar",
         "Kurulum paketi .NET bileşenlerini içerir; program kendini günceller"
       ],
-      "notice": "Modeller sohbet modunda bilgisayarda işlem yapmaz. Abonelikle kullanım ilgili sağlayıcının koşullarına ve kullanım limitlerine tabidir; Orkestra resmi CLI programlarını değiştirmeden çalıştırır.",
+      "notice": "Varsayılan olarak modellerin bilgisayarına erişimi yoktur. Klasör seçip Yazma izni verirsen Claude o klasördeki dosyaları onay sormadan değiştirebilir; program geri alma sunmaz, önemli klasörü yedekle. Abonelikle kullanım ilgili sağlayıcının koşullarına ve kullanım limitlerine tabidir.",
       "license": "Kaynak kodu MIT lisansıyla yayınlanmıştır; depodaki LICENSE dosyasında incelenebilir.",
       "setup": "MyG.Orkestra-win-Setup.exe",
       "portable": "MyG.Orkestra-win-Portable.zip",
@@ -576,7 +576,7 @@
       "order": 50,
       "visible": true,
       "seoTitle": "MyG Orkestra | GPT ve Claude'u Aynı Sohbette Kullan (Windows)",
-      "metaDescription": "GPT ve Claude aynı sohbette: aynı soruyu iki modele sor, cevapları karşılaştır veya birine diğerini doğrulat. Abonelikle veya API ile çalışır. Açık kaynak, MIT.",
+      "metaDescription": "GPT ve Claude aynı sohbette: aynı soruyu iki modele sor, cevapları karşılaştır veya birine diğerini doğrulat. Varsayılan olarak bilgisayara erişim yok; klasör izni sen verirsin. Abonelik veya API. MIT.",
       "schemaCategory": "BusinessApplication",
       "aboutTitle": "GPT ve Claude aynı masada",
       "about": [
@@ -600,7 +600,7 @@
         ],
         [
           "Modeller bilgisayarımda işlem yapar mı?",
-          "Sohbet modunda hayır. Hafif modda araç ve MCP kullanılmaz; modeller yalnızca sohbet eder."
+          "Varsayılan olarak hayır: yeni oturumda klasör seçili değildir ve modeller hiçbir klasöre erişmez. Abonelik (CLI) modunda bir klasör seçip Okuma izni verirsen o klasördeki dosyaları okuyabilirler. Yazma izni verirsen yalnızca o klasörün içinde dosya oluşturup değiştirebilirler; yazma açarken bir kez onay istenir, sonrasında dosyalar onay sorulmadan değişir ve program geri alma sunmaz. Önemli klasörü yedekle. API modunda klasör izni verilmez."
         ],
         [
           "Açık kaynak mı?",
@@ -723,6 +723,200 @@
         [
           "Eski DataMalzemeTalep verilerimi aktarabilir miyim?",
           "Evet. Katalog, listeler, logo ve firma bilgileri DataMalzemeTalep klasöründen içe aktarılabilir."
+        ]
+      ]
+    },
+    {
+      "slug": "myg-drive-assistant",
+      "name": "MyG Drive Assistant",
+      "title": "MyG Drive<br>Assistant",
+      "category": "SÜRÜCÜ DEVREYE ALMA",
+      "kicker": "MYG SOFTWARE / SÜRÜCÜ DEVREYE ALMA",
+      "description": "11 markadan 39 inverter serisi için devreye alma sihirbazı. Sürücüyü seç; bağlantı şeması ve parametre tarifi hazır gelsin. İstersen RS485/Modbus ile sürücüye yazar, yazdıklarını geri okuyup doğrular.",
+      "hero": "/assets/images/apps/myg-drive-assistant/logo.webp",
+      "heroAlt": "MyG Drive Assistant uygulama simgesi",
+      "visualLabel": "SÜRÜCÜ DEVREYE ALMA",
+      "repo": "nicewo/MyG.DriveAssistant",
+      "tags": [
+        "Windows 10 / 11",
+        "C# · .NET 10 · WPF",
+        "Erken geliştirme · donanımda doğrulanmadı"
+      ],
+      "features": [
+        [
+          "Marka ve seri seçimi",
+          "ABB, Danfoss, Delta, Fuji, INVT, LS, Mitsubishi, Schneider, Siemens, Veichi ve Yaskawa markalarından 39 seri. Sürücü seçilir ya da RS485 üzerinden bulunur."
+        ],
+        [
+          "Adım adım tarifler",
+          "Klemensten ileri/geri/reset ve hız Modbus'tan, 2 telli start + potansiyometre, 3 sabit hız ve Modbus'tan kontrol tarifleri."
+        ],
+        [
+          "Motor etiketi ve bağlantı şeması",
+          "kW, V, A, Hz, rpm girilir; kutup sayısı ve senkron devir hesaplanır. Seçilen tarife göre klemens bağlantı şeması çizilir."
+        ],
+        [
+          "Modbus ile yedekle, karşılaştır, yaz, doğrula",
+          "Yazmadan önce parametreler yedeklenir, fark gösterilip onay alınır, yazılan her değer geri okunur. Yedekten geri alma da vardır."
+        ],
+        [
+          "Güvenlik ilkeleri",
+          "Program motoru kendiliğinden çalıştırmaz (start komutu göndermez). STO / emniyet fonksiyonları sihirbazla değiştirilmez, yalnız tarif edilir."
+        ],
+        [
+          "Devreye alma raporu",
+          "Yapılan ayarlar, şema ve yedek bilgisi PDF olarak raporlanır; Microsoft Edge yoksa ya da PDF oluşmazsa HTML kaydedilir."
+        ]
+      ],
+      "shots": [],
+      "audience": [
+        "Sürücü devreye alma ve servis işleri",
+        "Pano ve makine imalatında inverter ayarı",
+        "Aynı seri ve güçteki sürücülere parametre kopyalama",
+        "Devreye alma raporu hazırlama"
+      ],
+      "requirements": [
+        "Windows 10 veya Windows 11",
+        "Modbus ile yazma için RS485 adaptörü ve sürücüde Modbus ayarı",
+        "Kurulum paketi .NET bileşenlerini içerir; program kendini günceller"
+      ],
+      "notice": "Parametreler üretici kılavuzlarından derlendi, gerçek sürücüde henüz doğrulanmadı. İlk kullanımda yedek alıp sonuçları kontrol etmeden yazma yapma.",
+      "license": "Lisans bilgisi için GitHub deposundaki dosyalara bakın; burada ayrıca bir lisans iddia edilmiyor.",
+      "setup": "MyG.DriveAssistant-win-Setup.exe",
+      "portable": "MyG.DriveAssistant-win-Portable.zip",
+      "icon": "/assets/images/myg-drive-assistant-icon.webp",
+      "cardDescription": "11 marka, 39 inverter serisi için devreye alma sihirbazı: tarif, bağlantı şeması ve Modbus ile yedekle/yaz/doğrula.",
+      "cardTags": [
+        "C#",
+        "WPF",
+        "Modbus RTU",
+        "Windows"
+      ],
+      "order": 70,
+      "visible": true,
+      "seoTitle": "MyG Drive Assistant | Inverter / Sürücü Devreye Alma Programı (Modbus)",
+      "metaDescription": "Frekans konvertörü devreye alma programı: 11 marka, 39 inverter serisi için tarif, bağlantı şeması, motor parametreleri ve Modbus ile yedekle, yaz, doğrula. Windows. Gerçek sürücüde henüz doğrulanmadı.",
+      "schemaCategory": "UtilitiesApplication",
+      "aboutTitle": "Sürücü devreye alma sihirbazı",
+      "about": [
+        "MyG Drive Assistant, frekans konvertörü (inverter) devreye alma işini adımlara bölen bir Windows uygulamasıdır. Marka ve seriyi seçersin, uygulama o sürücü için bağlantı şemasını ve parametre tarifini hazırlar.",
+        "Tarif sürücüye hangi bağlantıyla ne ayarlanacağını anlatır; parametreleri panelden girebilir ya da RS485/Modbus ile yazdırabilirsin. Modbus akışında önce yedek alınır, mevcut ve yeni değer farkı gösterilir, onayından sonra yazılır ve her değer geri okunarak doğrulanır.",
+        "Uygulama erken geliştirme aşamasındadır. Profil verisi üretici kılavuzlarından çıkarılmıştır ve hiçbir sürücü serisi gerçek sürücüde denenmemiştir; akış simülasyonla test edilmiştir."
+      ],
+      "faq": [
+        [
+          "MyG Drive Assistant ücretsiz mi?",
+          "Evet, bu sayfadan ücretsiz indirilebilir."
+        ],
+        [
+          "Gerçek sürücüde denendi mi?",
+          "Hayır. Profiller üretici kılavuzlarından derlendi; hiçbir seri gerçek sürücüde doğrulanmadı. İlk kullanımda yedek alıp kontrol etmeden yazma yapma."
+        ],
+        [
+          "Program motoru çalıştırır mı?",
+          "Hayır. Start komutu hiçbir register'a yazılmaz; yazma yalnızca sürücü durmuşken yapılır."
+        ],
+        [
+          "Hangi markalar destekleniyor?",
+          "ABB, Danfoss, Delta, Fuji, INVT, LS, Mitsubishi, Schneider, Siemens, Veichi ve Yaskawa; toplam 39 seri."
+        ],
+        [
+          "Yazdığım parametreleri geri alabilir miyim?",
+          "Evet. Yazmadan önce parametreler yedeklenir; yedekten önceki değerlere dönülebilir. Fabrika ayarına dönme gibi işlemler ayrıca açık onay ister."
+        ]
+      ]
+    },
+    {
+      "slug": "myg-rider",
+      "name": "MYG RideR",
+      "title": "MYG<br>RideR",
+      "category": "MOTOSİKLET GÖSTERGE PANELİ",
+      "kicker": "MYG SOFTWARE / MOTOSİKLET GÖSTERGE PANELİ",
+      "description": "Karanlık temalı motosiklet gösterge paneli ve sürüş kayıt uygulaması. Gerçek GPS ile hız, harita üzerinde rota, kayıtlı sürüşler, istatistikler ve GPX dışa aktarma.",
+      "hero": "/assets/images/apps/myg-rider/logo.webp",
+      "heroAlt": "MYG RideR logosu",
+      "visualLabel": "MOTOSİKLET GÖSTERGE PANELİ",
+      "repo": "nicewo/MyGRideR",
+      "tags": [
+        "Android",
+        "C# · .NET MAUI · MVVM",
+        "Erken geliştirme"
+      ],
+      "features": [
+        [
+          "Gösterge paneli",
+          "Platform GPS'inden canlı veri; hız göstergesi, harita paneli, durum çubuğu ve istatistik kartları."
+        ],
+        [
+          "Sürüş kaydı",
+          "Sürüşler SQLite'ta saklanır. Ekran kapalıyken kayıt için Android ön plan servisi kullanılır; gerçek sürüşte doğrulanmadı (donanımda doğrulanmadı)."
+        ],
+        [
+          "Sürüş detayı",
+          "Rota haritası, özet kartları ve hız/yükseklik grafikleri."
+        ],
+        [
+          "GPX dışa aktarma",
+          "Tek bir sürüşü ya da tüm sürüşleri GPX 1.1 olarak dışa aktar ve paylaş."
+        ],
+        [
+          "Harita",
+          "Mapsui ve OpenStreetMap; API anahtarı gerekmez."
+        ],
+        [
+          "Karanlık tema",
+          "Renk, yazı tipi ve boşluk için koyu öncelikli tasarım."
+        ]
+      ],
+      "shots": [],
+      "audience": [
+        "Motosiklet sürüşlerini kaydetmek",
+        "Hız ve rota takibi",
+        "Sürüşleri GPX olarak başka uygulamalara taşımak"
+      ],
+      "requirements": [
+        "Android cihaz (APK ile kurulum)",
+        "GPS konum izni"
+      ],
+      "notice": "Erken geliştirme aşamasındadır. Ekran kapalıyken kayıt gerçek sürüşte doğrulanmadı (donanımda doğrulanmadı). Konum geçmişi hassas kişisel veridir.",
+      "license": "Lisans bilgisi için GitHub deposundaki dosyalara bakın; burada ayrıca bir lisans iddia edilmiyor.",
+      "apk": "myg-rider.apk",
+      "os": "Android",
+      "icon": "/assets/images/myg-rider-icon.webp",
+      "cardDescription": "Motosiklet için gösterge paneli ve sürüş kaydı: GPS hızı, harita, rota, istatistik ve GPX dışa aktarma. Android APK.",
+      "cardTags": [
+        "C#",
+        "MAUI",
+        "Android",
+        "GPS"
+      ],
+      "order": 80,
+      "visible": true,
+      "seoTitle": "MYG RideR | Motosiklet Hız Göstergesi ve Sürüş Kayıt Uygulaması (Android)",
+      "metaDescription": "Motosiklet gösterge paneli ve sürüş kayıt uygulaması: GPS hız, harita, rota, istatistik ve GPX dışa aktarma. Android APK. Erken geliştirme.",
+      "schemaCategory": "SportsApplication",
+      "aboutTitle": "Motosiklet gösterge paneli",
+      "about": [
+        "MYG RideR, .NET MAUI ve C# ile geliştirilen karanlık temalı bir motosiklet gösterge paneli ve sürüş kayıt uygulamasıdır. Hız gerçek GPS verisinden gelir; sürüşler cihazda saklanır.",
+        "Kayıtlı sürüşlerde rota haritası, özet kartları ve hız/yükseklik grafikleri görülür; sürüşler GPX 1.1 olarak dışa aktarılıp paylaşılabilir.",
+        "Uygulama erken geliştirme aşamasındadır. Ekran kapalıyken kayıt gerçek bir sürüşte doğrulanmamıştır."
+      ],
+      "faq": [
+        [
+          "MYG RideR ücretsiz mi?",
+          "Evet, APK bu sayfadan ücretsiz indirilebilir."
+        ],
+        [
+          "Hangi platformda çalışır?",
+          "Bu sayfadan yalnızca Android APK sunulur."
+        ],
+        [
+          "Harita için API anahtarı gerekir mi?",
+          "Hayır. Harita Mapsui ve OpenStreetMap ile çizilir; OSM kullanım koşullarına uyulmalıdır."
+        ],
+        [
+          "Sürüşlerimi dışa aktarabilir miyim?",
+          "Evet. Tek sürüşü ya da tüm sürüşleri GPX 1.1 olarak dışa aktarıp paylaşabilirsin."
         ]
       ]
     }
