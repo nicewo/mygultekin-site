@@ -54,6 +54,9 @@ self.addEventListener("fetch", event => {
   if (url.origin !== location.origin) return;
   if (url.pathname.startsWith("/__/") || url.pathname.startsWith("/panel")) return;
 
+  // Videos: never cached by the service worker (large, range requests); browser handles them.
+  if (/\.(mp4|webm)$/i.test(url.pathname) || req.headers.has("range")) return;
+
   // Pages: network first, fall back to cache when offline.
   if (req.mode === "navigate") {
     event.respondWith(

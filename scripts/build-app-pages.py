@@ -105,6 +105,32 @@ def section(no, eyebrow, title, lead, body):
             f'<h2>{e(title)}</h2></div>{lead_html}</div>{body}</section>\n')
 
 
+def video_section(app, video):
+    """Hero'dan sonra dikey (9:16) tanitim videosu bolumu. apps.json'da `video` alani varsa uretilir.
+    VisionQC (EXTRA_PAGES, elle yazilmis sayfa) icin ayni HTML elle eklenebilir:
+    <section class="app-video"> ... </section> (bu fonksiyonun ciktisini kopyala)."""
+    title = video.get("title") or f"{app['name']} tanıtım videosu"
+    poster = f' poster="{e(video["poster"])}"' if video.get("poster") else ""
+    secs = video.get("seconds")
+    note = f"<small>Süre: yaklaşık {e(secs)} sn</small>" if secs else ""
+    return (f'<section class="app-video" aria-label="{e(title)}"><div class="app-video-frame">'
+            f'<video controls playsinline preload="none"{poster} aria-label="{e(title)}">'
+            f'<source src="{e(video["src"])}" type="video/mp4"></video></div>'
+            f'<div class="app-video-text"><div class="eyebrow">VIDEO</div><h2>{e(title)}</h2>{note}</div></section>\n')
+
+
+def video_object(app, video, url, hero):
+    vo = {"@type": "VideoObject", "@id": url + "#video", "name": video.get("title") or f"{app['name']} tanıtım videosu",
+          "description": app["description"], "contentUrl": SITE + video["src"],
+          "thumbnailUrl": SITE + (video.get("poster") or hero), "inLanguage": "tr-TR",
+          "author": AUTHOR}
+    if video.get("uploadDate"):
+        vo["uploadDate"] = video["uploadDate"]
+    if video.get("seconds"):
+        vo["duration"] = f"PT{int(video['seconds'])}S"
+    return vo
+
+
 def app_page(app, all_apps):
     slug, name, repo = app["slug"], app["name"], app["repo"]
     url = page_url(slug)
@@ -145,6 +171,10 @@ def app_page(app, all_apps):
     dl_btns = setup_btn + apk_btn
     tags = "".join(f'<span class="trust-chip">{e(t)}</span>' for t in app.get("tags", []))
 
+    video = app.get("video")
+    if video and video.get("src"):
+        graph.append(video_object(app, video, url, hero))
+
     out = [head(title, desc, url, SITE + hero, {"@context": "https://schema.org", "@graph": graph}),
            header(f"https://github.com/{repo}")]
     out.append(f'<main class="app-wrap" id="app-content" data-repo="{e(repo)}" data-setup="{e(app.get("setup", ""))}" data-apk="{e(app.get("apk", ""))}">\n')
@@ -154,6 +184,9 @@ def app_page(app, all_apps):
                f'<div class="app-actions">{dl_btns}<a class="app-btn secondary" href="https://github.com/{e(repo)}" target="_blank" rel="noopener noreferrer">Kaynak kodu / GitHub ↗</a></div>'
                f'<div class="trust-row"><span class="trust-chip"><b>ÜCRETSİZ</b> İNDİRME</span>{tags}</div></div>'
                f'<div class="app-visual"><img src="{e(hero)}" alt="{e(app["heroAlt"])}" fetchpriority="high"><div class="visual-label"><span>{e(app["visualLabel"])}</span><span>MYG TECH / PRODUCT</span></div></div></section>\n')
+
+    if video and video.get("src"):
+        out.append(video_section(app, video))
 
     n = 1
     if about:
