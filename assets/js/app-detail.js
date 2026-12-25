@@ -29,7 +29,7 @@ fetch("https://api.github.com/repos/"+repo+"/releases/latest",{headers:{Accept:"
 .then(r=>{if(!r.ok)throw new Error("GitHub API "+r.status);return r.json()})
 .then(d=>{if(d.draft||d.prerelease||!d.tag_name)throw new Error("No stable release");
 const set=(s,v)=>{const el=$(s);if(el)el.textContent=v};
-set("[data-version]",d.tag_name);
+const title=/\b\d+(?:\.\d+){2,3}\b/.exec(d.name||"");set("[data-version]",/^v?\d+\./.test(d.tag_name)||!title?d.tag_name:"v"+title[0]);
 set("[data-release-date]",d.published_at?new Intl.DateTimeFormat("tr-TR",{day:"2-digit",month:"long",year:"numeric"}).format(new Date(d.published_at)):"—");
 const notes=$("[data-release-notes]");if(notes){notes.textContent=(d.body||"Bu sürüm için yayın notu eklenmemiş.").trim();notes.hidden=false}
 const link=$("[data-release-link]");if(link&&d.html_url)link.href=d.html_url;

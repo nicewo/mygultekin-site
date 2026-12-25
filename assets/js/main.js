@@ -292,8 +292,11 @@
       });
       if (!res.ok) throw new Error("HTTP " + res.status); // 403/429 = rate limit, 404 = henüz release yok
       const data = await res.json();
-      if (!data || data.draft || data.prerelease || !TAG_RE.test(data.tag_name || "")) throw new Error("Geçersiz release");
-      return { tag: data.tag_name, date: data.published_at || data.created_at || "", note: releaseSummary(data.body) };
+      // Etiket sürüm biçiminde değilse (ör. RideR "build-35") sürüm yayın başlığından okunur: "MYG RideR 1.0.35".
+      const title = /\b\d+(?:\.\d+){2,3}\b/.exec((data && data.name) || "");
+      const tag = data && TAG_RE.test(data.tag_name || "") ? data.tag_name : title ? "v" + title[0] : "";
+      if (!data || data.draft || data.prerelease || !tag) throw new Error("Geçersiz release");
+      return { tag, date: data.published_at || data.created_at || "", note: releaseSummary(data.body) };
     } finally { clearTimeout(timer); }
   }
 

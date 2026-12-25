@@ -11,6 +11,11 @@ update_release() {
 
   if JSON="$(curl -fsS --max-time 15 "${AUTH[@]}" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/$REPO/releases/latest")"; then
     TAG="$(jq -r '.tag_name // empty' <<<"$JSON")"
+    # Etiket surum biciminde degilse (or. RideR "build-35") surum yayin basligindan okunur.
+    # RideR etiketleri degistirilmez: telefondaki uygulama guncellemeyi "build-" etiketinden tanir.
+    if [[ ! "$TAG" =~ ^v?[0-9]+\. && "$(jq -r '.name // empty' <<<"$JSON")" =~ ([0-9]+(\.[0-9]+){2,3}) ]]; then
+      TAG="v${BASH_REMATCH[1]}"
+    fi
     DATE="$(jq -r '.published_at // .created_at // empty' <<<"$JSON")"
     if [[ "$TAG" =~ ^v?[0-9]+(\.[0-9]+){1,3}([-+.][0-9A-Za-z.-]+)?$ && "$DATE" =~ ^[0-9T:Z-]+$ ]]; then
       RELEASE_REPO="$REPO" RELEASE_TAG="$TAG" RELEASE_DATE="$DATE" python3 - <<'PY'
