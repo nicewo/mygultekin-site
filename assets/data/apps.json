@@ -341,9 +341,9 @@
       "cardDescription": "Endüstriyel HMI cihazları için VNC bağlantısı, port yönlendirme, bağlantı testi ve tek pencere paylaşımı.",
       "cardTags": [
         "C#",
-        ".NET",
-        "VNC",
-        "Windows"
+        ".NET 10",
+        "WPF",
+        "VNC"
       ],
       "order": 30,
       "visible": true,
@@ -598,7 +598,7 @@
       "setup": "MyG.Orkestra-win-Setup.exe",
       "portable": "MyG.Orkestra-win-Portable.zip",
       "icon": "/assets/images/myg-orkestra-icon.svg",
-      "cardDescription": "GPT ve Claude aynı sohbette: Tekli, Karşılaştır ve Orkestra modları. Abonelik veya API ile çalışır.",
+      "cardDescription": "GPT ve Claude aynı sohbette: Tekli, Karşılaştır ve Orkestra modları. Aboneliğinle (resmi CLI) veya API anahtarıyla çalışır, gerekli CLI'leri kendisi kurar.",
       "cardTags": [
         "C#",
         ".NET 10",
@@ -725,7 +725,7 @@
       "cardDescription": "Ortak malzeme kataloğundan sipariş listesi oluşturma, Excel ve PDF çıktısı alma.",
       "cardTags": [
         "C#",
-        ".NET 10",
+        ".NET",
         "WPF",
         "Excel / PDF"
       ],
@@ -847,12 +847,13 @@
       "setup": "MyG.DriveAssistant-win-Setup.exe",
       "portable": "MyG.DriveAssistant-win-Portable.zip",
       "icon": "/assets/images/myg-drive-assistant-icon.webp",
-      "cardDescription": "11 marka, 39 inverter serisi için devreye alma sihirbazı: tarif, bağlantı şeması ve Modbus ile yedekle/yaz/doğrula.",
+      "cardDescription": "11 marka, 39 inverter serisi için devreye alma sihirbazı: tarif, bağlantı şeması ve Modbus ile yedekle / yaz / doğrula.",
       "cardTags": [
         "C#",
+        ".NET 10",
         "WPF",
         "Modbus RTU",
-        "Windows"
+        "Windows x64"
       ],
       "order": 70,
       "visible": true,
@@ -973,12 +974,12 @@
       "apk": "myg-rider.apk",
       "os": "Android",
       "icon": "/assets/images/myg-rider-icon.webp",
-      "cardDescription": "Motosiklet için gösterge paneli ve sürüş kaydı: GPS hızı, harita, rota, istatistik ve GPX dışa aktarma. Android APK.",
+      "cardDescription": "Motosiklet gösterge paneli ve sürüş kaydı: GPS hızı, harita, rota, istatistik ve GPX dışa aktarma.",
       "cardTags": [
         "C#",
-        "MAUI",
-        "Android",
-        "GPS"
+        ".NET MAUI",
+        "MVVM",
+        "Android"
       ],
       "order": 80,
       "visible": true,

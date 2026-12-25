@@ -33,20 +33,20 @@
     },
     "principles": [
       {
-        "title": "Analiz",
-        "description": "Problemi doğru tanımla."
+        "title": "Elektronik",
+        "description": "Donanımı geliştir."
       },
       {
-        "title": "Tasarım",
-        "description": "Sistemi bütün olarak kurgula."
+        "title": "Firmware",
+        "description": "Kontrolü tasarla."
       },
       {
-        "title": "Geliştirme",
-        "description": "Fikri çalışan ürüne dönüştür."
+        "title": "Yazılım",
+        "description": "Arayüzü oluştur."
       },
       {
-        "title": "İyileştirme",
-        "description": "Ölç, test et, geliştir."
+        "title": "Saha",
+        "description": "Gerçek koşullarda doğrula."
       }
     ],
     "expertise": [
