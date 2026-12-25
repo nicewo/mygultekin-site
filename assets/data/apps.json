@@ -27,6 +27,10 @@
           "Birbirine bakan pinleri otomatik bağlar; cihazlar taşındığında kablolar güncellenir. Dirsek, T ve çapraz bağlantı davranışları desteklenir."
         ],
         [
+          "Yapay zekâ ile proje",
+          "Hazır komutu istediğin yapay zekâya yapıştır, makineyi anlat; verdiği JSON'dan program sayfaları, PLC adreslerini ve kabloları kendisi çizer."
+        ],
+        [
           "Çok sayfalı proje yönetimi",
           "Kapak ve şema sayfaları, sayfa bağlantıları, çapraz referanslar ve tek dosyada taşınabilen proje yapısı."
         ],
@@ -137,11 +141,11 @@
         ]
       ],
       "video": {
-        "src": "/assets/videos/myg-electrical.mp4",
-        "poster": "/assets/videos/myg-electrical.webp",
+        "src": "/assets/videos/myg-electrical.mp4?v=a9442b9c",
+        "poster": "/assets/videos/myg-electrical.webp?v=9c80b536",
         "title": "MYG Electrical: Bu kablo nereye gidiyor?",
-        "seconds": 46,
-        "uploadDate": "2026-12-24"
+        "seconds": 49,
+        "uploadDate": "2026-12-25"
       }
     },
     {

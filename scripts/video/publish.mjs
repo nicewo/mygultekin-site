@@ -10,6 +10,7 @@ import { basename } from "node:path";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { spawnSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { VIDEO_DIR, probe } from "./lib/media.mjs";
 import { parseArgs } from "./lib/dsp.mjs";
 
@@ -53,11 +54,13 @@ const extraPage = join(REPO, "apps", slug, "index.html");
 const isExtra = !app && readFileSync(BUILD, "utf8").includes(`"/apps/${slug}"`) && existsSync(extraPage);
 if (!app && !isExtra) { console.error(`apps.json'da ve EXTRA_PAGES'te "${slug}" yok.`); process.exit(1); }
 
+// video ve kapak uzun sure onbellekte kalir: icerik degisince adres de degissin
+const ver = (p) => createHash("sha1").update(readFileSync(p)).digest("hex").slice(0, 8);
 const seconds = Math.round(probe(mp4).duration);
 const name = app ? app.name : (/<title>([^<|–-]+)/.exec(readFileSync(extraPage, "utf8"))?.[1] || slug).trim();
 const video = {
-  src: `/assets/videos/${slug}.mp4`,
-  poster: existsSync(webp) ? `/assets/videos/${slug}.webp` : undefined,
+  src: `/assets/videos/${slug}.mp4?v=${ver(mp4)}`,
+  poster: existsSync(webp) ? `/assets/videos/${slug}.webp?v=${ver(webp)}` : undefined,
   title: args.title || film.title || `${name} tanıtım videosu`,
   seconds,
   uploadDate: today,

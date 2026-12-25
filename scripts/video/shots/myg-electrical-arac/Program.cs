@@ -101,6 +101,12 @@ internal static class Program
                 Environment.Exit(0);
             }
 
+            if (args.Contains("ai"))
+            {
+                AiShots(vm, host, canvas, catalog, outDir);
+                Environment.Exit(0);
+            }
+
             // ---- 1) Demo: otomatik kablolama (en sonda calisir: kaydirma projeyi degistirir, baska proje acilirken kaydet sorusu cikmasin) ----
             void DemoShots()
             {
@@ -192,6 +198,65 @@ internal static class Program
             Console.Error.WriteLine(ex);
             Environment.Exit(1);
             return 1;
+        }
+    }
+
+    /// <summary>
+    /// "Yapay zeka ile proje" (arguman: ai): 40-ai-komut.png, 41-ai-json.png pencerenin iki sekmesi; 42-ai-sayfa-NN.png
+    /// ornek tariften (MachineSpecPrompt.ExampleJson) ProjectGenerator'in urettigi gercek projenin sayfalari.
+    /// </summary>
+    private static void AiShots(MainViewModel vm, Window host, DrawingCanvas canvas, MYG.Electrical.Core.Symbols.SymbolCatalog catalog, string outDir)
+    {
+        var ai = new AiProjectViewModel();
+        var w = new AiProjectWindow(ai);
+        var aiHost = Shot.Adopt(w, 640, 720);
+        var tabs = (System.Windows.Controls.TabControl)w.GetType().GetField("Tabs", Private)!.GetValue(w)!;
+        var root = (UIElement)aiHost.Content;
+        void Buttons()
+        {
+            foreach (var b in Find<System.Windows.Controls.Button>(root).Where(x => x.IsVisible))
+            {
+                var p = b.TranslatePoint(new Point(0, 0), root);
+                Console.WriteLine($"   dugme '{b.Content}': ({p.X * Shot.Scale:0},{p.Y * Shot.Scale:0},{b.ActualWidth * Shot.Scale:0},{b.ActualHeight * Shot.Scale:0})");
+            }
+        }
+        Shot.Pump(400);
+        Buttons();
+        Save(aiHost, Path.Combine(outDir, "40-ai-komut.png"));
+        tabs.SelectedIndex = 1;
+        Shot.Pump(300);
+        Save(aiHost, Path.Combine(outDir, "41-ai-bos.png"));
+        ai.LoadExample();
+        Shot.Pump(400);
+        Buttons();
+        Save(aiHost, Path.Combine(outDir, "41-ai-json.png"));
+        if (!ai.TryRead())
+        {
+            throw new InvalidOperationException(ai.Error);
+        }
+        var result = MYG.Electrical.Core.Generation.ProjectGenerator.Generate(ai.Spec!, catalog);
+        Console.WriteLine($"   uretildi: {result.Summary}  uyari={result.Warnings.Count}");
+        var create = typeof(MainViewModel).GetMethods(Private).First(m => m.Name == "CreateSession");
+        typeof(MainViewModel).GetProperty("Session")!.GetSetMethod(true)!.Invoke(vm, new[] { create.Invoke(vm, new object[] { result.Document }) });
+        Shot.Pump(600);
+        var n = 0;
+        foreach (var item in vm.Pages.ToList())
+        {
+            SelectPage(vm, x => x == item);
+            Save(host, Path.Combine(outDir, $"42-ai-sayfa-{++n:00}.png"));
+            Console.WriteLine($"   {n:00} {item.Display}");
+            PrintPoint(canvas, "sol ust", new Point2D(0, 0));
+            PrintPoint(canvas, "sag alt", new Point2D(item.Page.Width, item.Page.Height));
+        }
+    }
+
+    private static IEnumerable<T> Find<T>(DependencyObject o) where T : DependencyObject
+    {
+        for (var i = 0; i < VisualTreeHelper.GetChildrenCount(o); i++)
+        {
+            var c = VisualTreeHelper.GetChild(o, i);
+            if (c is T t) yield return t;
+            foreach (var x in Find<T>(c)) yield return x;
         }
     }
 

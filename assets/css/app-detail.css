@@ -113,7 +113,7 @@ body>*:not(#network):not(.image-modal){position:relative;z-index:1}
 /* Dikey tanitim videosu (apps.json -> video) */
 .app-video{display:flex;gap:40px;align-items:center;padding:40px 0;border-top:1px solid var(--line)}
 .app-video-frame{flex:0 0 auto;width:100%;max-width:360px;aspect-ratio:9/16;background:var(--panel);border:1px solid var(--line);overflow:hidden}
-.app-video-frame video{display:block;width:100%;height:100%;object-fit:cover;background:#000}
+.app-video-frame video{display:block;width:100%;height:100%;object-fit:contain;background:#000}
 .app-video-text h2{font-size:28px;margin:8px 0 12px}
 .app-video-text small{color:var(--muted);font-family:var(--mono);font-size:12px}
 @media(max-width:800px){.app-video{flex-direction:column;gap:20px;padding:30px 0}.app-video-frame{max-width:92%;margin:0 auto}.app-video-text{text-align:center}}

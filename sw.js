@@ -1,15 +1,15 @@
 /* MYG Tech service worker — offline support for the public site.
    Bump CACHE when shipping changes that must reach installed apps immediately. */
-const CACHE = "myg-v39"
+const CACHE = "myg-v40"
 const CORE = [
   "/",
   "/404.html",
   "/manifest.webmanifest",
-  "/assets/css/style.css?v=12",
+  "/assets/css/style.css?v=13",
   "/assets/js/main.js?v=12",
-  "/assets/css/app-detail.css?v=6",
+  "/assets/css/app-detail.css?v=7",
   "/assets/js/app-detail.js?v=4",
-  "/assets/js/site-content.js?v=4",
+  "/assets/js/site-content.js?v=5",
   "/assets/js/stats.js?v=2",
   "/assets/data/site-content.json",
   "/assets/data/apps.json",

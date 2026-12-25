@@ -20,7 +20,7 @@ from urllib.parse import quote
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://myusufgultekin.web.app"
 AUTHOR = {"@type": "Person", "@id": SITE + "/#person", "name": "Muhammed Yusuf Gültekin", "url": SITE + "/"}
-CSS_VERSION = "6"
+CSS_VERSION = "7"
 JS_VERSION = "4"
 MAIN_JS = "/assets/js/main.js?v=12"
 
