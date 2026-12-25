@@ -1,7 +1,6 @@
 // MYG TECH static JSON content loader — no Firebase / Firestore.
-// Esas icerik index.html'dedir. JSON yalnizca farkli olan metni gunceller ve HTML'de
-// karti olmayan uygulamayi ekler; HTML'deki bir karti, gorseli veya notu asla silmez.
-// Bir uygulamayi gizlemek icin apps.json'da "visible": false kullanilir.
+// Metinler index.html'dedir; site-content.json yalnizca farkli olan metni gunceller.
+// Uygulama kartlari burada cizilmez: scripts/build-app-pages.py yayin sirasinda apps.json'dan uretir.
 (async () => {
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   // Bosluk, satir sonu, ok ve noktalama farklari icerik farki sayilmaz: HTML'deki bicimlendirme korunur.
@@ -57,47 +56,13 @@
     }
   }
 
-  function newCard(p, no) {
-    const repo = "https://github.com/" + p.repo, page = "/apps/" + esc(p.slug), dir = "/assets/images/apps/" + esc(p.imageDir || p.slug) + "/";
-    const actions = [[p.setup, "Setup"], [p.portable, "Portable"], [p.apk, "APK"]].filter(a => a[0]).map((a, i) =>
-      "<a class='software-action" + (i ? "" : " software-primary") + "' href='" + esc(repo + "/releases/latest/download/" + encodeURIComponent(a[0])) + "'>" + a[1] + " <b>↓</b></a>").join("") +
-      "<a class='software-action' href='" + esc(repo) + "' target='_blank' rel='noreferrer'>GitHub <b>↗</b></a>" +
-      "<a class='software-action software-detail' href='" + page + "'>Detaylar ve video <b>↗</b></a>";
-    const shots = (p.shots || []).slice(0, 3).map(s => {
-      const file = Array.isArray(s) ? s[0] : s.file, cap = Array.isArray(s) ? s[1] : s.caption;
-      return "<a class='product-shot' href='" + page + "'><img src='" + dir + esc(file) + "' alt='" + esc(p.name + " ekran görüntüsü: " + cap) + "' loading='lazy' decoding='async'><span>" + esc(cap) + "</span></a>";
-    }).join("");
-    const card = document.createElement("article");
-    card.className = "software-card";
-    card.id = p.slug;
-    card.innerHTML = "<div class='software-card-head'><img class='software-icon' src='" + esc(p.icon) + "' alt='" + esc(p.name) + "' width='64' height='64' loading='lazy'><div class='software-title'><div class='software-overline'>MYG PRODUCT / " +
-      String(no).padStart(3, "0") + " <span class='software-free'>FREE</span></div><h3><a class='software-link' href='" + page + "'>" + esc(p.name) + "</a></h3></div></div><p>" + esc(p.cardDescription || p.description) +
-      "</p><div class='software-tags'>" + (p.cardTags || p.tags || []).map(t => "<span>" + esc(t) + "</span>").join("") + "</div><div class='software-actions'>" + actions + "</div>" +
-      (shots ? "<div class='product-shots app-card-shots'>" + shots + "</div>" : "");
-    return card;
-  }
-
-  function mergeProducts(apps) {
-    const grid = document.querySelector(".software-grid");
-    if (!grid) return;
-    [...apps].sort((a, b) => (a.order || 0) - (b.order || 0)).forEach(p => {
-      const card = [...grid.querySelectorAll(".software-card")].find(c =>
-        c.id === p.slug || [...c.querySelectorAll("a.software-link")].some(a => a.getAttribute("href").replace(/\/$/, "") === "/apps/" + p.slug));
-      if (p.visible === false) { if (card) card.remove(); return; }
-      if (!card) { grid.append(newCard(p, grid.querySelectorAll(".software-card").length + 1)); return; }
-      setText(card.querySelector(":scope > p"), p.cardDescription);
-      setList(card.querySelector(".software-tags"), p.cardTags);
-    });
-  }
-
   const load = async url => {
     const r = await fetch(url, { cache: "no-cache" });
     if (!r.ok) throw Error(url + " " + r.status);
     return r.json();
   };
-  // Iki dosya bagimsiz: biri bozulursa digeri yine uygulanir, sayfa her durumda HTML haliyle kalir.
-  await Promise.all([
-    load("/assets/data/site-content.json").then(s => renderHome(s.home || s)),
-    load("/assets/data/apps.json").then(db => mergeProducts(db.apps || []))
-  ].map(p => p.catch(e => console.warn("MYG JSON: statik HTML korunuyor", e))));
+  try {
+    const s = await load("/assets/data/site-content.json");
+    renderHome(s.home || s);
+  } catch (e) { console.warn("MYG JSON: statik HTML korunuyor", e); }
 })();

@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "apps": [
     {
       "slug": "myg-electrical",
@@ -387,6 +387,131 @@
       }
     },
     {
+      "slug": "myg-siparis-form",
+      "name": "MyG Sipariş Form",
+      "title": "MyG<br>Sipariş Form",
+      "category": "MALZEME / SATIN ALMA",
+      "kicker": "MYG SOFTWARE / MALZEME / SATIN ALMA",
+      "description": "Makine imalatı ve işletme içi satın alma süreçlerinde malzeme taleplerini standartlaştırmak için geliştirilmiş Windows uygulamasıdır. Kategori, marka ve model seçerek liste hazırlar; ortak katalog ve bulut klasörüyle birden fazla bilgisayarda çalışır.",
+      "hero": "/assets/images/apps/myg-siparis-form/01-genel-bakis.webp",
+      "heroAlt": "MyG Sipariş Form genel bakış",
+      "visualLabel": "MALZEME / SATIN ALMA",
+      "repo": "nicewo/MyG.SiparisForm",
+      "tags": [
+        "Windows x64",
+        "C# · .NET 10 · WPF",
+        "Açık kaynak · GPL-3.0"
+      ],
+      "features": [
+        [
+          "Ortak malzeme kataloğu",
+          "Kategori → marka → model yapısıyla malzeme seçimi; katalog ekleme, düzenleme, çoklu silme ve Excel ile güncelleme."
+        ],
+        [
+          "Birden fazla bilgisayarda ortak kullanım",
+          "Katalog, listeler, firma bilgileri ve logo seçilen klasörde tutulur. OneDrive, Google Drive veya Dropbox klasörü kullanılarak paylaşılabilir."
+        ],
+        [
+          "Çakışma kontrollü eşitleme",
+          "Başka bilgisayardaki değişiklikleri otomatik alır; aynı anda düzenlenen katalogda çakışma olduğunda kullanıcıya sorar."
+        ],
+        [
+          "Excel ve PDF çıktısı",
+          "Şirket formuna uygun Excel listesi üretir; Microsoft Excel kuruluysa aynı sayfa düzeninde PDF oluşturur."
+        ],
+        [
+          "Firma kimliği ve logo",
+          "Form başlığı, firma bilgileri ve logo ayarlardan özelleştirilebilir."
+        ],
+        [
+          "Eski verileri içe aktarma",
+          "DataMalzemeTalep klasöründen katalog, listeler, logo ve firma bilgilerini aktarabilir."
+        ]
+      ],
+      "shots": [
+        [
+          "01-genel-bakis.webp",
+          "Sipariş listesi genel görünüm",
+          "UYGULAMA İÇİ"
+        ],
+        [
+          "02-liste-duzenleme.webp",
+          "Talep listesi düzenleme",
+          "UYGULAMA İÇİ"
+        ],
+        [
+          "03-malzeme-katalogu.webp",
+          "Malzeme katalog yönetimi",
+          "UYGULAMA İÇİ"
+        ]
+      ],
+      "audience": [
+        "Atölye ve bakım malzeme talepleri",
+        "Makine imalatı satın alma listeleri",
+        "Birden fazla bilgisayarın ortak katalog kullanması",
+        "Standart şirket formlarında Excel/PDF çıktı üretimi"
+      ],
+      "requirements": [
+        "Windows x64",
+        "PDF çıktısı için Microsoft Excel kurulu olmalı",
+        "Ortak kullanım için eşitlenen bulut klasörü önerilir"
+      ],
+      "notice": "Bulut klasörü eşitlemesi OneDrive/Google Drive/Dropbox istemcisinin dosyaları senkronize etmesine dayanır; uygulama kendi bulut sunucusunu barındırmaz.",
+      "license": "GNU GPL v3. Kaynak kodu ve lisans metni GitHub deposunda bulunur.",
+      "setup": "MyG.SiparisForm-win-Setup.exe",
+      "portable": "MyG.SiparisForm-win-Portable.zip",
+      "icon": "/assets/images/myg-siparis-form-icon.svg",
+      "cardDescription": "Ortak malzeme kataloğundan sipariş listesi oluşturma, Excel ve PDF çıktısı alma.",
+      "cardTags": [
+        "C#",
+        ".NET",
+        "WPF",
+        "Excel / PDF"
+      ],
+      "order": 35,
+      "visible": true,
+      "seoTitle": "MyG Sipariş Form | Malzeme Talep ve Satın Alma Formu Programı",
+      "metaDescription": "Malzeme talep formu programı: kategori/marka/model kataloğundan liste hazırla, Excel ve PDF çıktısı al, bulut klasörüyle birden fazla bilgisayarda ortak kullan. Ücretsiz.",
+      "schemaCategory": "BusinessApplication",
+      "os": "Windows (x64)",
+      "aboutTitle": "Malzeme talep ve sipariş formu",
+      "about": [
+        "MyG Sipariş Form, makine imalatı ve işletme içi satın alma süreçlerinde malzeme taleplerini standartlaştırmak için geliştirilmiş ücretsiz ve açık kaynak bir Windows uygulamasıdır. Elle doldurulan Excel formlarının yerine ortak bir katalogdan seçim yaparak liste hazırlamayı sağlar.",
+        "Malzemeler kategori → marka → model yapısında tutulur. Katalog uygulama içinden eklenip düzenlenebilir veya Excel ile toplu güncellenebilir. Hazırlanan liste şirket formuna uygun bir Excel dosyası olarak çıkar; Microsoft Excel kuruluysa aynı sayfa düzeninde PDF de üretilir.",
+        "Katalog, listeler, firma bilgileri ve logo seçilen bir klasörde tutulur. Bu klasör OneDrive, Google Drive veya Dropbox içinde olursa birden fazla bilgisayar aynı kataloğu kullanır. Uygulama başka bilgisayardaki değişiklikleri otomatik alır; aynı anda düzenlenen katalogda çakışma olursa kullanıcıya sorar.",
+        "Önceki DataMalzemeTalep sürümünü kullananlar katalog, liste, logo ve firma bilgilerini içe aktarabilir."
+      ],
+      "faq": [
+        [
+          "MyG Sipariş Form ücretsiz mi?",
+          "Evet. Ücretsizdir ve kaynak kodu GNU GPL v3 lisansıyla yayınlanmıştır."
+        ],
+        [
+          "Birden fazla bilgisayarda aynı kataloğu kullanabilir miyim?",
+          "Evet. Veri klasörünü OneDrive, Google Drive veya Dropbox gibi eşitlenen bir klasörde seçersen tüm bilgisayarlar aynı kataloğu ve listeleri kullanır."
+        ],
+        [
+          "PDF çıktısı için ne gerekir?",
+          "PDF çıktısı için bilgisayarda Microsoft Excel kurulu olmalıdır. Excel çıktısı için gerekmez."
+        ],
+        [
+          "Uygulamanın kendi bulut sunucusu var mı?",
+          "Hayır. Eşitleme, kullandığın bulut klasörü istemcisinin dosyaları senkronize etmesine dayanır."
+        ],
+        [
+          "Eski DataMalzemeTalep verilerimi aktarabilir miyim?",
+          "Evet. Katalog, listeler, logo ve firma bilgileri DataMalzemeTalep klasöründen içe aktarılabilir."
+        ]
+      ],
+      "video": {
+        "src": "/assets/videos/myg-siparis-form.mp4",
+        "poster": "/assets/videos/myg-siparis-form.webp",
+        "title": "MyG Sipariş Form: Hangisinden? Listede.",
+        "seconds": 45,
+        "uploadDate": "2026-12-25"
+      }
+    },
+    {
       "slug": "myg-mobilemonitor",
       "name": "MyG MobileMonitor",
       "title": "MyG<br>MobileMonitor",
@@ -436,7 +561,7 @@
         ],
         [
           "02-deck-paneli.webp",
-          "Deck paneli: CPU, GPU, RAM, disk ve ağ",
+          "Deck paneli: CPU, GPU, RAM, disk ve ağ (temsilî)",
           "TEMSİLİ · DEMO DEĞERLER"
         ],
         [
@@ -648,126 +773,109 @@
       }
     },
     {
-      "slug": "myg-siparis-form",
-      "name": "MyG Sipariş Form",
-      "title": "MyG<br>Sipariş Form",
-      "category": "MALZEME / SATIN ALMA",
-      "kicker": "MYG SOFTWARE / MALZEME / SATIN ALMA",
-      "description": "Makine imalatı ve işletme içi satın alma süreçlerinde malzeme taleplerini standartlaştırmak için geliştirilmiş Windows uygulamasıdır. Kategori, marka ve model seçerek liste hazırlar; ortak katalog ve bulut klasörüyle birden fazla bilgisayarda çalışır.",
-      "hero": "/assets/images/apps/myg-siparis-form/01-genel-bakis.webp",
-      "heroAlt": "MyG Sipariş Form genel bakış",
-      "visualLabel": "MALZEME / SATIN ALMA",
-      "repo": "nicewo/MyG.SiparisForm",
+      "slug": "myg-visionqc",
+      "name": "MYG VisionQC",
+      "title": "MYG<br>VisionQC",
+      "category": "ENDÜSTRİYEL GÖRÜNTÜ İŞLEME",
+      "kicker": "MYG SOFTWARE / MACHINE VISION / QUALITY CONTROL",
+      "description": "Üretim hatları için çok kameralı endüstriyel görüntü işleme ve kalite kontrol yazılımı. Yapılandırılabilir ölçüm araçlarıyla parçaları denetler, sonuçlara göre PLC ve seri çıkışları yönetir, her taramayı kayıt altına alır.",
+      "hero": "operator-nok.webp",
+      "heroAlt": "MYG VisionQC operatör ekranı (demo modu): NOK sonucu ve hatalı ölçüm bölgesi",
+      "visualLabel": "INDUSTRIAL MACHINE VISION",
+      "repo": "nicewo/MYG.VisionQC",
       "tags": [
-        "Windows x64",
+        "Windows 10 / 11 · x64",
         "C# · .NET 10 · WPF",
-        "Açık kaynak · GPL-3.0"
+        "OpenCV",
+        "MIT License"
       ],
       "features": [
         [
-          "Ortak malzeme kataloğu",
-          "Kategori → marka → model yapısıyla malzeme seçimi; katalog ekleme, düzenleme, çoklu silme ve Excel ile güncelleme."
+          "21 ölçüm aracı",
+          "Koyu/açık piksel sayımı, renk sayımı, kenar ve açı ölçümleri, boşluk kontrolü, referans hizalama, QR okuma ve harici QR gibi 21 ölçüm fonksiyonu."
         ],
         [
-          "Birden fazla bilgisayarda ortak kullanım",
-          "Katalog, listeler, firma bilgileri ve logo seçilen klasörde tutulur. OneDrive, Google Drive veya Dropbox klasörü kullanılarak paylaşılabilir."
+          "Çok kameralı denetim",
+          "Birden fazla kamerayla kontrol; kamera başına çözünürlük ve pozlama ayarları."
         ],
         [
-          "Çakışma kontrollü eşitleme",
-          "Başka bilgisayardaki değişiklikleri otomatik alır; aynı anda düzenlenen katalogda çakışma olduğunda kullanıcıya sorar."
+          "Siemens S7 ve UART",
+          "PLC el sıkışması ve seri haberleşme çıkışlarıyla denetim sonucunu makine otomasyonuna aktarır."
         ],
         [
-          "Excel ve PDF çıktısı",
-          "Şirket formuna uygun Excel listesi üretir; Microsoft Excel kuruluysa aynı sayfa düzeninde PDF oluşturur."
+          "Ürün reçeteleri",
+          "ROI alanları, fonksiyonlar, eşikler, limitler ve parametreler ürün bazlı JSON reçetelerinde saklanır."
         ],
         [
-          "Firma kimliği ve logo",
-          "Form başlığı, firma bilgileri ve logo ayarlardan özelleştirilebilir."
+          "NOK arşivi ve izlenebilirlik",
+          "Hatalı taramaların görüntülerini saklar; günlük kayıtlar ve SQLite sonuç veritabanıyla izlenebilirlik sağlar."
         ],
         [
-          "Eski verileri içe aktarma",
-          "DataMalzemeTalep klasöründen katalog, listeler, logo ve firma bilgilerini aktarabilir."
+          "Demo modu ve TR/EN",
+          "Kamera veya PLC donanımı olmadan tam kontrol akışını denemek için demo modu; Türkçe ve İngilizce arayüz."
         ]
       ],
       "shots": [
         [
-          "01-genel-bakis.webp",
-          "Sipariş listesi genel görünüm",
+          "operator-nok.webp",
+          "Operatör ekranı: NOK ve hatalı ölçüm bölgesi",
           "UYGULAMA İÇİ"
         ],
         [
-          "02-liste-duzenleme.webp",
-          "Talep listesi düzenleme",
-          "UYGULAMA İÇİ"
+          "recete.webp",
+          "Reçete: ölçüm bölgeleri, sınırlar, fonksiyonlar",
+          "AYARLAR"
         ],
         [
-          "03-malzeme-katalogu.webp",
-          "Malzeme katalog yönetimi",
-          "UYGULAMA İÇİ"
+          "vardiya-ozeti.webp",
+          "Tarama sonuçları ve son 8 saat özeti",
+          "AYARLAR"
         ]
       ],
+      "shotsNote": "Uygulamanın gerçek ekranları; demo modunda örnek görüntü ve demo reçetesiyle alındı, sonuçlar demo verisidir. Görsele tıklayarak büyütebilirsin.",
       "audience": [
-        "Atölye ve bakım malzeme talepleri",
-        "Makine imalatı satın alma listeleri",
-        "Birden fazla bilgisayarın ortak katalog kullanması",
-        "Standart şirket formlarında Excel/PDF çıktı üretimi"
+        "Çok kameralı parça ve ürün kontrol istasyonları",
+        "Geometrik ölçüm ve tolerans denetimi",
+        "QR kod ve referans konum doğrulama",
+        "NOK ürün görüntüsü ve üretim kayıtlarının tutulması"
       ],
       "requirements": [
-        "Windows x64",
-        "PDF çıktısı için Microsoft Excel kurulu olmalı",
-        "Ortak kullanım için eşitlenen bulut klasörü önerilir"
+        "Windows 10 / 11, x64",
+        "Üretim ortamına uygun kamera ve aydınlatma",
+        "PLC entegrasyonu için Siemens S7 bağlantısı veya UART donanımı",
+        "Geliştirme için .NET 10 SDK"
       ],
-      "notice": "Bulut klasörü eşitlemesi OneDrive/Google Drive/Dropbox istemcisinin dosyaları senkronize etmesine dayanır; uygulama kendi bulut sunucusunu barındırmaz.",
-      "license": "GNU GPL v3. Kaynak kodu ve lisans metni GitHub deposunda bulunur.",
-      "setup": "MyG.SiparisForm-win-Setup.exe",
-      "portable": "MyG.SiparisForm-win-Portable.zip",
-      "icon": "/assets/images/myg-siparis-form-icon.svg",
-      "cardDescription": "Ortak malzeme kataloğundan sipariş listesi oluşturma, Excel ve PDF çıktısı alma.",
+      "notice": "Görüntü işleme sonuçlarını makine kontrol sistemleriyle birleştiren masaüstü kalite kontrol istasyonu.",
+      "license": "Proje MIT lisansı ile yayınlanır. Açık kaynak lisans metni proje deposunda yer alır.",
+      "licenseUrl": "https://github.com/nicewo/MYG.VisionQC/blob/master/LICENSE",
+      "setup": "MYG.VisionQC-win-Setup.exe",
+      "portable": "MYG.VisionQC-win-Portable.zip",
+      "icon": "/assets/images/myg-visionqc-icon.svg",
+      "cardDescription": "Üretim hatları için çok kameralı endüstriyel kalite kontrol. 21 ölçüm aracı, ürün reçeteleri, NOK görüntü arşivi ve Siemens S7 / UART entegrasyonu.",
       "cardTags": [
         "C#",
-        ".NET",
+        ".NET 10",
         "WPF",
-        "Excel / PDF"
+        "OpenCV",
+        "Windows x64"
       ],
-      "order": 60,
+      "cardNote": "Velopack ile otomatik güncelleme desteklenir. İlk kurulumdan sonra güncellemeler uygulama içinden alınır.",
+      "order": 65,
       "visible": true,
-      "seoTitle": "MyG Sipariş Form | Malzeme Talep ve Satın Alma Formu Programı",
-      "metaDescription": "Malzeme talep formu programı: kategori/marka/model kataloğundan liste hazırla, Excel ve PDF çıktısı al, bulut klasörüyle birden fazla bilgisayarda ortak kullan. Ücretsiz.",
-      "schemaCategory": "BusinessApplication",
-      "os": "Windows (x64)",
-      "aboutTitle": "Malzeme talep ve sipariş formu",
+      "seoTitle": "MYG VisionQC | Endüstriyel Görüntü İşleme ve Kalite Kontrol",
+      "metaDescription": "MYG VisionQC, üretim hatları için çok kameralı endüstriyel görüntü işleme ve kalite kontrol yazılımıdır. 21 ölçüm aracı, ürün reçeteleri, NOK görüntü arşivi, Siemens S7 ve UART entegrasyonu.",
+      "schemaCategory": "IndustrialAutomationApplication",
+      "aboutTitle": "Teknik mimari",
       "about": [
-        "MyG Sipariş Form, makine imalatı ve işletme içi satın alma süreçlerinde malzeme taleplerini standartlaştırmak için geliştirilmiş ücretsiz ve açık kaynak bir Windows uygulamasıdır. Elle doldurulan Excel formlarının yerine ortak bir katalogdan seçim yaparak liste hazırlamayı sağlar.",
-        "Malzemeler kategori → marka → model yapısında tutulur. Katalog uygulama içinden eklenip düzenlenebilir veya Excel ile toplu güncellenebilir. Hazırlanan liste şirket formuna uygun bir Excel dosyası olarak çıkar; Microsoft Excel kuruluysa aynı sayfa düzeninde PDF de üretilir.",
-        "Katalog, listeler, firma bilgileri ve logo seçilen bir klasörde tutulur. Bu klasör OneDrive, Google Drive veya Dropbox içinde olursa birden fazla bilgisayar aynı kataloğu kullanır. Uygulama başka bilgisayardaki değişiklikleri otomatik alır; aynı anda düzenlenen katalogda çakışma olursa kullanıcıya sorar.",
-        "Önceki DataMalzemeTalep sürümünü kullananlar katalog, liste, logo ve firma bilgilerini içe aktarabilir."
+        "WPF kullanıcı arayüzü, görüntü işleme motoru, kamera kaynakları ve donanım I/O katmanları ayrıştırılmıştır. Uygulama C#, .NET 10, WPF ve Dependency Injection ile yazılmıştır.",
+        "Görüntü işleme tarafında OpenCvSharp, gri tonlama ölçüm fonksiyonları ve ROI alanları kullanılır. Veri ve haberleşme tarafında Siemens S7, UART, JSON reçeteler ve SQLite vardır.",
+        "Otomatik güncelleme, Velopack ile kurulan sürümlerde desteklenir."
       ],
-      "faq": [
-        [
-          "MyG Sipariş Form ücretsiz mi?",
-          "Evet. Ücretsizdir ve kaynak kodu GNU GPL v3 lisansıyla yayınlanmıştır."
-        ],
-        [
-          "Birden fazla bilgisayarda aynı kataloğu kullanabilir miyim?",
-          "Evet. Veri klasörünü OneDrive, Google Drive veya Dropbox gibi eşitlenen bir klasörde seçersen tüm bilgisayarlar aynı kataloğu ve listeleri kullanır."
-        ],
-        [
-          "PDF çıktısı için ne gerekir?",
-          "PDF çıktısı için bilgisayarda Microsoft Excel kurulu olmalıdır. Excel çıktısı için gerekmez."
-        ],
-        [
-          "Uygulamanın kendi bulut sunucusu var mı?",
-          "Hayır. Eşitleme, kullandığın bulut klasörü istemcisinin dosyaları senkronize etmesine dayanır."
-        ],
-        [
-          "Eski DataMalzemeTalep verilerimi aktarabilir miyim?",
-          "Evet. Katalog, listeler, logo ve firma bilgileri DataMalzemeTalep klasöründen içe aktarılabilir."
-        ]
-      ],
+      "faq": [],
       "video": {
-        "src": "/assets/videos/myg-siparis-form.mp4",
-        "poster": "/assets/videos/myg-siparis-form.webp",
-        "title": "MyG Sipariş Form: Hangisinden? Listede.",
+        "src": "/assets/videos/myg-visionqc.mp4",
+        "poster": "/assets/videos/myg-visionqc.webp",
+        "title": "MYG VisionQC: hangisi hatalı? Kamera söyler.",
         "seconds": 45,
         "uploadDate": "2026-12-25"
       }
@@ -894,7 +1002,8 @@
         "title": "MyG Drive Assistant: 300 sayfa yerine bir liste",
         "seconds": 47,
         "uploadDate": "2026-12-24"
-      }
+      },
+      "cardNote": "Parametreler üretici kılavuzlarından derlendi; gerçek sürücüde henüz doğrulanmadı."
     },
     {
       "slug": "myg-rider",
@@ -942,17 +1051,20 @@
         [
           "01-gosterge-hazir.webp",
           "Gösterge paneli: hız, süre, mesafe ve harita",
-          "EMÜLATÖR · BENZETİM GPS"
+          "EMÜLATÖR · BENZETİM GPS",
+          "50% 42%"
         ],
         [
           "03-harita-canli.webp",
           "Sürüş sırasında haritada rota izi",
-          "EMÜLATÖR · BENZETİM GPS"
+          "EMÜLATÖR · BENZETİM GPS",
+          "50% 77%"
         ],
         [
           "04-surus-detay.webp",
           "Sürüş detayı: rota, özet kartları, GPX paylaş",
-          "EMÜLATÖR · BENZETİM GPS"
+          "EMÜLATÖR · BENZETİM GPS",
+          "50% 19%"
         ],
         [
           "05-grafikler.webp",
@@ -1016,7 +1128,8 @@
         "title": "MYG RideR: Telefonun gösterge paneli olsa?",
         "seconds": 46,
         "uploadDate": "2026-12-25"
-      }
+      },
+      "cardNote": "Erken geliştirme. Ekran kapalıyken kayıt gerçek sürüşte doğrulanmadı."
     }
   ]
 }

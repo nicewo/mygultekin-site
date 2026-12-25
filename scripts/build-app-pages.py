@@ -1,19 +1,26 @@
 #!/usr/bin/env python3
-"""Uygulama detay sayfalarini assets/data/apps.json'dan statik HTML olarak uretir.
+"""Sitedeki tum uygulama icerigini assets/data/apps.json'dan statik HTML olarak uretir.
 
 Uretilenler:
+  index.html              ana sayfadaki uygulama kartlari (apps:start / apps:end arasi) ve JSON-LD kayitlari
   apps/<slug>/index.html  her gorunur uygulama icin tam statik sayfa (JSON-LD + SSS dahil)
   apps/index.html         tum uygulamalarin listelendigi /apps sayfasi
-  sitemap.xml             ana sayfa + /apps + uygulama sayfalari + EXTRA_PAGES
+  sitemap.xml             ana sayfa + /apps + uygulama sayfalari
 
 Sayfalar arama motorlari icin JavaScript'siz okunur. assets/js/app-detail.js yalnizca
 galeriyi ve GitHub'daki son surum bilgisini doldurur, icerigi yeniden cizmez.
 CI (GitHub Actions) yayindan once bu betigi calistirir; panelden apps.json duzenlemek yeterlidir.
 
+Kart alanlari: name, icon, cardDescription, cardTags, cardNote (istege bagli not), shots (ilk 3'u kartta).
+shots ogesi: [dosya, aciklama, etiket, kirpma]; kirpma istege bagli CSS object-position'dir ("50% 42%").
+Yaninda <ad>-800.webp varsa kartta kucuk boy olarak kullanilir.
+
 Kullanim:  python3 scripts/build-app-pages.py
 """
 import html
 import json
+import re
+import struct
 from pathlib import Path
 from urllib.parse import quote
 
@@ -23,13 +30,6 @@ AUTHOR = {"@type": "Person", "@id": SITE + "/#person", "name": "Muhammed Yusuf G
 CSS_VERSION = "7"
 JS_VERSION = "4"
 MAIN_JS = "/assets/js/main.js?v=12"
-
-# apps.json disinda elle yazilmis, sitemap'e girecek sayfalar
-EXTRA_PAGES = [
-    {"path": "/apps/myg-visionqc", "name": "MYG VisionQC",
-     "card": "Üretim hatları için çok kameralı endüstriyel görüntü işleme ve kalite kontrol yazılımı.",
-     "icon": "/assets/images/myg-visionqc-icon.svg"},
-]
 
 e = lambda v: html.escape(str(v if v is not None else ""), quote=True)
 
@@ -106,9 +106,7 @@ def section(no, eyebrow, title, lead, body):
 
 
 def video_section(app, video):
-    """Hero'dan sonra dikey (9:16) tanitim videosu bolumu. apps.json'da `video` alani varsa uretilir.
-    VisionQC (EXTRA_PAGES, elle yazilmis sayfa) icin ayni HTML elle eklenebilir:
-    <section class="app-video"> ... </section> (bu fonksiyonun ciktisini kopyala)."""
+    """Hero'dan sonra dikey (9:16) tanitim videosu bolumu. apps.json'da `video` alani varsa uretilir."""
     title = video.get("title") or f"{app['name']} tanıtım videosu"
     poster = f' poster="{e(video["poster"])}"' if video.get("poster") else ""
     secs = video.get("seconds")
@@ -206,7 +204,7 @@ def app_page(app, all_apps):
         for i, s in enumerate(app.get("shots", [])))
     if shots:
         out.append(section(n, "IN THE APP", "Ekran görüntüleri",
-                           "Uygulamanın gerçek ekranları. Görsele tıklayarak büyütebilir, sağ-sol oklarıyla diğer görüntülere geçebilirsin.",
+                           app.get("shotsNote") or "Uygulamanın gerçek ekranları. Görsele tıklayarak büyütebilir, sağ-sol oklarıyla diğer görüntülere geçebilirsin.",
                            f'<div class="screens">{shots}</div>'))
         n += 1
 
@@ -230,10 +228,12 @@ def app_page(app, all_apps):
                        f'<div><div class="release-version" data-version>GitHub</div><div class="release-date">LATEST VERSION</div></div></div>'))
     n += 1
 
+    license_link = (f'<a href="{e(app["licenseUrl"])}" target="_blank" rel="noopener noreferrer">Lisansı incele ↗</a>'
+                    if app.get("licenseUrl") else "")
     out.append(section(n, "TRANSPARENCY", "İndirme ve lisans",
                        "Kurulum dosyası, kaynak kodu ve lisans bilgileri doğrudan ilgili GitHub deposuna bağlıdır.",
                        f'<div class="trust-panel"><article class="trust-card"><b>Ücretsiz indirme</b><p>Bu sayfadan sunulan son yayın paketi ücretsiz olarak indirilebilir.</p></article>'
-                       f'<article class="trust-card"><b>Lisans bilgisi</b><p>{e(app.get("license", ""))}</p></article>'
+                       f'<article class="trust-card"><b>Lisans bilgisi</b><p>{e(app.get("license", ""))}</p>{license_link}</article>'
                        f'<article class="trust-card"><b>Kaynak ve sürüm geçmişi</b><p>Kaynak kodu, yayın dosyaları ve sürüm geçmişi GitHub deposunda incelenebilir.</p>'
                        f'<a href="https://github.com/{e(repo)}" target="_blank" rel="noopener noreferrer">Depoyu aç ↗</a></article></div>'))
     n += 1
@@ -258,7 +258,7 @@ def apps_index(apps):
     desc = ("Elektrik şema çizimi, Modbus RTU test, HMI VNC erişimi, Android ikinci ekran, malzeme talep formu ve "
             "endüstriyel görüntü işleme için ücretsiz Windows uygulamaları.")
     entries = [{"path": f"/apps/{a['slug']}", "name": a["name"], "card": a.get("cardDescription", ""),
-                "icon": a.get("icon", "")} for a in apps] + EXTRA_PAGES
+                "icon": a.get("icon", "")} for a in apps]
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "CollectionPage", "@id": url + "#page", "url": url, "name": title, "description": desc,
          "inLanguage": "tr-TR", "author": AUTHOR},
@@ -282,9 +282,101 @@ def apps_index(apps):
 
 
 def sitemap(apps, lastmod):
-    paths = ["/", "/apps"] + [f"/apps/{a['slug']}" for a in apps] + [x["path"] for x in EXTRA_PAGES]
+    paths = ["/", "/apps"] + [f"/apps/{a['slug']}" for a in apps]
     urls = "".join(f"  <url>\n    <loc>{SITE}{p}</loc>\n    <lastmod>{lastmod}</lastmod>\n  </url>\n" for p in paths)
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n'
+
+
+def webp_size(path):
+    """WebP genislik/yukseklik (CI'da ek paket gerekmesin diye baslik elle okunur)."""
+    b = path.read_bytes()[:30]
+    kind = b[12:16]
+    if kind == b"VP8 ":
+        w, h = struct.unpack("<HH", b[26:30])
+        return w & 0x3FFF, h & 0x3FFF
+    if kind == b"VP8L":
+        bits = struct.unpack("<I", b[21:25])[0]
+        return (bits & 0x3FFF) + 1, ((bits >> 14) & 0x3FFF) + 1
+    if kind == b"VP8X":
+        return int.from_bytes(b[24:27], "little") + 1, int.from_bytes(b[27:30], "little") + 1
+    raise SystemExit(f"WebP okunamadi: {path}")
+
+
+def card_shot(app, shot):
+    src = asset(app, shot[0])
+    file = ROOT / src.lstrip("/")
+    if not file.is_file():
+        raise SystemExit(f"{app['slug']}: gorsel yok: {src}")
+    w, h = webp_size(file)
+    small = src.rsplit(".", 1)[0] + "-800.webp"
+    if (ROOT / small.lstrip("/")).is_file():
+        img = f'src="{e(small)}" srcset="{e(small)} 800w, {e(src)} {w}w" sizes="(max-width: 760px) 42vw, 18vw"'
+    else:
+        img = f'src="{e(src)}"'
+    pos = f' style="object-position:{e(shot[3])}"' if len(shot) > 3 and shot[3] else ""
+    return f"""            <a class="product-shot" href="{e(src)}" data-gallery-item data-caption="{e(app['name'])} · {e(shot[1])}">
+              <img {img}{pos} alt="{e(app['name'])} ekran görüntüsü: {e(shot[1])}" width="{w}" height="{h}" loading="lazy" decoding="async">
+              <span>{e(shot[1])}</span>
+            </a>
+"""
+
+
+def home_card(app, no, release):
+    slug, name, repo = e(app["slug"]), e(app["name"]), e(app["repo"])
+    tag, date = release
+    downloads = [(app.get("setup"), "Windows" if app.get("apk") else "Setup"), (app.get("portable"), "Portable"),
+                 (app.get("apk"), "Android APK" if app.get("setup") else "APK")]
+    actions = ""
+    for file, label in downloads:
+        if file:
+            url = f"https://github.com/{repo}/releases/latest/download/{quote(file)}"
+            first = not actions
+            actions += (f'            <a class="software-action{" software-primary" if first else ""}" href="{url}"'
+                        f'{" data-download" if first else ""}>{label} <b>↓</b></a>\n')
+    tags = "".join(f"<span>{e(t)}</span>" for t in app.get("cardTags") or app.get("tags", []))
+    note = f'          <div class="software-note">{e(app["cardNote"])}</div>\n' if app.get("cardNote") else ""
+    shots = "".join(card_shot(app, s) for s in app.get("shots", [])[:3])
+    if shots:
+        shots = (f'          <div class="product-shots app-card-shots" data-gallery="{slug}" aria-label="{name} ekran görüntüleri">\n'
+                 f'{shots}          </div>\n')
+    return f"""        <article class="software-card" id="{slug}" data-release-repo="{repo}" data-release-date="{e(date)}">
+          <div class="software-card-head">
+            <img class="software-icon" src="{e(app.get("icon", ""))}" alt="{name}" width="64" height="64" loading="lazy">
+            <div class="software-title"><div class="software-overline">MYG PRODUCT / {no:03d} <span class="software-free">FREE</span></div><h3><a class="software-link" href="/apps/{slug}">{name}</a></h3><div class="software-version release-badge" data-release-version>SON SÜRÜM <b data-release-tag>{e(tag)}</b></div></div>
+          </div>
+          <p>{e(app.get("cardDescription") or app["description"])}</p>
+          <div class="software-tags">{tags}</div>
+          <div class="software-actions">
+{actions}            <a class="software-action" href="https://github.com/{repo}" target="_blank" rel="noreferrer">GitHub <b>↗</b></a>
+            <a class="software-action software-detail" href="/apps/{slug}">{"Detaylar ve video" if app.get("video") else "Detaylar"} <b>↗</b></a>
+          </div>
+{note}{shots}        </article>
+"""
+
+
+def home_page(text, apps):
+    """index.html icindeki kartlari ve SoftwareApplication JSON-LD kayitlarini yeniler; gerisine dokunmaz."""
+    block = re.search(r"(<!-- apps:start[^\n]*-->\n).*?([ \t]*<!-- apps:end -->)", text, re.S)
+    if not block:
+        raise SystemExit("index.html: apps:start / apps:end isaretleri bulunamadi")
+    # Son bilinen surum korunur; inject-release.sh yayinda gunceller, API kapaliysa bu deger kalir.
+    known = {}
+    for m in re.finditer(r'<article\b[^>]*data-release-repo="([^"]+)" data-release-date="([^"]*)".*?data-release-tag>([^<]*)<', block[0], re.S):
+        known[m[1]] = (m[3], m[2])
+    cards = "".join(home_card(a, i, known.get(a["repo"], ("GitHub", ""))) for i, a in enumerate(apps, 1))
+    text = text[:block.start()] + block[1] + cards + block[2] + text[block.end():]
+
+    ld = re.search(r'(<script type="application/ld\+json">)(.*?)(</script>)', text, re.S)
+    data = json.loads(ld[2])
+    data["@graph"] = [n for n in data["@graph"] if n.get("@type") != "SoftwareApplication"] + [{
+        "@type": "SoftwareApplication", "@id": page_url(a["slug"]) + "#software", "name": a["name"],
+        "description": a["description"], "url": page_url(a["slug"]), "image": SITE + asset(a, a["hero"]),
+        "applicationCategory": a.get("schemaCategory", "UtilitiesApplication"),
+        "operatingSystem": a.get("os", "Windows 10/11 (x64)"), "inLanguage": "tr-TR", "isAccessibleForFree": True,
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TRY"},
+        "author": {"@id": AUTHOR["@id"]}, "downloadUrl": page_url(a["slug"])} for a in apps]
+    body = json.dumps(data, ensure_ascii=False, indent=2).replace("</", "<\\/")
+    return text[:ld.start(2)] + "\n" + body + "\n  " + text[ld.end(2):]
 
 
 def main():
@@ -297,6 +389,9 @@ def main():
         print("yazildi:", target.relative_to(ROOT))
     (ROOT / "apps/index.html").write_text(apps_index(apps), encoding="utf-8")
     print("yazildi: apps/index.html")
+    home = ROOT / "index.html"
+    home.write_text(home_page(home.read_text(encoding="utf-8"), apps), encoding="utf-8")
+    print("yazildi: index.html (uygulama kartlari)")
     (ROOT / "sitemap.xml").write_text(sitemap(apps, db.get("updated", "")), encoding="utf-8")
     print("yazildi: sitemap.xml")
 

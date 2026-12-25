@@ -108,6 +108,7 @@ Firebase konsolunda: **Authentication → Sign-in method → Google** açık, **
 
 ### Değişiklik yayınlarken
 
+- **Uygulama eklemek/değiştirmek:** yalnızca `assets/data/apps.json` düzenlenir, görseller `assets/images/apps/<slug>/` altına konur. Ana sayfa kartları, detay sayfaları, `/apps` ve sitemap yayın sırasında `scripts/build-app-pages.py` ile üretilir; bu HTML'leri elle düzenleme.
 - CSS/JS değişince `index.html`, `404.html`, `panel.html` ve `sw.js` içindeki `?v=` numarasını artır.
 - Kurulu uygulamalara hemen ulaşması için `sw.js` içindeki `CACHE` sürümünü artır.
 - `main.js` içindeki `RELEASE_FALLBACK` artık sadece son çare; ara sıra güncellemek yeterli.

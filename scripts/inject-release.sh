@@ -52,9 +52,8 @@ PY
   fi
 }
 
-update_release "nicewo/MYG.Electrical"
-update_release "nicewo/MYG.HmiVncPanel"
-update_release "nicewo/MyG.ComManager"
-update_release "nicewo/MyG.SiparisForm"
-update_release "nicewo/MyG.MobileMonitor"
-update_release "nicewo/MyG.Orkestra"
+# Depo listesi apps.json'dan gelir; yeni uygulama icin burayi degistirmek gerekmez.
+REPOS="$(jq -r '.apps[] | select(.visible != false) | .repo' assets/data/apps.json)"
+while read -r REPO; do
+  [[ -n "$REPO" ]] && update_release "$REPO"
+done <<<"$REPOS"
